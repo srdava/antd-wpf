@@ -4451,6 +4451,7 @@
                                                 <antd:Button x:Name="PART_Ok"
                                                              Content="{TemplateBinding OkText}"
                                                              Variant="Primary"
+                                                             Loading="{TemplateBinding IsOkLoading}"
                                                              Margin="8,0,0,0" />
                                             </StackPanel>
                                             <ContentPresenter Content="{TemplateBinding Footer}"

@@ -659,6 +659,16 @@ namespace Antd.Wpf.Controls
                 ShowFooter && Footer == null ? Visibility.Visible : Visibility.Collapsed);
         }
 
+        public static readonly DependencyProperty IsOkLoadingProperty = DependencyProperty.Register(
+            "IsOkLoading", typeof(bool), typeof(Modal),
+            new FrameworkPropertyMetadata(false, OnChromeChanged));
+
+        /// <summary>Puts the OK button into its loading state while an async action runs.</summary>
+        public bool IsOkLoading
+        {
+            get { return (bool)GetValue(IsOkLoadingProperty); }
+            set { SetValue(IsOkLoadingProperty, value); }
+        }
         public static readonly DependencyProperty ShowCancelProperty = DependencyProperty.Register(
             "ShowCancel", typeof(bool), typeof(Modal),
             new FrameworkPropertyMetadata(true, OnChromeChanged));
@@ -735,6 +745,58 @@ namespace Antd.Wpf.Controls
             return ShowImperative(owner, title, content, false, null, null);
         }
 
+        /// <summary>
+        /// antd's async confirm: the dialog stays open with a loading OK button until the task
+        /// completes; a fault leaves it open so the caller can decide what to do next.
+        /// </summary>
+        public static Modal ConfirmAsync(string title, object content, Func<System.Threading.Tasks.Task> onOk,
+            Action onCancel = null, Window owner = null)
+        {
+            Window window = owner;
+            if (window == null && Application.Current != null) window = Application.Current.MainWindow;
+            if (window == null) return null;
+
+            Panel host = EnsureOverlayHost(window);
+            if (host == null) return null;
+
+            var modal = new Modal
+            {
+                Title = title,
+                Content = content,
+                ShowCancel = true,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center
+            };
+
+            modal.Ok += async delegate(object sender, ModalButtonEventArgs e)
+            {
+                e.Handled = true;
+                modal.IsOkLoading = true;
+                try
+                {
+                    if (onOk != null) await onOk();
+                    modal.Close();
+                }
+                catch (Exception)
+                {
+                    // Keep the dialog open: the caller's task failed, closing would hide the problem.
+                }
+                finally
+                {
+                    modal.IsOkLoading = false;
+                }
+            };
+
+            if (onCancel != null) modal.Canceled += delegate { onCancel(); };
+            modal.Closed += delegate
+            {
+                if (host.Children.Contains(modal)) host.Children.Remove(modal);
+            };
+
+            host.Children.Add(modal);
+            modal.Open();
+            return modal;
+        }
         private static Modal ShowImperative(Window owner, string title, object content, bool withCancel,
             Action onOk, Action onCancel)
         {

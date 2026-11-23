@@ -126,6 +126,7 @@ namespace Antd.Wpf.SmokeTests
             CheckSelectClickPath();
             CheckSelectPopupGeometry();
             CheckPickerShadows();
+            CheckModalAsyncConfirm();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -3469,6 +3470,67 @@ namespace Antd.Wpf.SmokeTests
             Check(label + " panel aligns with the field", Math.Abs(dx) < 1.5, dx.ToString("0.#"));
             Check(label + " panel sits 4px under the field", Math.Abs(dy - 4) < 2.5, dy.ToString("0.#"));
 
+            host.Close();
+        }
+
+        // ---------------------------------------------------------------- async confirm
+
+        private static void CheckModalAsyncConfirm()
+        {
+            var root = new Grid();
+            var host = new Window
+            {
+                Width = 640, Height = 420, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = root
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+
+            var gate = new TaskCompletionSource<bool>();
+            var modal = Modal.ConfirmAsync("保存", "正在保存…", delegate { return gate.Task; }, null, host);
+            DoEvents();
+            Pump(200);
+
+            Check("async confirm stays open before OK is pressed", modal != null && modal.IsOpen,
+                modal == null ? "null" : modal.IsOpen.ToString());
+
+            var ok = modal == null ? null : modal.Template.FindName("PART_Ok", modal) as Antd.Wpf.Controls.Button;
+            if (ok != null) ok.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+            DoEvents();
+            Pump(200);
+
+            Check("async confirm shows a loading OK button", modal != null && modal.IsOkLoading,
+                modal == null ? "null" : modal.IsOkLoading.ToString());
+            Check("OK button reflects the loading state", ok != null && ok.Loading,
+                ok == null ? "missing" : ok.Loading.ToString());
+
+            gate.SetResult(true);
+            DoEvents();
+            Pump(500);
+
+            Check("async confirm closes once the work finishes",
+                modal != null && !modal.IsOpen && !root.Children.Contains(modal),
+                modal == null ? "null" : modal.IsOpen.ToString());
+
+            // A failing task must not close the dialog: the caller has to see the problem.
+            var boom = new TaskCompletionSource<bool>();
+            var failing = Modal.ConfirmAsync("保存", "会失败", delegate { return boom.Task; }, null, host);
+            DoEvents();
+            Pump(200);
+
+            boom.SetException(new InvalidOperationException("nope"));
+            DoEvents();
+            Pump(500);
+
+            Check("a failed async confirm stays open", failing != null && failing.IsOpen,
+                failing == null ? "null" : failing.IsOpen.ToString());
+            Check("a failed async confirm clears the loading state", failing != null && !failing.IsOkLoading,
+                failing == null ? "null" : failing.IsOkLoading.ToString());
+
+            if (failing != null) failing.Close();
+            DoEvents();
+            Pump(300);
             host.Close();
         }
 
