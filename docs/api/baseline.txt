@@ -11,7 +11,7 @@ E:Antd.Wpf.Controls.Modal.Ok
 E:Antd.Wpf.Controls.Pagination.PageChanged
 E:Antd.Wpf.Controls.Popconfirm.Canceled
 E:Antd.Wpf.Controls.Popconfirm.Confirmed
-E:Antd.Wpf.Controls.Select.SearchTextChanged
+E:Antd.Wpf.Controls.SelectBase.SearchTextChanged
 E:Antd.Wpf.Controls.Tag.Closed
 E:Antd.Wpf.Controls.Tour.Finished
 E:Antd.Wpf.Controls.Transfer.Changed
@@ -465,21 +465,21 @@ F:Antd.Wpf.Controls.Segmented.BlockProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Segmented.ItemCornerRadiusProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Segmented.ItemFontSizeProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Segmented.TrackCornerRadiusProperty : System.Windows.DependencyProperty
-F:Antd.Wpf.Controls.Select.AllowClearProperty : System.Windows.DependencyProperty
-F:Antd.Wpf.Controls.Select.ArrowBrushProperty : System.Windows.DependencyProperty
-F:Antd.Wpf.Controls.Select.CanClearSelectionProperty : System.Windows.DependencyProperty
-F:Antd.Wpf.Controls.Select.CornerRadiusProperty : System.Windows.DependencyProperty
-F:Antd.Wpf.Controls.Select.FilterLocallyProperty : System.Windows.DependencyProperty
-F:Antd.Wpf.Controls.Select.FilterableProperty : System.Windows.DependencyProperty
-F:Antd.Wpf.Controls.Select.GroupMemberPathProperty : System.Windows.DependencyProperty
-F:Antd.Wpf.Controls.Select.HasSelectionProperty : System.Windows.DependencyProperty
-F:Antd.Wpf.Controls.Select.IsMultipleProperty : System.Windows.DependencyProperty
-F:Antd.Wpf.Controls.Select.MaxTagCountProperty : System.Windows.DependencyProperty
-F:Antd.Wpf.Controls.Select.PlaceholderBrushProperty : System.Windows.DependencyProperty
-F:Antd.Wpf.Controls.Select.PlaceholderProperty : System.Windows.DependencyProperty
-F:Antd.Wpf.Controls.Select.SelectedItemsProperty : System.Windows.DependencyProperty
-F:Antd.Wpf.Controls.Select.SizeProperty : System.Windows.DependencyProperty
-F:Antd.Wpf.Controls.Select.StatusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectBase.AllowClearProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectBase.ArrowBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectBase.CanClearSelectionProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectBase.CornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectBase.FilterLocallyProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectBase.FilterableProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectBase.GroupMemberPathProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectBase.HasSelectionProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectBase.IsMultipleProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectBase.MaxTagCountProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectBase.PlaceholderBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectBase.PlaceholderProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectBase.SelectedItemsProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectBase.SizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectBase.StatusProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Sider.CollapsedProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Sider.CollapsedWidthProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Sider.SiderWidthProperty : System.Windows.DependencyProperty
@@ -734,8 +734,8 @@ M:Antd.Wpf.Controls.Radio.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Result.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Row.BreakpointFor(System.Double) -> Antd.Wpf.Controls.Breakpoint
 M:Antd.Wpf.Controls.Segmented.UpdateVisualState() -> System.Void
-M:Antd.Wpf.Controls.Select.OnApplyTemplate() -> System.Void
-M:Antd.Wpf.Controls.Select.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.SelectBase.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.SelectBase.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Slider.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Spin.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Statistic.UpdateVisualState() -> System.Void
@@ -1219,21 +1219,21 @@ P:Antd.Wpf.Controls.Segmented.Block : System.Boolean [get;set]
 P:Antd.Wpf.Controls.Segmented.ItemCornerRadius : System.Windows.CornerRadius [get]
 P:Antd.Wpf.Controls.Segmented.ItemFontSize : System.Double [get]
 P:Antd.Wpf.Controls.Segmented.TrackCornerRadius : System.Windows.CornerRadius [get]
-P:Antd.Wpf.Controls.Select.AllowClear : System.Boolean [get;set]
-P:Antd.Wpf.Controls.Select.ArrowBrush : System.Windows.Media.Brush [get]
-P:Antd.Wpf.Controls.Select.CanClearSelection : System.Boolean [get]
-P:Antd.Wpf.Controls.Select.CornerRadius : System.Windows.CornerRadius [get;set]
-P:Antd.Wpf.Controls.Select.FilterLocally : System.Boolean [get;set]
-P:Antd.Wpf.Controls.Select.Filterable : System.Boolean [get;set]
-P:Antd.Wpf.Controls.Select.GroupMemberPath : System.String [get;set]
-P:Antd.Wpf.Controls.Select.HasSelection : System.Boolean [get]
-P:Antd.Wpf.Controls.Select.IsMultiple : System.Boolean [get;set]
-P:Antd.Wpf.Controls.Select.MaxTagCount : System.Int32 [get;set]
-P:Antd.Wpf.Controls.Select.Placeholder : System.String [get;set]
-P:Antd.Wpf.Controls.Select.PlaceholderBrush : System.Windows.Media.Brush [get]
-P:Antd.Wpf.Controls.Select.SelectedItems : System.Collections.ObjectModel.ObservableCollection<System.Object> [get]
-P:Antd.Wpf.Controls.Select.Size : Antd.Wpf.Controls.AntdSize [get;set]
-P:Antd.Wpf.Controls.Select.Status : Antd.Wpf.Controls.AntdStatus [get;set]
+P:Antd.Wpf.Controls.SelectBase.AllowClear : System.Boolean [get;set]
+P:Antd.Wpf.Controls.SelectBase.ArrowBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.SelectBase.CanClearSelection : System.Boolean [get]
+P:Antd.Wpf.Controls.SelectBase.CornerRadius : System.Windows.CornerRadius [get;set]
+P:Antd.Wpf.Controls.SelectBase.FilterLocally : System.Boolean [get;set]
+P:Antd.Wpf.Controls.SelectBase.Filterable : System.Boolean [get;set]
+P:Antd.Wpf.Controls.SelectBase.GroupMemberPath : System.String [get;set]
+P:Antd.Wpf.Controls.SelectBase.HasSelection : System.Boolean [get]
+P:Antd.Wpf.Controls.SelectBase.IsMultiple : System.Boolean [get;set]
+P:Antd.Wpf.Controls.SelectBase.MaxTagCount : System.Int32 [get;set]
+P:Antd.Wpf.Controls.SelectBase.Placeholder : System.String [get;set]
+P:Antd.Wpf.Controls.SelectBase.PlaceholderBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.SelectBase.SelectedItems : System.Collections.ObjectModel.ObservableCollection<System.Object> [get]
+P:Antd.Wpf.Controls.SelectBase.Size : Antd.Wpf.Controls.AntdSize [get;set]
+P:Antd.Wpf.Controls.SelectBase.Status : Antd.Wpf.Controls.AntdStatus [get;set]
 P:Antd.Wpf.Controls.Sider.Collapsed : System.Boolean [get;set]
 P:Antd.Wpf.Controls.Sider.CollapsedWidth : System.Double [get;set]
 P:Antd.Wpf.Controls.Sider.EffectiveWidth : System.Double [get]
@@ -2524,6 +2524,7 @@ T:Antd.Wpf.Controls.ResultStatus
 T:Antd.Wpf.Controls.Row
 T:Antd.Wpf.Controls.Segmented
 T:Antd.Wpf.Controls.Select
+T:Antd.Wpf.Controls.SelectBase
 T:Antd.Wpf.Controls.Sider
 T:Antd.Wpf.Controls.Skeleton
 T:Antd.Wpf.Controls.Slider
@@ -2580,3 +2581,4 @@ T:Antd.Wpf.Tokens.PaletteGenerator
 T:Antd.Wpf.Tokens.SeedToken
 T:Antd.Wpf.Tokens.ThemeAlgorithm
 T:Antd.Wpf.Tokens.TokenBuilder
+T:XamlGeneratedNamespace.GeneratedInternalTypeHelper

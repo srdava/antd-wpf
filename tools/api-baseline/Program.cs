@@ -133,16 +133,27 @@ namespace ApiBaseline
 
         private static string FindAssembly(string root, string name)
         {
+            // Newest wins: a stale Release build must not shadow a fresh Debug one, otherwise the
+            // baseline silently reports "unchanged" against yesterday's assembly.
+            string best = null;
+            DateTime bestTime = DateTime.MinValue;
+
             string[] tfms = { "net8.0-windows", "net8.0", "netstandard2.0" };
             foreach (string tfm in tfms)
             {
                 foreach (string config in new[] { "Release", "Debug" })
                 {
                     string candidate = Path.Combine(root, "src", name, "bin", config, tfm, name + ".dll");
-                    if (File.Exists(candidate)) return candidate;
+                    if (!File.Exists(candidate)) continue;
+
+                    DateTime stamp = File.GetLastWriteTimeUtc(candidate);
+                    if (stamp < bestTime) continue;
+
+                    best = candidate;
+                    bestTime = stamp;
                 }
             }
-            return null;
+            return best;
         }
 
         private static string Simple(Type type)
