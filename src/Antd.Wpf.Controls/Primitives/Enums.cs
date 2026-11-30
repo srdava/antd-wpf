@@ -40,7 +40,13 @@ namespace Antd.Wpf.Controls
         Top = 0,
         Bottom = 1,
         Left = 2,
-        Right = 3
+        Right = 3,
+
+        /// <summary>Aligned to the left edge of the target, above it.</summary>
+        TopLeft = 4,
+        TopRight = 5,
+        BottomLeft = 6,
+        BottomRight = 7
     }
 
     /// <summary>When a floating panel opens.</summary>

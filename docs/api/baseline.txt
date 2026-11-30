@@ -55,9 +55,13 @@ F:Antd.Wpf.Controls.AntdFilterMode.Contains : Antd.Wpf.Controls.AntdFilterMode
 F:Antd.Wpf.Controls.AntdFilterMode.None : Antd.Wpf.Controls.AntdFilterMode
 F:Antd.Wpf.Controls.AntdFilterMode.StartsWith : Antd.Wpf.Controls.AntdFilterMode
 F:Antd.Wpf.Controls.AntdPlacement.Bottom : Antd.Wpf.Controls.AntdPlacement
+F:Antd.Wpf.Controls.AntdPlacement.BottomLeft : Antd.Wpf.Controls.AntdPlacement
+F:Antd.Wpf.Controls.AntdPlacement.BottomRight : Antd.Wpf.Controls.AntdPlacement
 F:Antd.Wpf.Controls.AntdPlacement.Left : Antd.Wpf.Controls.AntdPlacement
 F:Antd.Wpf.Controls.AntdPlacement.Right : Antd.Wpf.Controls.AntdPlacement
 F:Antd.Wpf.Controls.AntdPlacement.Top : Antd.Wpf.Controls.AntdPlacement
+F:Antd.Wpf.Controls.AntdPlacement.TopLeft : Antd.Wpf.Controls.AntdPlacement
+F:Antd.Wpf.Controls.AntdPlacement.TopRight : Antd.Wpf.Controls.AntdPlacement
 F:Antd.Wpf.Controls.AntdProgressStatus.Active : Antd.Wpf.Controls.AntdProgressStatus
 F:Antd.Wpf.Controls.AntdProgressStatus.Exception : Antd.Wpf.Controls.AntdProgressStatus
 F:Antd.Wpf.Controls.AntdProgressStatus.Normal : Antd.Wpf.Controls.AntdProgressStatus

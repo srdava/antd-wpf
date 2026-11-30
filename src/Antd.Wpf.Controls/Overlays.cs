@@ -129,6 +129,7 @@ namespace Antd.Wpf.Controls
             if (_popup != null)
             {
                 PopupAnchor.Attach(_popup, this);
+                HookCornerAlign();
                 _popup.Closed += OnPopupClosed;
                 _popup.IsOpen = IsOpen;
             }
@@ -183,21 +184,41 @@ namespace Antd.Wpf.Controls
             switch (Placement)
             {
                 case AntdPlacement.Top:
+                    _popup.CustomPopupPlacementCallback = null;
                     _popup.Placement = PlacementMode.Top;
                     _popup.HorizontalOffset = 0;
                     _popup.VerticalOffset = ShadowGutter - Gap;
                     break;
                 case AntdPlacement.Left:
+                    _popup.CustomPopupPlacementCallback = null;
                     _popup.Placement = PlacementMode.Left;
                     _popup.HorizontalOffset = ShadowGutter - Gap;
                     _popup.VerticalOffset = 0;
                     break;
                 case AntdPlacement.Right:
+                    _popup.CustomPopupPlacementCallback = null;
                     _popup.Placement = PlacementMode.Right;
                     _popup.HorizontalOffset = Gap - ShadowGutter;
                     _popup.VerticalOffset = 0;
                     break;
+                case AntdPlacement.TopLeft:
+                case AntdPlacement.TopRight:
+                case AntdPlacement.BottomLeft:
+                case AntdPlacement.BottomRight:
+                    _popup.Placement = PlacementMode.Custom;
+                    _popup.CustomPopupPlacementCallback = PlaceAtCorner;
+                    _popup.HorizontalOffset = 0;
+                    _popup.VerticalOffset = 0;
+
+                    // Switching placement while open has to re-measure, the popup will not re-place itself.
+                    if (_popup.IsOpen)
+                    {
+                        _cornerPass = 0;
+                        Dispatcher.BeginInvoke(new Action(delegate { AlignCorner(); }), System.Windows.Threading.DispatcherPriority.Loaded);
+                    }
+                    return;
                 default:
+                    _popup.CustomPopupPlacementCallback = null;
                     _popup.Placement = PlacementMode.Bottom;
                     _popup.HorizontalOffset = 0;
                     _popup.VerticalOffset = Gap - ShadowGutter;
@@ -205,6 +226,85 @@ namespace Antd.Wpf.Controls
             }
         }
 
+        /// <summary>
+        /// Corner placements: the shadow gutter is part of the popup size, so the content edge is
+        /// pulled back by one gutter to line up with the target edge.
+        /// </summary>
+        private int _cornerPass;
+
+        private void HookCornerAlign()
+        {
+            if (_popup == null) return;
+
+            _popup.Opened -= OnCornerOpened;
+            _popup.Opened += OnCornerOpened;
+        }
+
+        private void OnCornerOpened(object sender, EventArgs e)
+        {
+            if (!IsCorner(Placement)) return;
+
+            _cornerPass = 0;
+            Dispatcher.BeginInvoke(new Action(delegate { AlignCorner(); }), System.Windows.Threading.DispatcherPriority.Loaded);
+        }
+
+        private static bool IsCorner(AntdPlacement placement)
+        {
+            return placement == AntdPlacement.TopLeft || placement == AntdPlacement.TopRight
+                || placement == AntdPlacement.BottomLeft || placement == AntdPlacement.BottomRight;
+        }
+
+        /// <summary>
+        /// Corner placement is measured on open: the shadow gutter and the popup's own placement
+        /// make the analytic offset unreliable, so the real gap is read back and folded into the
+        /// popup offsets (at most three passes).
+        /// </summary>
+        private void AlignCorner()
+        {
+            if (_popup == null || !_popup.IsOpen || !IsCorner(Placement)) return;
+
+            var panel = _popup.Child as FrameworkElement;
+            if (panel == null || ActualWidth <= 0) return;
+
+            Point target = PointToScreen(new Point(0, 0));
+            Point origin = panel.PointToScreen(new Point(0, 0));
+
+            bool rightAligned = Placement == AntdPlacement.TopRight || Placement == AntdPlacement.BottomRight;
+            bool above = Placement == AntdPlacement.TopLeft || Placement == AntdPlacement.TopRight;
+
+            double dx = rightAligned
+                ? origin.X + panel.ActualWidth - (target.X + ActualWidth)
+                : origin.X - target.X;
+
+            double dy = above
+                ? origin.Y + panel.ActualHeight - target.Y
+                : origin.Y - (target.Y + ActualHeight);
+
+            double wanted = above ? -Gap : Gap;
+            if (Math.Abs(dx) < 0.5 && Math.Abs(dy - wanted) < 0.5) return;
+
+            _popup.HorizontalOffset -= dx;
+            _popup.VerticalOffset -= dy - wanted;
+
+            if (_cornerPass++ >= 2) return;
+
+            Dispatcher.BeginInvoke(new Action(delegate { AlignCorner(); }), System.Windows.Threading.DispatcherPriority.Render);
+        }
+        private CustomPopupPlacement[] PlaceAtCorner(Size popupSize, Size targetSize, Point offset)
+        {
+            bool rightAligned = Placement == AntdPlacement.TopRight || Placement == AntdPlacement.BottomRight;
+            bool above = Placement == AntdPlacement.TopLeft || Placement == AntdPlacement.TopRight;
+
+            double x = rightAligned
+                ? targetSize.Width - popupSize.Width + ShadowGutter
+                : -ShadowGutter;
+
+            double y = above
+                ? -popupSize.Height + ShadowGutter - Gap
+                : targetSize.Height - ShadowGutter + Gap;
+
+            return new[] { new CustomPopupPlacement(new Point(x, y), PopupPrimaryAxis.Horizontal) };
+        }
         public virtual void UpdateVisualState()
         {
             ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
