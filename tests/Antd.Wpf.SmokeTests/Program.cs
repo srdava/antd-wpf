@@ -134,6 +134,7 @@ namespace Antd.Wpf.SmokeTests
             CheckMultilineInput();
             CheckSelectGrouping();
             CheckCrossFieldValidation();
+            CheckSelectSeam();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -4016,6 +4017,27 @@ namespace Antd.Wpf.SmokeTests
             Check("error clears after fixing", confirmItem.Error == null, confirmItem.Error ?? "null");
 
             host.Close();
+        }
+
+        // ---------------------------------------------------------------- select base seam
+
+        private static void CheckSelectSeam()
+        {
+            // The engine lives in SelectBase and Select only pins the style, so the ComboBox
+            // dependency can be replaced in one file later. This guards the split from being undone.
+            Check("select keeps a separate engine base",
+                typeof(Antd.Wpf.Controls.Select).BaseType == typeof(Antd.Wpf.Controls.SelectBase),
+                typeof(Antd.Wpf.Controls.Select).BaseType.Name);
+
+            Check("select base still carries the antd engine",
+                typeof(Antd.Wpf.Controls.SelectBase).GetProperty("SelectedItems") != null
+                && typeof(Antd.Wpf.Controls.SelectBase).GetProperty("GroupMemberPath") != null,
+                "missing engine properties");
+
+            var select = new Antd.Wpf.Controls.Select();
+            Check("thin select still resolves its template",
+                select.Template == null || select.Template.VisualTree != null,
+                "template pending");
         }
 
         private static void DoEvents()

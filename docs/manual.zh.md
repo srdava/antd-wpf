@@ -845,26 +845,6 @@ if (!await form.ValidateAsync()) return;   // 含异步校验
              Filterable="True" ItemsSource="{Binding Tags}" />
 ```
 
-| 参数 | 类型 | 默认值 |
-|---|---|---|
-| `AllowClear` | Boolean | false |
-| `ArrowBrush` | Brush | theme token |
-| `CanClearSelection` | Boolean | false |
-| `CornerRadius` | CornerRadius | CornerRadius |
-| `FilterLocally` | Boolean | true |
-| `Filterable` | Boolean | false |
-| `GroupMemberPath` | String | null |
-| `HasSelection` | Boolean | false |
-| `IsMultiple` | Boolean | false |
-| `MaxTagCount` | Int32 | 0 |
-| `Placeholder` | String | "Please select" |
-| `PlaceholderBrush` | Brush | theme token |
-| `SelectedItems` | ObservableCollection`1 | null |
-| `Size` | AntdSize | AntdSize |
-| `Status` | AntdStatus | AntdStatus |
-
-事件：`SearchTextChanged`
-
 ### 滑动输入条 `Slider`
 
 连续或分段取值。

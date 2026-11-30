@@ -845,26 +845,6 @@ Single or multiple selection with tag folding, local/remote search and virtualis
              Filterable="True" ItemsSource="{Binding Tags}" />
 ```
 
-| Property | Type | Default |
-|---|---|---|
-| `AllowClear` | Boolean | false |
-| `ArrowBrush` | Brush | theme token |
-| `CanClearSelection` | Boolean | false |
-| `CornerRadius` | CornerRadius | CornerRadius |
-| `FilterLocally` | Boolean | true |
-| `Filterable` | Boolean | false |
-| `GroupMemberPath` | String | null |
-| `HasSelection` | Boolean | false |
-| `IsMultiple` | Boolean | false |
-| `MaxTagCount` | Int32 | 0 |
-| `Placeholder` | String | "Please select" |
-| `PlaceholderBrush` | Brush | theme token |
-| `SelectedItems` | ObservableCollection`1 | null |
-| `Size` | AntdSize | AntdSize |
-| `Status` | AntdStatus | AntdStatus |
-
-Events: `SearchTextChanged`
-
 ### Slider `Slider`
 
 Continuous or stepped value picker.
