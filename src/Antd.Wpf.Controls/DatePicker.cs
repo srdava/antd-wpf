@@ -120,11 +120,48 @@ namespace Antd.Wpf.Controls
             set { SetValue(DisabledDateProperty, value); }
         }
 
+        public static readonly DependencyProperty MinDateProperty = DependencyProperty.Register(
+            "MinDate", typeof(DateTime?), typeof(DatePicker),
+            new FrameworkPropertyMetadata(null, OnDisabledDateChanged));
+
+        /// <summary>Earliest selectable day; earlier cells render disabled.</summary>
+        public DateTime? MinDate
+        {
+            get { return (DateTime?)GetValue(MinDateProperty); }
+            set { SetValue(MinDateProperty, value); }
+        }
+
+        public static readonly DependencyProperty MaxDateProperty = DependencyProperty.Register(
+            "MaxDate", typeof(DateTime?), typeof(DatePicker),
+            new FrameworkPropertyMetadata(null, OnDisabledDateChanged));
+
+        /// <summary>Latest selectable day; later cells render disabled.</summary>
+        public DateTime? MaxDate
+        {
+            get { return (DateTime?)GetValue(MaxDateProperty); }
+            set { SetValue(MaxDateProperty, value); }
+        }
+
+        /// <summary>DisabledDate combined with the min/max window, so both features compose.</summary>
+        private bool IsBlocked(DateTime day)
+        {
+            if (MinDate.HasValue && day.Date < MinDate.Value.Date) return true;
+            if (MaxDate.HasValue && day.Date > MaxDate.Value.Date) return true;
+
+            Func<DateTime, bool> rule = DisabledDate;
+            return rule != null && rule(day);
+        }
+
+        private void SyncDisabledRule()
+        {
+            var rule = new Func<DateTime, bool>(IsBlocked);
+            if (_calendar != null) _calendar.DisabledDate = rule;
+            if (_endCalendar != null) _endCalendar.DisabledDate = rule;
+        }
         private static void OnDisabledDateChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             var picker = (DatePicker)d;
-            if (picker._calendar != null) picker._calendar.DisabledDate = picker.DisabledDate;
-            if (picker._endCalendar != null) picker._endCalendar.DisabledDate = picker.DisabledDate;
+            picker.SyncDisabledRule();
         }
         public static readonly DependencyProperty IsRangeProperty = DependencyProperty.Register(
             "IsRange", typeof(bool), typeof(DatePicker),
@@ -210,8 +247,7 @@ namespace Antd.Wpf.Controls
             _today = GetTemplateChild("PART_Today") as Button;
 
             if (_today != null) _today.Content = AntdLocale.Current.Today;
-            if (_calendar != null) _calendar.DisabledDate = DisabledDate;
-            if (_endCalendar != null) _endCalendar.DisabledDate = DisabledDate;
+            SyncDisabledRule();
             if (_endCalendar != null) _endCalendar.Visibility = IsRange ? Visibility.Visible : Visibility.Collapsed;
             if (_field != null) _field.MouseLeftButtonUp += OnFieldClick;
             if (_clear != null) _clear.Click += OnClearClick;

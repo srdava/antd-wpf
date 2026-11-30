@@ -128,6 +128,7 @@ namespace Antd.Wpf.SmokeTests
             CheckPickerShadows();
             CheckModalAsyncConfirm();
             CheckPopconfirmAsync();
+            CheckDateWindow();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -3603,6 +3604,96 @@ namespace Antd.Wpf.SmokeTests
 
             Check("a failed async popconfirm stays open", failing.IsOpen, failing.IsOpen.ToString());
             Check("a failed async popconfirm clears loading", !failing.IsConfirming, failing.IsConfirming.ToString());
+
+            host.Close();
+        }
+
+        // ---------------------------------------------------------------- date window
+
+        private static void CheckDateWindow()
+        {
+            var picker = new Antd.Wpf.Controls.DatePicker { Width = 240 };
+
+            var host = new Window
+            {
+                Width = 720, Height = 460, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = picker
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+
+            picker.IsDropDownOpen = true;
+            DoEvents();
+            Pump(200);
+
+            var calendar = picker.Template.FindName("PART_Calendar", picker) as Antd.Wpf.Controls.Calendar;
+            Check("date window reaches the calendar", calendar != null, calendar == null ? "missing" : "ok");
+            if (calendar == null)
+            {
+                host.Close();
+                return;
+            }
+
+            // Derive the window from what is actually on screen, so the test does not depend on today.
+            var visible = new List<CalendarDay>();
+            foreach (CalendarDay day in calendar.Days)
+            {
+                if (!day.IsOutsideMonth) visible.Add(day);
+            }
+
+            if (visible.Count < 10)
+            {
+                Check("calendar shows a full month", false, visible.Count.ToString());
+                host.Close();
+                return;
+            }
+
+            DateTime first = visible[0].Date.Date;
+            DateTime last = visible[visible.Count - 1].Date.Date;
+
+            picker.MinDate = first.AddDays(3);
+            picker.MaxDate = last.AddDays(-3);
+            DoEvents();
+            Pump(250);
+
+            CalendarDay beforeMin = null;
+            CalendarDay inWindow = null;
+            CalendarDay afterMax = null;
+
+            foreach (CalendarDay day in calendar.Days)
+            {
+                if (day.IsOutsideMonth) continue;
+                if (day.Date.Date == first) beforeMin = day;
+                if (day.Date.Date == first.AddDays(5)) inWindow = day;
+                if (day.Date.Date == last) afterMax = day;
+            }
+
+            Check("day before MinDate is disabled", beforeMin != null && beforeMin.IsDisabled,
+                beforeMin == null ? "not in view" : beforeMin.IsDisabled.ToString());
+            Check("day inside the window stays selectable", inWindow != null && !inWindow.IsDisabled,
+                inWindow == null ? "not in view" : inWindow.IsDisabled.ToString());
+            Check("day after MaxDate is disabled", afterMax != null && afterMax.IsDisabled,
+                afterMax == null ? "not in view" : afterMax.IsDisabled.ToString());
+
+            // A caller rule must still work together with the window.
+            picker.DisabledDate = delegate(DateTime d) { return d.DayOfWeek == DayOfWeek.Wednesday; };
+            DoEvents();
+            Pump(250);
+
+            CalendarDay wednesday = null;
+            foreach (CalendarDay day in calendar.Days)
+            {
+                if (!day.IsOutsideMonth && day.Date.DayOfWeek == DayOfWeek.Wednesday
+                    && day.Date.Date >= first.AddDays(3) && day.Date.Date <= last.AddDays(-3))
+                {
+                    wednesday = day;
+                    break;
+                }
+            }
+
+            Check("DisabledDate composes with the window", wednesday != null && wednesday.IsDisabled,
+                wednesday == null ? "no wednesday in window" : wednesday.IsDisabled.ToString());
 
             host.Close();
         }
