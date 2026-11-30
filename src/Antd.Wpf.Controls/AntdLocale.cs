@@ -27,6 +27,8 @@ namespace Antd.Wpf.Controls
             UploadCancelled = "cancelled";
             Expand = "Expand";
             Collapse = "Collapse";
+            Last7Days = "Last 7 days";
+            Last30Days = "Last 30 days";
         }
 
         /// <summary>Validation message for a required <see cref="FormItem"/> that is empty.</summary>
@@ -66,6 +68,10 @@ namespace Antd.Wpf.Controls
         public string Expand { get; set; }
         public string Collapse { get; set; }
 
+        /// <summary>Date range shortcuts.</summary>
+        public string Last7Days { get; set; }
+        public string Last30Days { get; set; }
+
         public static AntdStrings CreateEnglish()
         {
             return new AntdStrings();
@@ -89,6 +95,8 @@ namespace Antd.Wpf.Controls
             strings.UploadCancelled = "已取消";
             strings.Expand = "展开";
             strings.Collapse = "收起";
+            strings.Last7Days = "近 7 天";
+            strings.Last30Days = "近 30 天";
             return strings;
         }
 
@@ -110,7 +118,9 @@ namespace Antd.Wpf.Controls
                 UploadFailed = UploadFailed,
                 UploadCancelled = UploadCancelled,
                 Expand = Expand,
-                Collapse = Collapse
+                Collapse = Collapse,
+                Last7Days = Last7Days,
+                Last30Days = Last30Days
             };
         }
     }

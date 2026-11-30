@@ -47,6 +47,15 @@ namespace Antd.Wpf.Controls
             set { SetValue(LayoutProperty, value); }
         }
 
+        public static readonly DependencyProperty ValidationContextProperty = DependencyProperty.Register(
+            "ValidationContext", typeof(object), typeof(Form), new FrameworkPropertyMetadata(null));
+
+        /// <summary>Value handed to <see cref="FormItem.ContextValidator"/>; bind it to the view model.</summary>
+        public object ValidationContext
+        {
+            get { return GetValue(ValidationContextProperty); }
+            set { SetValue(ValidationContextProperty, value); }
+        }
         public static readonly DependencyProperty LabelWidthProperty = FormItem.LabelWidthProperty.AddOwner(
             typeof(Form), new FrameworkPropertyMetadata(96.0,
                 FrameworkPropertyMetadataOptions.Inherits | FrameworkPropertyMetadataOptions.AffectsMeasure));
@@ -193,6 +202,7 @@ namespace Antd.Wpf.Controls
             get { return (FormLayout)GetValue(LayoutProperty); }
             set { SetValue(LayoutProperty, value); }
         }
+
 
         public static readonly DependencyProperty LabelWidthProperty = DependencyProperty.Register(
             "LabelWidth", typeof(double), typeof(FormItem),
@@ -408,6 +418,34 @@ namespace Antd.Wpf.Controls
             SetCurrentValue(ErrorProperty, null);
         }
 
+        /// <summary>
+        /// Cross-field rule: receives the item's content plus <see cref="Form.ValidationContext"/>
+        /// (usually the view model), so "confirm password" and "end after start" can be expressed
+        /// without the item knowing its siblings.
+        /// </summary>
+        public Func<object, object, string> ContextValidator { get; set; }
+
+        /// <summary>Walks up to the owning form, or null when the item stands alone.</summary>
+        internal object ResolveContext()
+        {
+            DependencyObject node = this;
+            while (node != null)
+            {
+                var form = node as Form;
+                if (form != null) return form.ValidationContext;
+
+                node = node is FrameworkElement
+                    ? (node as FrameworkElement).Parent ?? System.Windows.Media.VisualTreeHelper.GetParent(node)
+                    : System.Windows.Media.VisualTreeHelper.GetParent(node);
+            }
+            return null;
+        }
+
+        private string RunContextRule()
+        {
+            if (ContextValidator == null) return null;
+            return ContextValidator(Content, ResolveContext());
+        }
         /// <summary>Runs the built-in required check plus the optional custom validator.</summary>
         public bool Validate()
         {
@@ -421,6 +459,8 @@ namespace Antd.Wpf.Controls
             {
                 message = Validator(Content);
             }
+
+            if (message == null) message = RunContextRule();
 
             SetCurrentValue(ErrorProperty, message);
             return message == null;
@@ -442,6 +482,8 @@ namespace Antd.Wpf.Controls
             {
                 message = Validator(Content);
             }
+
+            if (message == null) message = RunContextRule();
 
             if (message != null || AsyncValidator == null)
             {

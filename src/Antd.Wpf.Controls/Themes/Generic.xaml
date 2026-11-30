@@ -1729,6 +1729,10 @@
                                     BorderThickness="1"
                                     CornerRadius="{theme:CornerRadius borderRadiusLG}"
                                                                         Padding="8">
+                                <DockPanel>
+                                    <StackPanel x:Name="PART_Shortcuts" DockPanel.Dock="Left"
+                                                Orientation="Vertical" Visibility="Collapsed"
+                                                Margin="0,6,10,0" MinWidth="88" />
                                 <StackPanel>
                                     <StackPanel Orientation="Horizontal">
                                         <antd:Calendar x:Name="PART_Calendar"
@@ -1755,6 +1759,7 @@
                                                      Size="Small" />
                                     </Border>
                                 </StackPanel>
+                                </DockPanel>
                             </Border>
                         </Popup>
                     </Grid>

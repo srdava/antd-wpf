@@ -14,7 +14,7 @@
 | M3 展示层 | 21 | **21** | 清单全部落地（能力边界见下） |
 | M4 反馈层 | 7 | **7** | 清单全部落地（能力边界见下） |
 | M5 打磨 | — | **完成** | 无障碍全量 Peer + 焦点环；i18n 中/英；入退场 + 减动效；弹窗/抽屉/Toast/浮层阴影；847 个图标（outlined/filled/twotone，懒加载） |
-| M6 稳定发布 | — | **已发布** | 1.0.0（2026-11-20）、1.1.0（2026-11-23）四包（MIT）上线 nuget.org + GitHub/Gitee 发行版；CI 与文档一致性检查已就位 |
+| M6 稳定发布 | — | **已发布** | 1.0.0 / 1.1.0 / 1.1.1 / 1.1.2 / 1.2.0 多版本上线 nuget.org + GitHub/Gitee 发行版；CI、文档一致性检查与 FlaUI 真实点击断言已就位 |
 
 **组件进度：69 / 71。** 公开控件类型 97 个（Typography 拆 4、Layout 拆 5、Row/Col 拆 2、
 Tabs/Collapse/List/Steps/Timeline/Descriptions 各拆出 item 类型，另有若干数据模型类）。

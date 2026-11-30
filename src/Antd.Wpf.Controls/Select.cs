@@ -1,9 +1,10 @@
 using System;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
-using System.ComponentModel;
 using System.Windows;
+using System.ComponentModel;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
 using Antd.Wpf.Controls.Internal;
@@ -25,6 +26,7 @@ namespace Antd.Wpf.Controls
         }
 
         private readonly DependencyPropertyDescriptor _openDescriptor;
+        private DependencyPropertyDescriptor _itemsSourceHook;
 
         public Select()
         {
@@ -356,6 +358,61 @@ namespace Antd.Wpf.Controls
             _alignPass = 0;
             Dispatcher.BeginInvoke(new Action(AlignPopupToField), System.Windows.Threading.DispatcherPriority.Loaded);
         }
+        // ---------------------------------------------------------------- grouping
+
+        public static readonly DependencyProperty GroupMemberPathProperty = DependencyProperty.Register(
+            "GroupMemberPath", typeof(string), typeof(Select),
+            new FrameworkPropertyMetadata(null, OnGroupMemberPathChanged));
+
+        /// <summary>
+        /// Property name used to group the options (antd's Select.OptGroup). The dropdown grows a
+        /// header per group; filtering and multi-select keep working because only the view changes.
+        /// </summary>
+        public string GroupMemberPath
+        {
+            get { return (string)GetValue(GroupMemberPathProperty); }
+            set { SetValue(GroupMemberPathProperty, value); }
+        }
+
+        private static void OnGroupMemberPathChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            ((Select)d).ApplyGrouping();
+        }
+
+        private void ApplyGrouping()
+        {
+            string path = GroupMemberPath;
+
+            if (ItemsSource != null)
+            {
+                ICollectionView view = CollectionViewSource.GetDefaultView(ItemsSource);
+                if (view != null)
+                {
+                    view.GroupDescriptions.Clear();
+                    if (!string.IsNullOrEmpty(path)) view.GroupDescriptions.Add(new PropertyGroupDescription(path));
+                    view.Refresh();
+                }
+            }
+
+            GroupStyle.Clear();
+            if (string.IsNullOrEmpty(path))
+            {
+                GroupStyle.Clear();
+                return;
+            }
+
+#pragma warning disable 618
+            var header = new FrameworkElementFactory(typeof(TextBlock));
+#pragma warning restore 618
+
+            header.SetBinding(TextBlock.TextProperty, new Binding("Name"));
+            header.SetValue(TextBlock.FontSizeProperty, 12.0);
+            header.SetValue(TextBlock.FontWeightProperty, FontWeights.SemiBold);
+            header.SetValue(TextBlock.MarginProperty, new Thickness(4, 6, 4, 2));
+            header.SetValue(TextBlock.ForegroundProperty, ThemeManager.Current.Snapshot.Brush("colorTextTertiary"));
+
+            GroupStyle.Add(new GroupStyle { HeaderTemplate = new DataTemplate { VisualTree = header } });
+        }
         private void OnPopupOpenedHookClicks(object sender, EventArgs e)
         {
             if (_popup == null) return;
@@ -509,6 +566,15 @@ namespace Antd.Wpf.Controls
             base.OnApplyTemplate();
 
             var popup = AntdMotion.Configure(GetTemplateChild("PART_Popup") as System.Windows.Controls.Primitives.Popup);
+            // ItemsSource usually arrives after GroupMemberPath in XAML, so grouping is re-applied
+            // whenever the source changes.
+            if (_itemsSourceHook == null)
+            {
+                _itemsSourceHook = DependencyPropertyDescriptor.FromProperty(ItemsSourceProperty, typeof(Select));
+                _itemsSourceHook.AddValueChanged(this, delegate { ApplyGrouping(); });
+            }
+
+            ApplyGrouping();
             PopupAnchor.Attach(popup, this);
 
             // The popup closes through several paths (selection, click-away, programmatic). Clearing

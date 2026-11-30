@@ -24,8 +24,48 @@ namespace Antd.Wpf.Controls
             IsEnabledChanged += OnIsEnabledChanged;
             ThemeLink.Attach(this, UpdateVisualState);
             UpdateVisualState();
+            ApplyMultiline();
         }
 
+        // ---------------------------------------------------------------- multiline
+
+        public static readonly DependencyProperty IsMultilineProperty = DependencyProperty.Register(
+            "IsMultiline", typeof(bool), typeof(Input),
+            new FrameworkPropertyMetadata(false, OnMultilineChanged));
+
+        /// <summary>
+        /// Turns the single-line field into a text area: Enter inserts a line break, long lines wrap
+        /// and the field stops forcing its 30px height.
+        /// </summary>
+        public bool IsMultiline
+        {
+            get { return (bool)GetValue(IsMultilineProperty); }
+            set { SetValue(IsMultilineProperty, value); }
+        }
+
+        private static void OnMultilineChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            ((Input)d).ApplyMultiline();
+        }
+
+        private void ApplyMultiline()
+        {
+            if (IsMultiline)
+            {
+                AcceptsReturn = true;
+                TextWrapping = TextWrapping.Wrap;
+                VerticalContentAlignment = VerticalAlignment.Top;
+                MinLines = 3;
+                if (!double.IsNaN(Height) && Height <= 32) Height = double.NaN;
+            }
+            else
+            {
+                AcceptsReturn = false;
+                TextWrapping = TextWrapping.NoWrap;
+                VerticalContentAlignment = VerticalAlignment.Center;
+                MinLines = 1;
+            }
+        }
         // ---------------------------------------------------------------- properties
 
         public static readonly DependencyProperty SizeProperty = DependencyProperty.Register(

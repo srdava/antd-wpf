@@ -234,6 +234,7 @@ XAML 里引用 token（`{DynamicResource Antd.colorPrimary}`），用 `StaticRes
 | `HasSuffix` | Boolean | false |
 | `HostHeight` | Double | 30 |
 | `IsFocusedState` | Boolean | false |
+| `IsMultiline` | Boolean | false |
 | `Placeholder` | String | "" |
 | `PlaceholderBrush` | Brush | theme token |
 | `Prefix` | Object | null |
@@ -729,11 +730,14 @@ picker.DisabledDate = d => d < DateTime.Today;
 | `Format` | String | "yyyy-MM-dd" |
 | `IsDropDownOpen` | Boolean | false |
 | `IsRange` | Boolean | false |
+| `MaxDate` | Nullable`1 | null |
+| `MinDate` | Nullable`1 | null |
 | `Placeholder` | String | "Select date" |
 | `RangeEnd` | Nullable`1 | null |
 | `RangeStart` | Nullable`1 | null |
 | `SelectedDate` | Nullable`1 | null |
 | `ShowPlaceholder` | Boolean | true |
+| `ShowShortcuts` | Boolean | false |
 
 ### 表单 `Form`
 
@@ -755,6 +759,7 @@ if (!await form.ValidateAsync()) return;   // 含异步校验
 | `ItemSpacing` | Double | NaN |
 | `LabelWidth` | Double | 96 |
 | `Layout` | FormLayout | FormLayout |
+| `ValidationContext` | Object | null |
 
 ### 数字输入框 `InputNumber`
 
@@ -848,6 +853,7 @@ if (!await form.ValidateAsync()) return;   // 含异步校验
 | `CornerRadius` | CornerRadius | CornerRadius |
 | `FilterLocally` | Boolean | true |
 | `Filterable` | Boolean | false |
+| `GroupMemberPath` | String | null |
 | `HasSelection` | Boolean | false |
 | `IsMultiple` | Boolean | false |
 | `MaxTagCount` | Int32 | 0 |
@@ -1355,6 +1361,7 @@ Modal.Info("提示", "保存成功");
 | `DefaultFooterVisibility` | Visibility | Visibility |
 | `DialogWidth` | Double | 520 |
 | `Footer` | Object | null |
+| `IsOkLoading` | Boolean | false |
 | `OkLoading` | Boolean | false |
 | `OkText` | String | null |
 | `ShowCancel` | Boolean | true |
@@ -1380,6 +1387,7 @@ Modal.Info("提示", "保存成功");
 | `IconBrush` | Brush | null |
 | `IconGeometry` | Geometry | GeometryGroup |
 | `IconVisibility` | Visibility | Visibility |
+| `IsConfirming` | Boolean | false |
 | `ShowCancel` | Boolean | true |
 | `ShowIcon` | Boolean | false |
 | `Title` | Object | null |

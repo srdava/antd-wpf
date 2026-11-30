@@ -112,7 +112,7 @@ Reference tokens in XAML (`{DynamicResource Antd.colorPrimary}`); `StaticResourc
 | **Localisation** | `AntdLocale` switches Chinese/English; date formats follow `CultureInfo` |
 | **Reduced motion** | `AntdMotion` follows the OS by default; dialogs, dropdowns and carousels stop |
 
-**Not implemented yet**: editable table cells, cross-field form validation, grouped Select options, week/month DatePicker views, RTL, high-contrast themes, true two-colour two-tone icons. See [capability notes](docs/progress.md) for the full list.
+**Not implemented yet**: editable table cells and the pager, week/month DatePicker views, paged remote search in Select, async Tree loading, RTL, high-contrast themes, true two-colour two-tone icons. See [capability notes](docs/progress.md) for the full list.
 
 ## Development
 

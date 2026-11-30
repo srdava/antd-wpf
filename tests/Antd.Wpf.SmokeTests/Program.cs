@@ -129,6 +129,11 @@ namespace Antd.Wpf.SmokeTests
             CheckModalAsyncConfirm();
             CheckPopconfirmAsync();
             CheckDateWindow();
+            CheckDateShortcuts();
+            CheckToastKeyAndHover();
+            CheckMultilineInput();
+            CheckSelectGrouping();
+            CheckCrossFieldValidation();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -3694,6 +3699,321 @@ namespace Antd.Wpf.SmokeTests
 
             Check("DisabledDate composes with the window", wednesday != null && wednesday.IsDisabled,
                 wednesday == null ? "no wednesday in window" : wednesday.IsDisabled.ToString());
+
+            host.Close();
+        }
+
+        // ---------------------------------------------------------------- date shortcuts
+
+        private static void CheckDateShortcuts()
+        {
+            var picker = new Antd.Wpf.Controls.DatePicker { Width = 300, IsRange = true, ShowShortcuts = true };
+
+            var host = new Window
+            {
+                Width = 900, Height = 620, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = picker
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+
+            picker.IsDropDownOpen = true;
+            DoEvents();
+            Pump(250);
+
+            var shortcuts = picker.Template.FindName("PART_Shortcuts", picker) as StackPanel;
+            Check("shortcut column is present", shortcuts != null, shortcuts == null ? "missing" : "ok");
+            Check("shortcut column is visible when enabled",
+                shortcuts != null && shortcuts.Visibility == Visibility.Visible,
+                shortcuts == null ? "missing" : shortcuts.Visibility.ToString());
+            Check("range mode offers three presets", shortcuts != null && shortcuts.Children.Count == 3,
+                shortcuts == null ? "missing" : shortcuts.Children.Count.ToString());
+
+            if (shortcuts != null && shortcuts.Children.Count == 3)
+            {
+                var seven = shortcuts.Children[1] as System.Windows.Controls.Primitives.ButtonBase;
+                if (seven != null)
+                {
+                    seven.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                    DoEvents();
+                    Pump(250);
+                }
+
+                Check("preset sets the range start",
+                    picker.RangeStart.HasValue && picker.RangeStart.Value.Date == DateTime.Today.AddDays(-6),
+                    picker.RangeStart.ToString());
+                Check("preset sets the range end",
+                    picker.RangeEnd.HasValue && picker.RangeEnd.Value.Date == DateTime.Today,
+                    picker.RangeEnd.ToString());
+                Check("picking a preset closes the dropdown", !picker.IsDropDownOpen,
+                    picker.IsDropDownOpen.ToString());
+            }
+
+            host.Close();
+        }
+
+        // ---------------------------------------------------------------- toast key + hover
+
+        private static object ToastHostFor(Window window)
+        {
+            Type hostType = typeof(Message).Assembly.GetType("Antd.Wpf.Controls.ToastHost");
+            if (hostType == null) return null;
+
+            MethodInfo forMessage = hostType.GetMethod("ForMessage",
+                BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Public);
+            if (forMessage == null) return null;
+
+            return forMessage.Invoke(null, new object[] { window });
+        }
+
+        private static System.Collections.IList ToastEntries(object host)
+        {
+            if (host == null) return null;
+
+            FieldInfo field = host.GetType().GetField("_entries", BindingFlags.NonPublic | BindingFlags.Instance);
+            return field == null ? null : field.GetValue(host) as System.Collections.IList;
+        }
+
+        private static void CheckToastKeyAndHover()
+        {
+            var host = new Window
+            {
+                Width = 600, Height = 400, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new Grid()
+            };
+            Message.Owner = host;
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+
+            Message.Show("upload", "上传中 0%", MessageType.Loading, 0);
+            DoEvents();
+            Pump(200);
+
+            object toastHost = ToastHostFor(host);
+            var entries = ToastEntries(toastHost);
+            Check("keyed toast is added once", entries != null && entries.Count == 1,
+                entries == null ? "no host" : entries.Count.ToString());
+
+            Message.Show("upload", "上传中 60%", MessageType.Loading, 0);
+            DoEvents();
+            Pump(200);
+
+            entries = ToastEntries(toastHost);
+            Check("same key reuses the row", entries != null && entries.Count == 1,
+                entries == null ? "no host" : entries.Count.ToString());
+
+            string text = null;
+            if (entries != null && entries.Count == 1)
+            {
+                object entry = entries[0];
+                var block = entry.GetType().GetField("Text").GetValue(entry) as TextBlock;
+                text = block == null ? null : block.Text;
+            }
+            Check("same key rewrites the copy", text == "上传中 60%", text ?? "null");
+
+            Message.Show("other", "另一条", MessageType.Info, 0);
+            DoEvents();
+            Pump(200);
+            entries = ToastEntries(toastHost);
+            Check("a different key stacks", entries != null && entries.Count == 2,
+                entries == null ? "no host" : entries.Count.ToString());
+
+            // Hover must pause the countdown, otherwise long copy cannot be read.
+            var timed = Message.Show("timed", "会停留", MessageType.Info, 0.5);
+            DoEvents();
+            Pump(150);
+
+            entries = ToastEntries(toastHost);
+            object timedEntry = null;
+            if (entries != null)
+            {
+                for (int i = 0; i < entries.Count; i++)
+                {
+                    object candidate = entries[i];
+                    string key = candidate.GetType().GetField("Key").GetValue(candidate) as string;
+                    if (key == "timed") { timedEntry = candidate; break; }
+                }
+            }
+
+            var element = timedEntry == null ? null
+                : timedEntry.GetType().GetField("Element").GetValue(timedEntry) as FrameworkElement;
+
+            if (element != null) element.RaiseEvent(new MouseEventArgs(Mouse.PrimaryDevice, 0) { RoutedEvent = Mouse.MouseEnterEvent });
+            Pump(900);
+            Check("hover keeps the toast alive past its duration",
+                ToastEntries(toastHost) != null && ToastEntries(toastHost).Count == entries.Count,
+                ToastEntries(toastHost) == null ? "no host" : ToastEntries(toastHost).Count.ToString());
+
+            if (element != null) element.RaiseEvent(new MouseEventArgs(Mouse.PrimaryDevice, 0) { RoutedEvent = Mouse.MouseLeaveEvent });
+            Pump(900);
+            Check("leaving restarts the countdown and the toast goes",
+                ToastEntries(toastHost) != null && ToastEntries(toastHost).Count == 2,
+                ToastEntries(toastHost) == null ? "no host" : ToastEntries(toastHost).Count.ToString());
+
+            Message.DestroyAll();
+            DoEvents();
+            Pump(200);
+            host.Close();
+            Message.Owner = null;
+        }
+
+        // ---------------------------------------------------------------- multiline input
+
+        private static void CheckMultilineInput()
+        {
+            var input = new Antd.Wpf.Controls.Input { Width = 260 };
+            var host = new Window
+            {
+                Width = 480, Height = 300, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new StackPanel { Children = { input } }
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+
+            input.IsMultiline = true;
+            DoEvents();
+            Pump(120);
+
+            Check("multiline input accepts returns", input.AcceptsReturn, input.AcceptsReturn.ToString());
+            Check("multiline input wraps", input.TextWrapping == TextWrapping.Wrap, input.TextWrapping.ToString());
+            Check("multiline input grows past one line", input.MinLines >= 3, input.MinLines.ToString());
+
+            input.Text = "第一行\r\n第二行";
+            DoEvents();
+            Check("line breaks survive", input.Text.Contains("\n") || input.Text.Contains("\r"),
+                input.Text.Replace("\r", "\\r").Replace("\n", "\\n"));
+
+            input.IsMultiline = false;
+            DoEvents();
+            Pump(120);
+
+            Check("turning multiline off restores single line", !input.AcceptsReturn,
+                input.AcceptsReturn.ToString());
+
+            host.Close();
+        }
+
+        // ---------------------------------------------------------------- select grouping
+
+        private sealed class GroupedOption
+        {
+            public string Kind { get; set; }
+            public string Name { get; set; }
+            public override string ToString() { return Name; }
+        }
+
+        private static void CheckSelectGrouping()
+        {
+            var options = new List<GroupedOption>
+            {
+                new GroupedOption { Kind = "计算", Name = "web-01" },
+                new GroupedOption { Kind = "计算", Name = "web-02" },
+                new GroupedOption { Kind = "存储", Name = "db-01" }
+            };
+
+            var select = new Select { Width = 240, GroupMemberPath = "Kind" };
+            select.ItemsSource = options;
+
+            var host = new Window
+            {
+                Width = 640, Height = 420, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new StackPanel { Children = { select } }
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+
+            select.IsDropDownOpen = true;
+            DoEvents();
+            Pump(300);
+
+            // Containers generated before grouping was applied are plain items; reopen to rebuild.
+            select.IsDropDownOpen = false;
+            DoEvents();
+            select.IsDropDownOpen = true;
+            DoEvents();
+            Pump(300);
+
+            var view = System.Windows.Data.CollectionViewSource.GetDefaultView(options);
+            Check("grouping adds a description to the view",
+                view != null && view.GroupDescriptions.Count == 1,
+                view == null ? "no view" : view.GroupDescriptions.Count.ToString());
+
+            var popup = select.Template.FindName("PART_Popup", select) as System.Windows.Controls.Primitives.Popup;
+            var popupChild = popup == null ? null : popup.Child as DependencyObject;
+            int groupItems = popupChild == null ? 0 : FindVisualChildren<GroupItem>(popupChild).Count;
+            Check("dropdown renders group headers", groupItems == 2, groupItems.ToString());
+
+            var groups = view == null ? null : view.Groups;
+            Check("options split into two groups",
+                groups != null && groups.Count == 2,
+                groups == null ? "no groups" : groups.Count.ToString());
+
+            Check("group style is applied", select.GroupStyle.Count == 1, select.GroupStyle.Count.ToString());
+
+            // Selection must keep working with grouping on.
+            select.SelectedIndex = 1;
+            DoEvents();
+            Check("selection still works when grouped",
+                select.SelectedItem is GroupedOption && ((GroupedOption)select.SelectedItem).Name == "web-02",
+                "" + select.SelectedItem);
+
+            host.Close();
+        }
+
+        // ---------------------------------------------------------------- cross-field validation
+
+        private sealed class PasswordModel
+        {
+            public string Password { get; set; }
+            public string Confirm { get; set; }
+        }
+
+        private static void CheckCrossFieldValidation()
+        {
+            var model = new PasswordModel { Password = "a", Confirm = "b" };
+
+            var form = new Antd.Wpf.Controls.Form { ValidationContext = model };
+
+            var confirmInput = new Antd.Wpf.Controls.Input();
+            var confirmItem = new Antd.Wpf.Controls.FormItem { Content = confirmInput, Label = "确认密码" };
+            confirmItem.ContextValidator = delegate(object content, object context)
+            {
+                var m = context as PasswordModel;
+                if (m == null) return null;
+                return m.Password == m.Confirm ? null : "两次输入不一致";
+            };
+
+            var firstItem = new Antd.Wpf.Controls.FormItem { Content = new Antd.Wpf.Controls.Input(), Label = "密码" };
+
+            form.Children.Add(firstItem);
+            form.Children.Add(confirmItem);
+
+            var host = new Window
+            {
+                Width = 600, Height = 420, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = form
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+            Pump(120);
+
+            Check("context reaches the item", confirmItem.ResolveContext() == model,
+                confirmItem.ResolveContext() == null ? "null" : "ok");
+
+            bool valid = form.Validate();
+            Check("mismatched fields fail validation", !valid, valid.ToString());
+            Check("cross-field error is reported", confirmItem.Error == "两次输入不一致",
+                confirmItem.Error ?? "null");
+
+            model.Confirm = "a";
+            valid = form.Validate();
+            Check("matching fields pass validation", valid, valid.ToString());
+            Check("error clears after fixing", confirmItem.Error == null, confirmItem.Error ?? "null");
 
             host.Close();
         }

@@ -112,7 +112,7 @@ XAML 里统一用 `{DynamicResource Antd.colorPrimary}` 这类 token 名；`Stat
 | **本地化** | `AntdLocale` 中英切换；日期格式跟随 `CultureInfo` |
 | **减动效** | `AntdMotion` 默认跟随系统，关闭后弹窗 / 下拉 / 轮播全部静止 |
 
-**尚未实现**：Table 可编辑单元格、Form 跨字段联动、Select 分组、DatePicker 周/月视图、RTL、高对比度、twotone 双色渲染。完整清单见 [能力边界](docs/progress.md)。
+**尚未实现**：Table 可编辑单元格与分页器、DatePicker 周/月视图、Select 远程分页、Tree 异步加载、RTL、高对比度、twotone 双色渲染。完整清单见 [能力边界](docs/progress.md)。
 
 ## 开发
 

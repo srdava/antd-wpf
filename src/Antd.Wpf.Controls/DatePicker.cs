@@ -120,6 +120,70 @@ namespace Antd.Wpf.Controls
             set { SetValue(DisabledDateProperty, value); }
         }
 
+        public static readonly DependencyProperty ShowShortcutsProperty = DependencyProperty.Register(
+            "ShowShortcuts", typeof(bool), typeof(DatePicker),
+            new FrameworkPropertyMetadata(false, OnShortcutsChanged));
+
+        /// <summary>Shows the antd preset column (today / last 7 days / last 30 days) beside the calendar.</summary>
+        public bool ShowShortcuts
+        {
+            get { return (bool)GetValue(ShowShortcutsProperty); }
+            set { SetValue(ShowShortcutsProperty, value); }
+        }
+
+        private static void OnShortcutsChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            ((DatePicker)d).BuildShortcuts();
+        }
+
+        private void BuildShortcuts()
+        {
+            var host = GetTemplateChild("PART_Shortcuts") as StackPanel;
+            if (host == null) return;
+
+            host.Children.Clear();
+            host.Visibility = ShowShortcuts ? Visibility.Visible : Visibility.Collapsed;
+            if (!ShowShortcuts) return;
+
+            AddShortcut(host, AntdLocale.Current.Today, 0);
+            if (IsRange)
+            {
+                AddShortcut(host, AntdLocale.Current.Last7Days, 6);
+                AddShortcut(host, AntdLocale.Current.Last30Days, 29);
+            }
+        }
+
+        private void AddShortcut(StackPanel host, string text, int daysBack)
+        {
+            var button = new Button
+            {
+                Content = text,
+                Variant = ButtonVariant.Link,
+                Size = AntdSize.Small,
+                HorizontalContentAlignment = HorizontalAlignment.Left,
+                Margin = new Thickness(0, 0, 0, 2)
+            };
+
+            button.Click += delegate
+            {
+                DateTime end = DateTime.Today;
+                DateTime start = end.AddDays(-daysBack);
+
+                if (IsRange)
+                {
+                    SetCurrentValue(RangeStartProperty, start);
+                    SetCurrentValue(RangeEndProperty, end);
+                }
+                else
+                {
+                    SetCurrentValue(SelectedDateProperty, end);
+                }
+
+                SetCurrentValue(IsDropDownOpenProperty, false);
+            };
+
+            host.Children.Add(button);
+        }
         public static readonly DependencyProperty MinDateProperty = DependencyProperty.Register(
             "MinDate", typeof(DateTime?), typeof(DatePicker),
             new FrameworkPropertyMetadata(null, OnDisabledDateChanged));
@@ -248,6 +312,7 @@ namespace Antd.Wpf.Controls
 
             if (_today != null) _today.Content = AntdLocale.Current.Today;
             SyncDisabledRule();
+            BuildShortcuts();
             if (_endCalendar != null) _endCalendar.Visibility = IsRange ? Visibility.Visible : Visibility.Collapsed;
             if (_field != null) _field.MouseLeftButtonUp += OnFieldClick;
             if (_clear != null) _clear.Click += OnClearClick;
