@@ -1293,6 +1293,7 @@
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="Auto" />
                                         <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
                                     </Grid.RowDefinitions>
 
                                     <Grid x:Name="SearchHost" Grid.Row="0" Visibility="Collapsed" Margin="2,2,2,4">
@@ -1315,6 +1316,13 @@
                                                   VirtualizingPanel.VirtualizationMode="Recycling">
                                         <ItemsPresenter />
                                     </ScrollViewer>
+
+                                    <Border x:Name="PART_LoadMoreHost" Grid.Row="2" Visibility="Collapsed"
+                                            BorderBrush="{DynamicResource Antd.colorSplit}" BorderThickness="0,1,0,0"
+                                            Margin="0,4,0,0" Padding="0,2,0,0">
+                                        <antd:Button x:Name="PART_LoadMore" Variant="Link" Size="Small"
+                                                HorizontalAlignment="Center" />
+                                    </Border>
                                 </Grid>
                             </Border>
                         </Popup>

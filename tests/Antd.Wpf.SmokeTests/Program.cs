@@ -135,6 +135,7 @@ namespace Antd.Wpf.SmokeTests
             CheckSelectGrouping();
             CheckCrossFieldValidation();
             CheckSelectSeam();
+            CheckSelectRemoteHelpers();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -4038,6 +4039,78 @@ namespace Antd.Wpf.SmokeTests
             Check("thin select still resolves its template",
                 select.Template == null || select.Template.VisualTree != null,
                 "template pending");
+        }
+
+        // ---------------------------------------------------------------- select remote helpers
+
+        private static void CheckSelectRemoteHelpers()
+        {
+            var select = new Antd.Wpf.Controls.Select
+            {
+                Width = 240,
+                Filterable = true,
+                FilterLocally = true,
+                SearchDelay = 200,
+                ShowLoadMore = true
+            };
+            select.Items.Add("甲");
+            select.Items.Add("乙");
+
+            int loadMoreCalls = 0;
+            select.LoadMoreRequested += delegate { loadMoreCalls++; };
+
+            var host = new Window
+            {
+                Width = 640, Height = 460, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new StackPanel { Children = { select } }
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+
+            select.IsDropDownOpen = true;
+            DoEvents();
+            Pump(250);
+
+            // footer
+            var host2 = select.Template.FindName("PART_LoadMoreHost", select) as FrameworkElement;
+            var button = select.Template.FindName("PART_LoadMore", select) as Antd.Wpf.Controls.Button;
+            Check("load more footer appears when enabled",
+                host2 != null && host2.Visibility == Visibility.Visible,
+                host2 == null ? "missing" : host2.Visibility.ToString());
+            Check("load more button is present", button != null, button == null ? "missing" : "ok");
+
+            if (button != null)
+            {
+                button.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                DoEvents();
+                Pump(120);
+            }
+
+            Check("pressing the footer asks the host for more", loadMoreCalls == 1, loadMoreCalls.ToString());
+            Check("footer shows a busy state", select.IsLoadingMore, select.IsLoadingMore.ToString());
+
+            select.CompleteLoadMore();
+            DoEvents();
+            Check("host can release the busy state", !select.IsLoadingMore, select.IsLoadingMore.ToString());
+
+            // search delay
+            var box = select.Template.FindName("PART_SearchBox", select) as TextBox;
+            Check("search box is available", box != null, box == null ? "missing" : "ok");
+
+            if (box != null)
+            {
+                box.Text = "zzz";
+                DoEvents();
+                Check("delayed search does not filter on the keystroke", select.Items.Count == 2,
+                    select.Items.Count.ToString());
+
+                Pump(400);
+                Check("delayed search filters after the delay", select.Items.Count == 0,
+                    select.Items.Count.ToString());
+            }
+
+            host.Close();
         }
 
         private static void DoEvents()

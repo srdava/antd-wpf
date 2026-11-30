@@ -466,9 +466,130 @@ namespace Antd.Wpf.Controls
 
             base.OnKeyDown(e);
         }
+        // ---------------------------------------------------------------- remote search
+
+        public static readonly DependencyProperty SearchDelayProperty = DependencyProperty.Register(
+            "SearchDelay", typeof(int), typeof(SelectBase),
+            new FrameworkPropertyMetadata(0));
+
+        /// <summary>
+        /// Milliseconds to wait before applying a keystroke. Zero filters immediately; set this when
+        /// <see cref="FilterLocally"/> is false so each character does not fire a request.
+        /// </summary>
+        public int SearchDelay
+        {
+            get { return (int)GetValue(SearchDelayProperty); }
+            set { SetValue(SearchDelayProperty, value); }
+        }
+
+        private System.Windows.Threading.DispatcherTimer _searchTimer;
+
+        public static readonly DependencyProperty ShowLoadMoreProperty = DependencyProperty.Register(
+            "ShowLoadMore", typeof(bool), typeof(SelectBase),
+            new FrameworkPropertyMetadata(false, OnAppearanceChanged));
+
+        /// <summary>Shows a footer button in the dropdown for paged loading.</summary>
+        public bool ShowLoadMore
+        {
+            get { return (bool)GetValue(ShowLoadMoreProperty); }
+            set { SetValue(ShowLoadMoreProperty, value); }
+        }
+
+        private static readonly DependencyPropertyKey IsLoadingMoreKey = DependencyProperty.RegisterReadOnly(
+            "IsLoadingMore", typeof(bool), typeof(SelectBase), new FrameworkPropertyMetadata(false));
+
+        public static readonly DependencyProperty IsLoadingMoreProperty = IsLoadingMoreKey.DependencyProperty;
+
+        /// <summary>True while the host is fetching the next page; the footer shows a spinner text.</summary>
+        public bool IsLoadingMore
+        {
+            get { return (bool)GetValue(IsLoadingMoreProperty); }
+            private set { SetValue(IsLoadingMoreKey, value); }
+        }
+
+        /// <summary>Raised when the footer button is pressed; the host loads more items and clears IsLoadingMore.</summary>
+        public event EventHandler LoadMoreRequested;
+
+        internal void RaiseLoadMore()
+        {
+            if (IsLoadingMore) return;
+
+            SetValue(IsLoadingMoreKey, true);
+            EventHandler handler = LoadMoreRequested;
+            if (handler != null) handler(this, EventArgs.Empty);
+
+            // Hosts that do not reset the flag would otherwise stay disabled forever.
+            if (_loadMoreReset == null)
+            {
+                _loadMoreReset = new System.Windows.Threading.DispatcherTimer
+                {
+                    Interval = TimeSpan.FromSeconds(8)
+                };
+                _loadMoreReset.Tick += delegate
+                {
+                    _loadMoreReset.Stop();
+                    SetValue(IsLoadingMoreKey, false);
+                };
+            }
+
+            _loadMoreReset.Stop();
+            _loadMoreReset.Start();
+        }
+
+        /// <summary>Called by the host when the page has arrived.</summary>
+        public void CompleteLoadMore()
+        {
+            if (_loadMoreReset != null) _loadMoreReset.Stop();
+            SetValue(IsLoadingMoreKey, false);
+        }
+
+        private System.Windows.Threading.DispatcherTimer _loadMoreReset;
+
+        private void OnLoadMoreClick(object sender, RoutedEventArgs e)
+        {
+            RaiseLoadMore();
+            UpdateLoadMore(GetTemplateChild("PART_LoadMoreHost") as System.Windows.FrameworkElement,
+                GetTemplateChild("PART_LoadMore") as Button);
+        }
+
+        private void UpdateLoadMore(System.Windows.FrameworkElement host, Button button)
+        {
+            if (host != null) host.Visibility = ShowLoadMore ? Visibility.Visible : Visibility.Collapsed;
+            if (button == null) return;
+
+            button.Content = IsLoadingMore ? AntdLocale.Current.Uploading : AntdLocale.Current.LoadMore;
+            button.IsEnabled = !IsLoadingMore;
+        }
+
+        private void ScheduleFilter(string text)
+        {
+            int delay = SearchDelay;
+            if (delay <= 0)
+            {
+                ApplyFilter(text);
+                return;
+            }
+
+            if (_searchTimer == null)
+            {
+                _searchTimer = new System.Windows.Threading.DispatcherTimer();
+                _searchTimer.Tick += delegate
+                {
+                    _searchTimer.Stop();
+                    ApplyFilter(_pendingSearch == null ? string.Empty : _pendingSearch);
+                };
+            }
+
+            _pendingSearch = text;
+            _searchTimer.Stop();
+            _searchTimer.Interval = TimeSpan.FromMilliseconds(delay);
+            _searchTimer.Start();
+        }
+
+        private string _pendingSearch;
         private void OnSearchTextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
         {
-            ApplyFilter(_searchBox.Text);
+            ScheduleFilter(_searchBox.Text);
 
             EventHandler<string> handler = SearchTextChanged;
             if (handler != null) handler(this, _searchBox.Text);
@@ -570,6 +691,16 @@ namespace Antd.Wpf.Controls
             }
 
             ApplyGrouping();
+
+            var loadMoreHost = GetTemplateChild("PART_LoadMoreHost") as System.Windows.FrameworkElement;
+            var loadMore = GetTemplateChild("PART_LoadMore") as Button;
+            if (loadMore != null)
+            {
+                loadMore.Click -= OnLoadMoreClick;
+                loadMore.Click += OnLoadMoreClick;
+            }
+
+            UpdateLoadMore(loadMoreHost, loadMore);
             PopupAnchor.Attach(popup, this);
 
             // The popup closes through several paths (selection, click-away, programmatic). Clearing
@@ -679,6 +810,9 @@ namespace Antd.Wpf.Controls
             SetValue(CanClearSelectionKey, AllowClear && hasSelection && IsEnabled);
             SetValue(PlaceholderBrushKey, snapshot.Brush("colorTextPlaceholder"));
             SetValue(ArrowBrushKey, snapshot.Brush(IsEnabled ? "colorTextTertiary" : "colorTextDisabled"));
+
+            UpdateLoadMore(GetTemplateChild("PART_LoadMoreHost") as System.Windows.FrameworkElement,
+                GetTemplateChild("PART_LoadMore") as Button);
         }
 
         protected override void OnMouseEnter(System.Windows.Input.MouseEventArgs e)

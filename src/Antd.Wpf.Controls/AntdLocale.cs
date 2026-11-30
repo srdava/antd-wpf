@@ -22,6 +22,7 @@ namespace Antd.Wpf.Controls
             Search = "Search";
             Today = "Today";
             Uploading = "uploading";
+            LoadMore = "Load more";
             UploadDone = "done";
             UploadFailed = "upload failed";
             UploadCancelled = "cancelled";
@@ -60,6 +61,9 @@ namespace Antd.Wpf.Controls
 
         /// <summary>Upload row states.</summary>
         public string Uploading { get; set; }
+
+        /// <summary>Paged dropdown footer.</summary>
+        public string LoadMore { get; set; }
         public string UploadDone { get; set; }
         public string UploadFailed { get; set; }
         public string UploadCancelled { get; set; }
@@ -90,6 +94,7 @@ namespace Antd.Wpf.Controls
             strings.Search = "搜索";
             strings.Today = "今天";
             strings.Uploading = "上传中";
+            strings.LoadMore = "加载更多";
             strings.UploadDone = "已完成";
             strings.UploadFailed = "上传失败";
             strings.UploadCancelled = "已取消";
@@ -114,6 +119,7 @@ namespace Antd.Wpf.Controls
                 Search = Search,
                 Today = Today,
                 Uploading = Uploading,
+                LoadMore = LoadMore,
                 UploadDone = UploadDone,
                 UploadFailed = UploadFailed,
                 UploadCancelled = UploadCancelled,

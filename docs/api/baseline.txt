@@ -11,6 +11,7 @@ E:Antd.Wpf.Controls.Modal.Ok
 E:Antd.Wpf.Controls.Pagination.PageChanged
 E:Antd.Wpf.Controls.Popconfirm.Canceled
 E:Antd.Wpf.Controls.Popconfirm.Confirmed
+E:Antd.Wpf.Controls.SelectBase.LoadMoreRequested
 E:Antd.Wpf.Controls.SelectBase.SearchTextChanged
 E:Antd.Wpf.Controls.Tag.Closed
 E:Antd.Wpf.Controls.Tour.Finished
@@ -473,11 +474,14 @@ F:Antd.Wpf.Controls.SelectBase.FilterLocallyProperty : System.Windows.Dependency
 F:Antd.Wpf.Controls.SelectBase.FilterableProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.SelectBase.GroupMemberPathProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.SelectBase.HasSelectionProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectBase.IsLoadingMoreProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.SelectBase.IsMultipleProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.SelectBase.MaxTagCountProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.SelectBase.PlaceholderBrushProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.SelectBase.PlaceholderProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectBase.SearchDelayProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.SelectBase.SelectedItemsProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectBase.ShowLoadMoreProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.SelectBase.SizeProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.SelectBase.StatusProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Sider.CollapsedProperty : System.Windows.DependencyProperty
@@ -734,6 +738,7 @@ M:Antd.Wpf.Controls.Radio.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Result.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Row.BreakpointFor(System.Double) -> Antd.Wpf.Controls.Breakpoint
 M:Antd.Wpf.Controls.Segmented.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.SelectBase.CompleteLoadMore() -> System.Void
 M:Antd.Wpf.Controls.SelectBase.OnApplyTemplate() -> System.Void
 M:Antd.Wpf.Controls.SelectBase.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Slider.UpdateVisualState() -> System.Void
@@ -865,6 +870,7 @@ P:Antd.Wpf.Controls.AntdStrings.Collapse : System.String [get;set]
 P:Antd.Wpf.Controls.AntdStrings.Expand : System.String [get;set]
 P:Antd.Wpf.Controls.AntdStrings.Last30Days : System.String [get;set]
 P:Antd.Wpf.Controls.AntdStrings.Last7Days : System.String [get;set]
+P:Antd.Wpf.Controls.AntdStrings.LoadMore : System.String [get;set]
 P:Antd.Wpf.Controls.AntdStrings.NoData : System.String [get;set]
 P:Antd.Wpf.Controls.AntdStrings.Ok : System.String [get;set]
 P:Antd.Wpf.Controls.AntdStrings.Remove : System.String [get;set]
@@ -1227,11 +1233,14 @@ P:Antd.Wpf.Controls.SelectBase.FilterLocally : System.Boolean [get;set]
 P:Antd.Wpf.Controls.SelectBase.Filterable : System.Boolean [get;set]
 P:Antd.Wpf.Controls.SelectBase.GroupMemberPath : System.String [get;set]
 P:Antd.Wpf.Controls.SelectBase.HasSelection : System.Boolean [get]
+P:Antd.Wpf.Controls.SelectBase.IsLoadingMore : System.Boolean [get]
 P:Antd.Wpf.Controls.SelectBase.IsMultiple : System.Boolean [get;set]
 P:Antd.Wpf.Controls.SelectBase.MaxTagCount : System.Int32 [get;set]
 P:Antd.Wpf.Controls.SelectBase.Placeholder : System.String [get;set]
 P:Antd.Wpf.Controls.SelectBase.PlaceholderBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.SelectBase.SearchDelay : System.Int32 [get;set]
 P:Antd.Wpf.Controls.SelectBase.SelectedItems : System.Collections.ObjectModel.ObservableCollection<System.Object> [get]
+P:Antd.Wpf.Controls.SelectBase.ShowLoadMore : System.Boolean [get;set]
 P:Antd.Wpf.Controls.SelectBase.Size : Antd.Wpf.Controls.AntdSize [get;set]
 P:Antd.Wpf.Controls.SelectBase.Status : Antd.Wpf.Controls.AntdStatus [get;set]
 P:Antd.Wpf.Controls.Sider.Collapsed : System.Boolean [get;set]
