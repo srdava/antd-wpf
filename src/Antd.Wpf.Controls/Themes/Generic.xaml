@@ -4619,6 +4619,7 @@
                                                      Content="{TemplateBinding ConfirmText}"
                                                      Size="Small"
                                                      Variant="Primary"
+                                                     Loading="{TemplateBinding IsConfirming}"
                                                      Margin="8,0,0,0" />
                                     </StackPanel>
                                 </StackPanel>

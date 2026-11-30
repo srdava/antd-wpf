@@ -508,6 +508,23 @@ namespace Antd.Wpf.Controls
             private set { SetValue(IconVisibilityKey, value); }
         }
 
+        private static readonly DependencyPropertyKey IsConfirmingKey = DependencyProperty.RegisterReadOnly(
+            "IsConfirming", typeof(bool), typeof(Popconfirm), new FrameworkPropertyMetadata(false));
+
+        public static readonly DependencyProperty IsConfirmingProperty = IsConfirmingKey.DependencyProperty;
+
+        /// <summary>True while <see cref="ConfirmAction"/> is running; the bubble stays open.</summary>
+        public bool IsConfirming
+        {
+            get { return (bool)GetValue(IsConfirmingProperty); }
+            private set { SetValue(IsConfirmingKey, value); }
+        }
+
+        /// <summary>
+        /// Async confirmation. When set, pressing confirm keeps the bubble open with a loading
+        /// button until the task completes; a fault leaves it open.
+        /// </summary>
+        public Func<System.Threading.Tasks.Task> ConfirmAction { get; set; }
         /// <summary>Raised when the confirm button is pressed; the bubble closes first.</summary>
         public event EventHandler Confirmed;
 
@@ -531,9 +548,37 @@ namespace Antd.Wpf.Controls
 
         internal void HandleConfirm()
         {
+            if (ConfirmAction != null)
+            {
+                RunConfirmAsync();
+                return;
+            }
+
             SetCurrentValue(IsOpenProperty, false);
             EventHandler handler = Confirmed;
             if (handler != null) handler(this, EventArgs.Empty);
+        }
+
+        private async void RunConfirmAsync()
+        {
+            if (IsConfirming) return;
+
+            IsConfirming = true;
+            try
+            {
+                await ConfirmAction();
+                SetCurrentValue(IsOpenProperty, false);
+                EventHandler handler = Confirmed;
+                if (handler != null) handler(this, EventArgs.Empty);
+            }
+            catch (Exception)
+            {
+                // Keep the bubble open so the failure stays visible.
+            }
+            finally
+            {
+                IsConfirming = false;
+            }
         }
 
         internal void HandleCancel()

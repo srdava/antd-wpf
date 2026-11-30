@@ -127,6 +127,7 @@ namespace Antd.Wpf.SmokeTests
             CheckSelectPopupGeometry();
             CheckPickerShadows();
             CheckModalAsyncConfirm();
+            CheckPopconfirmAsync();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -3531,6 +3532,78 @@ namespace Antd.Wpf.SmokeTests
             if (failing != null) failing.Close();
             DoEvents();
             Pump(300);
+            host.Close();
+        }
+
+        // ---------------------------------------------------------------- async popconfirm
+
+        private static void CheckPopconfirmAsync()
+        {
+            var root = new Grid();
+            var host = new Window
+            {
+                Width = 640, Height = 420, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = root
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+
+            var gate = new TaskCompletionSource<bool>();
+            int confirmed = 0;
+
+            var pop = new Popconfirm { Title = "删除确认" };
+            pop.ConfirmAction = delegate { return gate.Task; };
+            pop.Confirmed += delegate { confirmed++; };
+            root.Children.Add(pop);
+
+            pop.IsOpen = true;
+            DoEvents();
+            Pump(200);
+
+            var ok = pop.Template.FindName("PART_Ok", pop) as Antd.Wpf.Controls.Button;
+            Check("popconfirm exposes its confirm button", ok != null, ok == null ? "missing" : "ok");
+            if (ok == null)
+            {
+                host.Close();
+                return;
+            }
+
+            ok.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+            DoEvents();
+            Pump(250);
+
+            Check("async popconfirm stays open while confirming", pop.IsOpen, pop.IsOpen.ToString());
+            Check("async popconfirm shows a loading confirm button", pop.IsConfirming, pop.IsConfirming.ToString());
+            Check("async popconfirm does not fire Confirmed early", confirmed == 0, confirmed.ToString());
+
+            gate.SetResult(true);
+            DoEvents();
+            Pump(400);
+
+            Check("async popconfirm closes after success", !pop.IsOpen, pop.IsOpen.ToString());
+            Check("async popconfirm fires Confirmed once", confirmed == 1, confirmed.ToString());
+
+            var boom = new TaskCompletionSource<bool>();
+            var failing = new Popconfirm { Title = "会失败" };
+            failing.ConfirmAction = delegate { return boom.Task; };
+            root.Children.Add(failing);
+            failing.IsOpen = true;
+            DoEvents();
+            Pump(200);
+
+            var failOk = failing.Template.FindName("PART_Ok", failing) as Antd.Wpf.Controls.Button;
+            if (failOk != null) failOk.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+            DoEvents();
+            Pump(200);
+
+            boom.SetException(new InvalidOperationException("nope"));
+            DoEvents();
+            Pump(400);
+
+            Check("a failed async popconfirm stays open", failing.IsOpen, failing.IsOpen.ToString());
+            Check("a failed async popconfirm clears loading", !failing.IsConfirming, failing.IsConfirming.ToString());
+
             host.Close();
         }
 
