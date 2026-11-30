@@ -205,6 +205,10 @@ namespace Antd.Wpf.Controls
                 case AntdPlacement.TopRight:
                 case AntdPlacement.BottomLeft:
                 case AntdPlacement.BottomRight:
+                case AntdPlacement.LeftTop:
+                case AntdPlacement.LeftBottom:
+                case AntdPlacement.RightTop:
+                case AntdPlacement.RightBottom:
                     _popup.Placement = PlacementMode.Custom;
                     _popup.CustomPopupPlacementCallback = PlaceAtCorner;
                     _popup.HorizontalOffset = 0;
@@ -250,8 +254,20 @@ namespace Antd.Wpf.Controls
 
         private static bool IsCorner(AntdPlacement placement)
         {
-            return placement == AntdPlacement.TopLeft || placement == AntdPlacement.TopRight
-                || placement == AntdPlacement.BottomLeft || placement == AntdPlacement.BottomRight;
+            switch (placement)
+            {
+                case AntdPlacement.TopLeft:
+                case AntdPlacement.TopRight:
+                case AntdPlacement.BottomLeft:
+                case AntdPlacement.BottomRight:
+                case AntdPlacement.LeftTop:
+                case AntdPlacement.LeftBottom:
+                case AntdPlacement.RightTop:
+                case AntdPlacement.RightBottom:
+                    return true;
+                default:
+                    return false;
+            }
         }
 
         /// <summary>
@@ -269,22 +285,59 @@ namespace Antd.Wpf.Controls
             Point target = PointToScreen(new Point(0, 0));
             Point origin = panel.PointToScreen(new Point(0, 0));
 
-            bool rightAligned = Placement == AntdPlacement.TopRight || Placement == AntdPlacement.BottomRight;
-            bool above = Placement == AntdPlacement.TopLeft || Placement == AntdPlacement.TopRight;
+            double dxWanted = 0;
+            double dyWanted = 0;
+            double dx;
+            double dy;
 
-            double dx = rightAligned
-                ? origin.X + panel.ActualWidth - (target.X + ActualWidth)
-                : origin.X - target.X;
+            switch (Placement)
+            {
+                case AntdPlacement.TopLeft:
+                    dx = origin.X - target.X;
+                    dy = origin.Y + panel.ActualHeight - target.Y;
+                    dyWanted = -Gap;
+                    break;
+                case AntdPlacement.TopRight:
+                    dx = origin.X + panel.ActualWidth - (target.X + ActualWidth);
+                    dy = origin.Y + panel.ActualHeight - target.Y;
+                    dyWanted = -Gap;
+                    break;
+                case AntdPlacement.BottomLeft:
+                    dx = origin.X - target.X;
+                    dy = origin.Y - (target.Y + ActualHeight);
+                    dyWanted = Gap;
+                    break;
+                case AntdPlacement.BottomRight:
+                    dx = origin.X + panel.ActualWidth - (target.X + ActualWidth);
+                    dy = origin.Y - (target.Y + ActualHeight);
+                    dyWanted = Gap;
+                    break;
+                case AntdPlacement.LeftTop:
+                    dx = origin.X + panel.ActualWidth - target.X;
+                    dxWanted = -Gap;
+                    dy = origin.Y - target.Y;
+                    break;
+                case AntdPlacement.LeftBottom:
+                    dx = origin.X + panel.ActualWidth - target.X;
+                    dxWanted = -Gap;
+                    dy = origin.Y + panel.ActualHeight - (target.Y + ActualHeight);
+                    break;
+                case AntdPlacement.RightTop:
+                    dx = origin.X - (target.X + ActualWidth);
+                    dxWanted = Gap;
+                    dy = origin.Y - target.Y;
+                    break;
+                default:
+                    dx = origin.X - (target.X + ActualWidth);
+                    dxWanted = Gap;
+                    dy = origin.Y + panel.ActualHeight - (target.Y + ActualHeight);
+                    break;
+            }
 
-            double dy = above
-                ? origin.Y + panel.ActualHeight - target.Y
-                : origin.Y - (target.Y + ActualHeight);
+            if (Math.Abs(dx - dxWanted) < 0.5 && Math.Abs(dy - dyWanted) < 0.5) return;
 
-            double wanted = above ? -Gap : Gap;
-            if (Math.Abs(dx) < 0.5 && Math.Abs(dy - wanted) < 0.5) return;
-
-            _popup.HorizontalOffset -= dx;
-            _popup.VerticalOffset -= dy - wanted;
+            _popup.HorizontalOffset -= dx - dxWanted;
+            _popup.VerticalOffset -= dy - dyWanted;
 
             if (_cornerPass++ >= 2) return;
 

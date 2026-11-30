@@ -137,6 +137,7 @@ namespace Antd.Wpf.SmokeTests
             CheckSelectSeam();
             CheckSelectRemoteHelpers();
             CheckCornerPlacements();
+            CheckSidePlacements();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -4170,6 +4171,70 @@ namespace Antd.Wpf.SmokeTests
                     (p.X - t.X).ToString("0.#"));
                 Check("top-left sits above the trigger",
                     p.Y + panel.ActualHeight <= t.Y + 2, (p.Y + panel.ActualHeight - t.Y).ToString("0.#"));
+            }
+
+            tip.IsOpen = false;
+            DoEvents();
+            host.Close();
+        }
+
+        // ---------------------------------------------------------------- side-aligned placements
+
+        private static void CheckSidePlacements()
+        {
+            var anchor = new Border { Width = 120, Height = 40, Background = System.Windows.Media.Brushes.LightGray };
+            var tip = new Antd.Wpf.Controls.Tooltip
+            {
+                Text = "侧边对齐",
+                Placement = Antd.Wpf.Controls.AntdPlacement.RightTop,
+                Content = anchor
+            };
+
+            var host = new Window
+            {
+                Width = 720, Height = 460, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new Grid { Children = { tip }, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top }
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+            Pump(120);
+
+            tip.IsOpen = true;
+            DoEvents();
+            Pump(300);
+
+            var popup = tip.Template.FindName("PART_Popup", tip) as System.Windows.Controls.Primitives.Popup;
+            var panel = popup == null ? null : popup.Child as FrameworkElement;
+            Check("right-top tooltip opens", panel != null, panel == null ? "missing" : "ok");
+
+            if (panel != null)
+            {
+                Point t = anchor.PointToScreen(new Point(0, 0));
+                Point p = panel.PointToScreen(new Point(0, 0));
+
+                Check("right-top sits right of the trigger",
+                    Math.Abs(p.X - (t.X + anchor.ActualWidth)) < 6,
+                    (p.X - (t.X + anchor.ActualWidth)).ToString("0.#"));
+                Check("right-top aligns to the trigger top", Math.Abs(p.Y - t.Y) < 2.5,
+                    (p.Y - t.Y).ToString("0.#"));
+            }
+
+            tip.Placement = Antd.Wpf.Controls.AntdPlacement.LeftBottom;
+            DoEvents();
+            Pump(300);
+
+            if (panel != null)
+            {
+                Point t = anchor.PointToScreen(new Point(0, 0));
+                Point p = panel.PointToScreen(new Point(0, 0));
+
+                Check("left-bottom sits left of the trigger",
+                    Math.Abs((p.X + panel.ActualWidth) - t.X) < 6,
+                    (p.X + panel.ActualWidth - t.X).ToString("0.#"));
+                Check("left-bottom aligns to the trigger bottom",
+                    Math.Abs((p.Y + panel.ActualHeight) - (t.Y + anchor.ActualHeight)) < 2.5,
+                    (p.Y + panel.ActualHeight - (t.Y + anchor.ActualHeight)).ToString("0.#"));
             }
 
             tip.IsOpen = false;
