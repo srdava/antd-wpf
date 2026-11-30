@@ -29,13 +29,13 @@
   <!-- The harnesses reach into the QR encoder and the toast layers. -->
   <ItemGroup>
     <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
-      <_Parameter1>Antd.Wpf.SmokeTests</_Parameter1>
+      <_Parameter1>Antd.Wpf.SmokeTests, PublicKey=0024000004800000940000000602000000240000525341310004000001000100bd63f8a7008a9f9210c5d6337c94fee1f462fad1a5db11ce8955e4bc9b71fc23c2bfe9bc7421171dc8e76025f0782feae3a7516fe15c7c737b5690dbd99ea36b33e33f9102028267c2353fc544dc21402f1576737d519f684be0af0cbab070b737aaaf097988b463f857cfd063637e51f508a16c2880246fdc3b59fba53e0fd2</_Parameter1>
     </AssemblyAttribute>
     <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
-      <_Parameter1>Antd.Wpf.FeedbackTests</_Parameter1>
+      <_Parameter1>Antd.Wpf.FeedbackTests, PublicKey=0024000004800000940000000602000000240000525341310004000001000100bd63f8a7008a9f9210c5d6337c94fee1f462fad1a5db11ce8955e4bc9b71fc23c2bfe9bc7421171dc8e76025f0782feae3a7516fe15c7c737b5690dbd99ea36b33e33f9102028267c2353fc544dc21402f1576737d519f684be0af0cbab070b737aaaf097988b463f857cfd063637e51f508a16c2880246fdc3b59fba53e0fd2</_Parameter1>
     </AssemblyAttribute>
     <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
-      <_Parameter1>Antd.Wpf.Integration</_Parameter1>
+      <_Parameter1>Antd.Wpf.Integration, PublicKey=0024000004800000940000000602000000240000525341310004000001000100bd63f8a7008a9f9210c5d6337c94fee1f462fad1a5db11ce8955e4bc9b71fc23c2bfe9bc7421171dc8e76025f0782feae3a7516fe15c7c737b5690dbd99ea36b33e33f9102028267c2353fc544dc21402f1576737d519f684be0af0cbab070b737aaaf097988b463f857cfd063637e51f508a16c2880246fdc3b59fba53e0fd2</_Parameter1>
     </AssemblyAttribute>
   </ItemGroup>
 

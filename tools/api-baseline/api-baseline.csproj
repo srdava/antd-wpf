@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Public API baseline: reflects the built assemblies and writes a sorted snapshot. CI runs it
+       with the check switch, so any change to the public surface shows up as a reviewable diff
+       instead of shipping silently. Kept in-repo rather than as an analyzer package, so the
+       library itself stays dependency free. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>7.3</LangVersion>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+</Project>

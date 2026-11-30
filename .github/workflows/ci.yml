@@ -31,6 +31,10 @@ jobs:
       - name: Token parity (net48)
         run: dotnet run --project tests/Antd.Wpf.TokenParity -c Release -f net48
 
+      # Removed or re-signed public API fails here; additions print a diff so they can be accepted
+      # by re-running the tool locally.
+      - name: Public API baseline
+        run: dotnet run --project tools/api-baseline -c Release -- --check
       # The handbooks and the component site are generated from the assembly; if a dependency
       # property changed without re-running the generator, this fails and shows the diff.
       - name: Documentation is in sync

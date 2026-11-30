@@ -16,6 +16,10 @@
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+
+    <!-- Public identity key for strong naming; it is a build identity, not a secret. -->
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)Antd.snk</AssemblyOriginatorKeyFile>
   </PropertyGroup>
 
   <ItemGroup>

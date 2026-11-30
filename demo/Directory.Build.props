@@ -1,0 +1,9 @@
+<Project>
+
+  <!-- Demos use internals of Antd.Wpf.Controls, so they must be strong named with the same key. -->
+  <PropertyGroup>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)..\src\Antd.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+
+</Project>

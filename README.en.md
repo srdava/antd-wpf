@@ -131,6 +131,10 @@ dotnet run --project tools/docs-gen
 # Re-render the README screenshots
 dotnet run --project tools/shots
 
+# Public API baseline / changelog
+dotnet run --project tools/api-baseline -- --check
+dotnet run --project tools/changelog
+
 # Pack and prove the nupkg installs in a real project
 dotnet pack src/Antd.Wpf.Controls -c Release -o artifacts/packages
 dotnet run --project tools/package-check
@@ -150,6 +154,8 @@ tools/token-sync                         Node: exports golden tokens from antd
 tools/icon-gen                           Node: builds Geometry from @ant-design/icons-svg
 tools/docs-gen                           net8: reflects the assembly into docs and handbooks
 tools/shots                              net8: renders the README screenshots from live controls
+tools/api-baseline                       net8: public API snapshot and CI gate
+tools/changelog                          net8: conventional commits to CHANGELOG.md
 tools/package-check                      Consumer project: proves the published packages work
 ```
 

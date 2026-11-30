@@ -1,0 +1,2582 @@
+E:Antd.Wpf.Controls.Alert.Closed
+E:Antd.Wpf.Controls.AnchorLink.Click
+E:Antd.Wpf.Controls.AntdLocale.Changed
+E:Antd.Wpf.Controls.Calendar.SelectedDateChanged
+E:Antd.Wpf.Controls.CarouselDotButton.Click
+E:Antd.Wpf.Controls.DialogBase.Closed
+E:Antd.Wpf.Controls.Dropdown.ItemInvoked
+E:Antd.Wpf.Controls.Menu.ItemSelected
+E:Antd.Wpf.Controls.Modal.Canceled
+E:Antd.Wpf.Controls.Modal.Ok
+E:Antd.Wpf.Controls.Pagination.PageChanged
+E:Antd.Wpf.Controls.Popconfirm.Canceled
+E:Antd.Wpf.Controls.Popconfirm.Confirmed
+E:Antd.Wpf.Controls.Select.SearchTextChanged
+E:Antd.Wpf.Controls.Tag.Closed
+E:Antd.Wpf.Controls.Tour.Finished
+E:Antd.Wpf.Controls.Transfer.Changed
+E:Antd.Wpf.Controls.TreeItem.PropertyChanged
+E:Antd.Wpf.Controls.Upload.FileSelected
+E:Antd.Wpf.Controls.UploadFile.PropertyChanged
+E:Antd.Wpf.Theme.ThemeManager.PropertyChanged
+E:Antd.Wpf.Theme.ThemeManager.ThemeChanged
+F:Antd.Wpf.Controls.Affix.IsPinnedProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Affix.OffsetTopProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Alert.ActionProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Alert.ActionVisibilityProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Alert.BannerProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Alert.ClosableProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Alert.CloseVisibilityProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Alert.CornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Alert.DescriptionProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Alert.DescriptionVisibilityProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Alert.HasDescriptionProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Alert.IconBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Alert.IconGeometryProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Alert.IconSizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Alert.IconVisibilityProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Alert.MessageFontSizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Alert.MessageLineHeightProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Alert.MessageProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Alert.ShowIconProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Alert.TypeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.AlertType.Error : Antd.Wpf.Controls.AlertType
+F:Antd.Wpf.Controls.AlertType.Info : Antd.Wpf.Controls.AlertType
+F:Antd.Wpf.Controls.AlertType.Success : Antd.Wpf.Controls.AlertType
+F:Antd.Wpf.Controls.AlertType.Warning : Antd.Wpf.Controls.AlertType
+F:Antd.Wpf.Controls.Anchor.ActiveIndexProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Anchor.ScrollTargetProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.AnchorLink.IsActiveProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.AnchorLink.TargetProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.AntdAvatarShape.Circle : Antd.Wpf.Controls.AntdAvatarShape
+F:Antd.Wpf.Controls.AntdAvatarShape.Square : Antd.Wpf.Controls.AntdAvatarShape
+F:Antd.Wpf.Controls.AntdFilterMode.Contains : Antd.Wpf.Controls.AntdFilterMode
+F:Antd.Wpf.Controls.AntdFilterMode.None : Antd.Wpf.Controls.AntdFilterMode
+F:Antd.Wpf.Controls.AntdFilterMode.StartsWith : Antd.Wpf.Controls.AntdFilterMode
+F:Antd.Wpf.Controls.AntdPlacement.Bottom : Antd.Wpf.Controls.AntdPlacement
+F:Antd.Wpf.Controls.AntdPlacement.Left : Antd.Wpf.Controls.AntdPlacement
+F:Antd.Wpf.Controls.AntdPlacement.Right : Antd.Wpf.Controls.AntdPlacement
+F:Antd.Wpf.Controls.AntdPlacement.Top : Antd.Wpf.Controls.AntdPlacement
+F:Antd.Wpf.Controls.AntdProgressStatus.Active : Antd.Wpf.Controls.AntdProgressStatus
+F:Antd.Wpf.Controls.AntdProgressStatus.Exception : Antd.Wpf.Controls.AntdProgressStatus
+F:Antd.Wpf.Controls.AntdProgressStatus.Normal : Antd.Wpf.Controls.AntdProgressStatus
+F:Antd.Wpf.Controls.AntdProgressStatus.Success : Antd.Wpf.Controls.AntdProgressStatus
+F:Antd.Wpf.Controls.AntdProgressType.Circle : Antd.Wpf.Controls.AntdProgressType
+F:Antd.Wpf.Controls.AntdProgressType.Line : Antd.Wpf.Controls.AntdProgressType
+F:Antd.Wpf.Controls.AntdSize.Large : Antd.Wpf.Controls.AntdSize
+F:Antd.Wpf.Controls.AntdSize.Middle : Antd.Wpf.Controls.AntdSize
+F:Antd.Wpf.Controls.AntdSize.Small : Antd.Wpf.Controls.AntdSize
+F:Antd.Wpf.Controls.AntdStatus.Error : Antd.Wpf.Controls.AntdStatus
+F:Antd.Wpf.Controls.AntdStatus.None : Antd.Wpf.Controls.AntdStatus
+F:Antd.Wpf.Controls.AntdStatus.Warning : Antd.Wpf.Controls.AntdStatus
+F:Antd.Wpf.Controls.AntdTagColor.Default : Antd.Wpf.Controls.AntdTagColor
+F:Antd.Wpf.Controls.AntdTagColor.Error : Antd.Wpf.Controls.AntdTagColor
+F:Antd.Wpf.Controls.AntdTagColor.Processing : Antd.Wpf.Controls.AntdTagColor
+F:Antd.Wpf.Controls.AntdTagColor.Success : Antd.Wpf.Controls.AntdTagColor
+F:Antd.Wpf.Controls.AntdTagColor.Warning : Antd.Wpf.Controls.AntdTagColor
+F:Antd.Wpf.Controls.AntdTrigger.Click : Antd.Wpf.Controls.AntdTrigger
+F:Antd.Wpf.Controls.AntdTrigger.Hover : Antd.Wpf.Controls.AntdTrigger
+F:Antd.Wpf.Controls.AntdUploadStatus.Cancelled : Antd.Wpf.Controls.AntdUploadStatus
+F:Antd.Wpf.Controls.AntdUploadStatus.Done : Antd.Wpf.Controls.AntdUploadStatus
+F:Antd.Wpf.Controls.AntdUploadStatus.Error : Antd.Wpf.Controls.AntdUploadStatus
+F:Antd.Wpf.Controls.AntdUploadStatus.Ready : Antd.Wpf.Controls.AntdUploadStatus
+F:Antd.Wpf.Controls.AntdUploadStatus.Uploading : Antd.Wpf.Controls.AntdUploadStatus
+F:Antd.Wpf.Controls.AutoComplete.CornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.AutoComplete.FilterModeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.AutoComplete.HasSuggestionsProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.AutoComplete.IsDropDownOpenProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.AutoComplete.IsFocusedStateProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.AutoComplete.ItemsSourceProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.AutoComplete.MaxDropDownHeightProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.AutoComplete.PlaceholderProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.AutoComplete.ShowPlaceholderProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.AutoComplete.TextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Avatar.AvatarBackgroundProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Avatar.AvatarCornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Avatar.AvatarFontSizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Avatar.AvatarForegroundProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Avatar.HasImageProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Avatar.ShapeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Avatar.SizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Avatar.SourceProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Badge.BadgeBackgroundProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Badge.BadgeFontSizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Badge.ContentProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Badge.CountColorProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Badge.CountProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Badge.DisplayTextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Badge.DotProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Badge.IsBadgeVisibleProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Badge.OverflowCountProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Badge.ShowZeroProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.BorderBeam.BaseBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.BorderBeam.BeamBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.BorderBeam.BeamThicknessProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.BorderBeam.CornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.BorderBeam.DurationProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Breadcrumb.SeparatorProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.BreadcrumbItem.IsLastProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.BreadcrumbItem.NavigateUrlProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Breakpoint.Lg : Antd.Wpf.Controls.Breakpoint
+F:Antd.Wpf.Controls.Breakpoint.Md : Antd.Wpf.Controls.Breakpoint
+F:Antd.Wpf.Controls.Breakpoint.Sm : Antd.Wpf.Controls.Breakpoint
+F:Antd.Wpf.Controls.Breakpoint.Xl : Antd.Wpf.Controls.Breakpoint
+F:Antd.Wpf.Controls.Breakpoint.Xs : Antd.Wpf.Controls.Breakpoint
+F:Antd.Wpf.Controls.Breakpoint.Xxl : Antd.Wpf.Controls.Breakpoint
+F:Antd.Wpf.Controls.Breakpoint.Xxxl : Antd.Wpf.Controls.Breakpoint
+F:Antd.Wpf.Controls.Button.BlockProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Button.CornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Button.DangerProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Button.HasIconProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Button.IconMarginProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Button.IconPlacementProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Button.IconProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Button.IsDashedProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Button.LoadingProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Button.OutlineThicknessProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Button.ShapeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Button.SizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Button.VariantProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.ButtonIconPlacement.End : Antd.Wpf.Controls.ButtonIconPlacement
+F:Antd.Wpf.Controls.ButtonIconPlacement.Start : Antd.Wpf.Controls.ButtonIconPlacement
+F:Antd.Wpf.Controls.ButtonShape.Circle : Antd.Wpf.Controls.ButtonShape
+F:Antd.Wpf.Controls.ButtonShape.Default : Antd.Wpf.Controls.ButtonShape
+F:Antd.Wpf.Controls.ButtonShape.Round : Antd.Wpf.Controls.ButtonShape
+F:Antd.Wpf.Controls.ButtonVariant.Dashed : Antd.Wpf.Controls.ButtonVariant
+F:Antd.Wpf.Controls.ButtonVariant.Default : Antd.Wpf.Controls.ButtonVariant
+F:Antd.Wpf.Controls.ButtonVariant.Link : Antd.Wpf.Controls.ButtonVariant
+F:Antd.Wpf.Controls.ButtonVariant.Primary : Antd.Wpf.Controls.ButtonVariant
+F:Antd.Wpf.Controls.ButtonVariant.Text : Antd.Wpf.Controls.ButtonVariant
+F:Antd.Wpf.Controls.Calendar.CornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Calendar.DaysProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Calendar.DisplayDateProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Calendar.MonthLabelProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Calendar.SelectedDateProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Calendar.WeekDaysProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Card.BorderedProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Card.CornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Card.ExtraProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Card.HasHeaderProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Card.TitleProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Carousel.AutoplayProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Carousel.CornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Carousel.IntervalProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Carousel.SelectedIndexProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Carousel.SelectedItemProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Carousel.ShowDotsProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.CarouselDotButton.IsActiveProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Cascader.AllowClearProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Cascader.CanClearProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Cascader.CornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Cascader.DisplayTextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Cascader.IsDropDownOpenProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Cascader.ItemsSourceProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Cascader.PlaceholderProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Cascader.SeparatorProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Cascader.ShowPlaceholderProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Checkbox.BoxBorderBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Checkbox.BoxBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Checkbox.BoxSizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Checkbox.CheckBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Checkbox.SizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Col.LgProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Col.MdProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Col.OffsetProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Col.SmProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Col.SpanProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Col.XlProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Col.XsProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Col.XxlProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Collapse.AccordionProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Collapse.BorderedProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Collapse.CornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.CollapseItem.HeaderProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.CollapseItem.IsExpandedProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.CollapseItem.IsFirstProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.CollapseItem.IsLastProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.ColorPicker.AllowClearProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.ColorPicker.CanClearProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.ColorPicker.CornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.ColorPicker.HexTextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.ColorPicker.HueBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.ColorPicker.HueOffsetProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.ColorPicker.IsDropDownOpenProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.ColorPicker.MarkerXProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.ColorPicker.MarkerYProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.ColorPicker.PresetsProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.ColorPicker.SelectedColorProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.ColorPicker.SwatchBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.ColorPresetButton.SwatchProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DatePicker.AllowClearProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DatePicker.CanClearProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DatePicker.CornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DatePicker.DisabledDateProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DatePicker.DisplayTextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DatePicker.FormatProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DatePicker.IsDropDownOpenProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DatePicker.IsRangeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DatePicker.MaxDateProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DatePicker.MinDateProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DatePicker.PlaceholderProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DatePicker.RangeEndProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DatePicker.RangeStartProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DatePicker.SelectedDateProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DatePicker.ShowPlaceholderProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DatePicker.ShowShortcutsProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Descriptions.BorderedProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Descriptions.ColumnProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DescriptionsItem.HasLabelProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DescriptionsItem.LabelProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DescriptionsItem.SpanProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DescriptionsPanel.ColumnsProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DialogBase.ClosableProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DialogBase.IsOpenProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DialogBase.MaskBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DialogBase.MaskClosableProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Divider.DashedProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Divider.LineBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Divider.OrientationProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Divider.PlainTextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Divider.TextBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Divider.TextFontWeightProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Divider.TextLineHeightProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Divider.TextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DividerOrientation.Horizontal : Antd.Wpf.Controls.DividerOrientation
+F:Antd.Wpf.Controls.DividerOrientation.Vertical : Antd.Wpf.Controls.DividerOrientation
+F:Antd.Wpf.Controls.Drawer.DrawerHeightProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Drawer.DrawerWidthProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Drawer.FooterProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Drawer.FooterVisibilityProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Drawer.PlacementProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Drawer.TitleProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Dropdown.ItemTemplateProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Dropdown.ItemsSourceProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Empty.DescriptionBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Empty.DescriptionProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Empty.ImageBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Empty.ImageProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Flex.AlignProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Flex.DirectionProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Flex.GapProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Flex.JustifyProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Flex.WrapProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.FlexAlign.Center : Antd.Wpf.Controls.FlexAlign
+F:Antd.Wpf.Controls.FlexAlign.End : Antd.Wpf.Controls.FlexAlign
+F:Antd.Wpf.Controls.FlexAlign.Start : Antd.Wpf.Controls.FlexAlign
+F:Antd.Wpf.Controls.FlexAlign.Stretch : Antd.Wpf.Controls.FlexAlign
+F:Antd.Wpf.Controls.FlexDirection.Column : Antd.Wpf.Controls.FlexDirection
+F:Antd.Wpf.Controls.FlexDirection.ColumnReverse : Antd.Wpf.Controls.FlexDirection
+F:Antd.Wpf.Controls.FlexDirection.Row : Antd.Wpf.Controls.FlexDirection
+F:Antd.Wpf.Controls.FlexDirection.RowReverse : Antd.Wpf.Controls.FlexDirection
+F:Antd.Wpf.Controls.FlexJustify.Center : Antd.Wpf.Controls.FlexJustify
+F:Antd.Wpf.Controls.FlexJustify.End : Antd.Wpf.Controls.FlexJustify
+F:Antd.Wpf.Controls.FlexJustify.SpaceAround : Antd.Wpf.Controls.FlexJustify
+F:Antd.Wpf.Controls.FlexJustify.SpaceBetween : Antd.Wpf.Controls.FlexJustify
+F:Antd.Wpf.Controls.FlexJustify.SpaceEvenly : Antd.Wpf.Controls.FlexJustify
+F:Antd.Wpf.Controls.FlexJustify.Start : Antd.Wpf.Controls.FlexJustify
+F:Antd.Wpf.Controls.FloatButton.CornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.FloatButton.DescriptionProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.FloatButton.IconProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.FloatButton.PlacementProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.FloatButton.ShapeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.FloatButton.ShowsDescriptionProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.FloatButtonPlacement.BottomLeft : Antd.Wpf.Controls.FloatButtonPlacement
+F:Antd.Wpf.Controls.FloatButtonPlacement.BottomRight : Antd.Wpf.Controls.FloatButtonPlacement
+F:Antd.Wpf.Controls.FloatButtonPlacement.None : Antd.Wpf.Controls.FloatButtonPlacement
+F:Antd.Wpf.Controls.FloatButtonPlacement.TopLeft : Antd.Wpf.Controls.FloatButtonPlacement
+F:Antd.Wpf.Controls.FloatButtonPlacement.TopRight : Antd.Wpf.Controls.FloatButtonPlacement
+F:Antd.Wpf.Controls.FloatButtonShape.Circle : Antd.Wpf.Controls.FloatButtonShape
+F:Antd.Wpf.Controls.FloatButtonShape.Square : Antd.Wpf.Controls.FloatButtonShape
+F:Antd.Wpf.Controls.Form.ItemSpacingProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Form.LabelWidthProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Form.LayoutProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Form.ValidationContextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.FormItem.ActiveMessageProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.FormItem.ErrorProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.FormItem.HasLabelProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.FormItem.HasMessageProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.FormItem.HelpBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.FormItem.HelpProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.FormItem.IsValidatingProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.FormItem.LabelBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.FormItem.LabelProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.FormItem.LabelWidthProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.FormItem.LayoutProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.FormItem.MessageBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.FormItem.RequiredBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.FormItem.RequiredProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.FormLayout.Horizontal : Antd.Wpf.Controls.FormLayout
+F:Antd.Wpf.Controls.FormLayout.Vertical : Antd.Wpf.Controls.FormLayout
+F:Antd.Wpf.Controls.GridAlign.Bottom : Antd.Wpf.Controls.GridAlign
+F:Antd.Wpf.Controls.GridAlign.Middle : Antd.Wpf.Controls.GridAlign
+F:Antd.Wpf.Controls.GridAlign.Stretch : Antd.Wpf.Controls.GridAlign
+F:Antd.Wpf.Controls.GridAlign.Top : Antd.Wpf.Controls.GridAlign
+F:Antd.Wpf.Controls.Icon.DataProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Icon.SizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Icon.SpinProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Image.CornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Image.IsPreviewVisibleProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Image.PreviewProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Image.SourceProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Image.StretchProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.AllowClearProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.CanClearProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.ContentHeightProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.CornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.HasPrefixProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.HasSuffixProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.HostHeightProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.IsFocusedStateProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.IsMultilineProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.PlaceholderBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.PlaceholderProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.PrefixProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.ShowPlaceholderProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.SizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.StatusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.SuffixProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.InputNumber.CornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.InputNumber.HostHeightProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.InputNumber.MaximumProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.InputNumber.MinimumProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.InputNumber.PrecisionProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.InputNumber.SizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.InputNumber.StepDownEnabledProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.InputNumber.StepProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.InputNumber.StepUpEnabledProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.InputNumber.ValueProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Internal.QrEcc.High : Antd.Wpf.Controls.Internal.QrEcc
+F:Antd.Wpf.Controls.Internal.QrEcc.Low : Antd.Wpf.Controls.Internal.QrEcc
+F:Antd.Wpf.Controls.Internal.QrEcc.Medium : Antd.Wpf.Controls.Internal.QrEcc
+F:Antd.Wpf.Controls.Internal.QrEcc.Quartile : Antd.Wpf.Controls.Internal.QrEcc
+F:Antd.Wpf.Controls.Layout.OrientationProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Link.DisabledProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Link.UnderlineProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.List.BorderedProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.List.CornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.ListItem.IsLastProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Masonry.ColumnsProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Masonry.GutterProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.MasonryPanel.ColumnsProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.MasonryPanel.GutterProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Mentions.CornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Mentions.IsDropDownOpenProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Mentions.ItemsSourceProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Mentions.PlaceholderProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Mentions.ShowPlaceholderProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Mentions.TextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Mentions.TriggerCharProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Menu.ModeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Menu.SelectedItemProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.MenuMode.Horizontal : Antd.Wpf.Controls.MenuMode
+F:Antd.Wpf.Controls.MenuMode.Vertical : Antd.Wpf.Controls.MenuMode
+F:Antd.Wpf.Controls.MenuNode.DepthProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.MenuNode.HasChildrenProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.MenuNode.IsActiveProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.MenuNode.IsExpandedProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.MenuNode.PopupModeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.MessageType.Error : Antd.Wpf.Controls.MessageType
+F:Antd.Wpf.Controls.MessageType.Info : Antd.Wpf.Controls.MessageType
+F:Antd.Wpf.Controls.MessageType.Loading : Antd.Wpf.Controls.MessageType
+F:Antd.Wpf.Controls.MessageType.Success : Antd.Wpf.Controls.MessageType
+F:Antd.Wpf.Controls.MessageType.Warning : Antd.Wpf.Controls.MessageType
+F:Antd.Wpf.Controls.Modal.CancelTextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Modal.CenteredProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Modal.CustomFooterVisibilityProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Modal.DefaultFooterVisibilityProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Modal.DialogWidthProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Modal.FooterProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Modal.IsOkLoadingProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Modal.OkLoadingProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Modal.OkTextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Modal.ShowCancelProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Modal.ShowFooterProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Modal.TitleProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.NotificationPlacement.BottomLeft : Antd.Wpf.Controls.NotificationPlacement
+F:Antd.Wpf.Controls.NotificationPlacement.BottomRight : Antd.Wpf.Controls.NotificationPlacement
+F:Antd.Wpf.Controls.NotificationPlacement.TopLeft : Antd.Wpf.Controls.NotificationPlacement
+F:Antd.Wpf.Controls.NotificationPlacement.TopRight : Antd.Wpf.Controls.NotificationPlacement
+F:Antd.Wpf.Controls.OverlayBase.IsOpenProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.OverlayBase.PlacementProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.OverlayBase.TriggerProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Pagination.CurrentProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Pagination.PageSizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Pagination.TotalProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.PaginationPageButton.IsActiveProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.PaginationPageButton.IsEllipsisProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Paragraph.TypeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Popconfirm.CancelTextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Popconfirm.ConfirmTextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Popconfirm.DescriptionProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Popconfirm.DescriptionVisibilityProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Popconfirm.IconBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Popconfirm.IconGeometryProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Popconfirm.IconVisibilityProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Popconfirm.IsConfirmingProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Popconfirm.ShowCancelProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Popconfirm.ShowIconProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Popconfirm.TitleProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Popover.BodyProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Popover.HasTitleProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Popover.TitleProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Progress.CircleSizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Progress.PercentProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Progress.ShowInfoProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Progress.StatusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Progress.StrokeWidthProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Progress.TypeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.QRCode.ErrorCorrectionProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.QRCode.ModuleBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.QRCode.QuietZoneProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.QRCode.ValueProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Radio.DotBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Radio.RingBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Radio.RingSizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Rate.AllowHalfProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Rate.CountProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Rate.GapProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Rate.IsReadOnlyProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Rate.StarSizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Rate.ValueProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Result.ContentVisibilityProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Result.ExtraProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Result.ExtraVisibilityProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Result.IconBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Result.IconGeometryProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Result.IconVisibilityProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Result.StatusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Result.StatusTextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Result.StatusTextVisibilityProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Result.SubTitleProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Result.SubTitleVisibilityProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Result.TitleProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Result.TitleVisibilityProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.ResultStatus.Error : Antd.Wpf.Controls.ResultStatus
+F:Antd.Wpf.Controls.ResultStatus.Info : Antd.Wpf.Controls.ResultStatus
+F:Antd.Wpf.Controls.ResultStatus.NotFound : Antd.Wpf.Controls.ResultStatus
+F:Antd.Wpf.Controls.ResultStatus.ServerError : Antd.Wpf.Controls.ResultStatus
+F:Antd.Wpf.Controls.ResultStatus.Success : Antd.Wpf.Controls.ResultStatus
+F:Antd.Wpf.Controls.ResultStatus.Warning : Antd.Wpf.Controls.ResultStatus
+F:Antd.Wpf.Controls.Row.AlignProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Row.CurrentBreakpointProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Row.GutterProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Row.RowGutterProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Segmented.BlockProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Segmented.ItemCornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Segmented.ItemFontSizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Segmented.TrackCornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Select.AllowClearProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Select.ArrowBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Select.CanClearSelectionProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Select.CornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Select.FilterLocallyProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Select.FilterableProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Select.GroupMemberPathProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Select.HasSelectionProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Select.IsMultipleProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Select.MaxTagCountProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Select.PlaceholderBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Select.PlaceholderProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Select.SelectedItemsProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Select.SizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Select.StatusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Sider.CollapsedProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Sider.CollapsedWidthProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Sider.SiderWidthProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Skeleton.ActiveProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Skeleton.AvatarProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Skeleton.RowsProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Skeleton.TitleProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Slider.SizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Slider.ThumbSizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Slider.TrackThicknessProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Space.OrientationProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Space.SizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Space.SpacingProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Spin.IndicatorBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Spin.IndicatorSizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Spin.ShowsTipProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Spin.SizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Spin.SpinningProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Spin.TipBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Spin.TipProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Splitter.BarBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Splitter.BarThicknessProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Statistic.PrecisionProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Statistic.PrefixProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Statistic.SuffixProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Statistic.TitleBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Statistic.TitleProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Statistic.ValueBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Statistic.ValueFontSizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Statistic.ValueProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Statistic.ValueTextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Steps.CurrentProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Steps.DirectionProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.StepsItem.DescriptionProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.StepsItem.IndexProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.StepsItem.IsLastProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.StepsItem.IsVerticalProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.StepsItem.NumberProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.StepsItem.StatusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.StepsItem.TitleProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.StepsStatus.Error : Antd.Wpf.Controls.StepsStatus
+F:Antd.Wpf.Controls.StepsStatus.Finish : Antd.Wpf.Controls.StepsStatus
+F:Antd.Wpf.Controls.StepsStatus.Process : Antd.Wpf.Controls.StepsStatus
+F:Antd.Wpf.Controls.StepsStatus.Wait : Antd.Wpf.Controls.StepsStatus
+F:Antd.Wpf.Controls.Switch.ActiveTextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Switch.CheckedTextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Switch.SizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Switch.ThumbBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Switch.ThumbSizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Switch.TrackBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Switch.TrackCornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Switch.TrackHeightProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Switch.TrackWidthProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Switch.UncheckedTextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Table.BorderedProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Table.EmptyTextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Table.HasRowsProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Table.ShowRowDetailsProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Table.TreeChildrenPathProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Table.TreeIndentProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Table.TreeTextPathProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Tabs.ItemGutterProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Tag.BorderedProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Tag.ClosableProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Tag.ColorProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Tag.TagBackgroundProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Tag.TagBorderBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Tag.TagCornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Tag.TagFontSizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Tag.TagForegroundProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Text.CodeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Text.DisabledProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Text.ItalicProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Text.StrongProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Text.TypeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Text.UnderlineProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TextType.Danger : Antd.Wpf.Controls.TextType
+F:Antd.Wpf.Controls.TextType.Default : Antd.Wpf.Controls.TextType
+F:Antd.Wpf.Controls.TextType.Secondary : Antd.Wpf.Controls.TextType
+F:Antd.Wpf.Controls.TextType.Success : Antd.Wpf.Controls.TextType
+F:Antd.Wpf.Controls.TextType.Warning : Antd.Wpf.Controls.TextType
+F:Antd.Wpf.Controls.TimePicker.AllowClearProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TimePicker.CanClearProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TimePicker.CornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TimePicker.DisplayTextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TimePicker.FormatProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TimePicker.HoursProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TimePicker.IsDropDownOpenProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TimePicker.PlaceholderProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TimePicker.SelectedTimeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TimePicker.ShowPlaceholderProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TimePicker.ShowSecondsProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TimePicker.SixtyProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TimelineItem.DotBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TimelineItem.DotSizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TimelineItem.IsLastProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Title.LevelProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Tooltip.TextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Tour.CurrentDescriptionProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Tour.CurrentProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Tour.CurrentTitleProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Tour.IsLastStepProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Tour.IsOpenProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Tour.PositionTextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Tour.StepCountProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Transfer.ItemsSourceProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Transfer.SourceCountProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Transfer.SourceTitleProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Transfer.TargetCountProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Transfer.TargetTitleProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TransferMoveButton.ToTargetProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Tree.CheckableProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Tree.ShowIconProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TreeSelect.AllowClearProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TreeSelect.CanClearProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TreeSelect.CornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TreeSelect.DisplayTextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TreeSelect.IsDropDownOpenProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TreeSelect.ItemsSourceProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TreeSelect.PlaceholderProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TreeSelect.SelectedItemProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TreeSelect.ShowPlaceholderProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Upload.AcceptProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Upload.ButtonTextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Upload.HasFilesProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Upload.HintProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Upload.IsDraggingOverProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Upload.MultipleProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Watermark.GapProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Watermark.RotateProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Watermark.TextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Watermark.TileBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Watermark.WatermarkFontSizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Icons.AntdIcons.BoxSize : System.Double
+F:Antd.Wpf.Theme.Markup.DoubleToCornerRadiusConverter.Instance : Antd.Wpf.Theme.Markup.DoubleToCornerRadiusConverter
+F:Antd.Wpf.Theme.ThemeManager.ResourcePrefix : System.String
+F:Antd.Wpf.Tokens.AntdColor.Alpha : System.Double
+F:Antd.Wpf.Tokens.AntdColor.B : System.Byte
+F:Antd.Wpf.Tokens.AntdColor.Black : Antd.Wpf.Tokens.AntdColor
+F:Antd.Wpf.Tokens.AntdColor.G : System.Byte
+F:Antd.Wpf.Tokens.AntdColor.R : System.Byte
+F:Antd.Wpf.Tokens.AntdColor.Transparent : Antd.Wpf.Tokens.AntdColor
+F:Antd.Wpf.Tokens.AntdColor.White : Antd.Wpf.Tokens.AntdColor
+F:Antd.Wpf.Tokens.Hsv.H : System.Double
+F:Antd.Wpf.Tokens.Hsv.S : System.Double
+F:Antd.Wpf.Tokens.Hsv.V : System.Double
+F:Antd.Wpf.Tokens.SeedToken.DefaultFontFamily : System.String
+F:Antd.Wpf.Tokens.SeedToken.DefaultFontFamilyCode : System.String
+F:Antd.Wpf.Tokens.ThemeAlgorithm.Compact : Antd.Wpf.Tokens.ThemeAlgorithm
+F:Antd.Wpf.Tokens.ThemeAlgorithm.Dark : Antd.Wpf.Tokens.ThemeAlgorithm
+F:Antd.Wpf.Tokens.ThemeAlgorithm.Default : Antd.Wpf.Tokens.ThemeAlgorithm
+M:Antd.Wpf.Controls.Alert.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.Alert.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Anchor.Refresh() -> System.Void
+M:Antd.Wpf.Controls.Anchor.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.AntdLocale.Use(Antd.Wpf.Controls.AntdStrings) -> System.Void
+M:Antd.Wpf.Controls.AntdLocale.UseCulture(System.String) -> System.Void
+M:Antd.Wpf.Controls.AntdMotion.Configure(System.Windows.Controls.Primitives.Popup) -> System.Windows.Controls.Primitives.Popup
+M:Antd.Wpf.Controls.AntdMotion.UseSystemDefault() -> System.Void
+M:Antd.Wpf.Controls.AntdStrings.Clone() -> Antd.Wpf.Controls.AntdStrings
+M:Antd.Wpf.Controls.AntdStrings.CreateChinese() -> Antd.Wpf.Controls.AntdStrings
+M:Antd.Wpf.Controls.AntdStrings.CreateEnglish() -> Antd.Wpf.Controls.AntdStrings
+M:Antd.Wpf.Controls.AutoComplete.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.Avatar.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Badge.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Breadcrumb.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.BreadcrumbItem.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Button.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Calendar.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.CalendarDay.ToString() -> System.String
+M:Antd.Wpf.Controls.Card.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Carousel.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.Carousel.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Cascader.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.CascaderNode.ToString() -> System.String
+M:Antd.Wpf.Controls.Checkbox.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Col.ResolveSpan(Antd.Wpf.Controls.Breakpoint) -> System.Int32
+M:Antd.Wpf.Controls.Collapse.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.CollapseItem.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.CollapseItem.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.ColorPicker.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.DatePicker.Clear() -> System.Void
+M:Antd.Wpf.Controls.DatePicker.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.Descriptions.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.DescriptionsItem.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.DialogBase.Close() -> System.Void
+M:Antd.Wpf.Controls.DialogBase.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.DialogBase.Open() -> System.Void
+M:Antd.Wpf.Controls.DialogBase.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Divider.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Dropdown.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.Empty.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.FloatButton.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Form.ResetErrors() -> System.Void
+M:Antd.Wpf.Controls.Form.Validate() -> System.Boolean
+M:Antd.Wpf.Controls.Form.ValidateAsync() -> System.Threading.Tasks.Task<System.Boolean>
+M:Antd.Wpf.Controls.FormItem.ClearError() -> System.Void
+M:Antd.Wpf.Controls.FormItem.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.FormItem.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.FormItem.Validate() -> System.Boolean
+M:Antd.Wpf.Controls.FormItem.ValidateAsync() -> System.Threading.Tasks.Task<System.Boolean>
+M:Antd.Wpf.Controls.Image.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.Image.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Input.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.Input.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.InputNumber.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.InputNumber.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Link.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.List.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.ListItem.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Masonry.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Mentions.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.Menu.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.Menu.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.MenuNode.AddChild(Antd.Wpf.Controls.MenuNode) -> System.Void
+M:Antd.Wpf.Controls.MenuNode.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.MenuNode.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Message.DestroyAll() -> System.Void
+M:Antd.Wpf.Controls.Message.Error(System.String) -> Antd.Wpf.Controls.ToastHandle
+M:Antd.Wpf.Controls.Message.Info(System.String) -> Antd.Wpf.Controls.ToastHandle
+M:Antd.Wpf.Controls.Message.Loading(System.String) -> Antd.Wpf.Controls.ToastHandle
+M:Antd.Wpf.Controls.Message.Show(System.String) -> Antd.Wpf.Controls.ToastHandle
+M:Antd.Wpf.Controls.Message.Show(System.String, Antd.Wpf.Controls.MessageType) -> Antd.Wpf.Controls.ToastHandle
+M:Antd.Wpf.Controls.Message.Show(System.String, Antd.Wpf.Controls.MessageType, System.Double) -> Antd.Wpf.Controls.ToastHandle
+M:Antd.Wpf.Controls.Message.Show(System.String, System.String) -> Antd.Wpf.Controls.ToastHandle
+M:Antd.Wpf.Controls.Message.Show(System.String, System.String, Antd.Wpf.Controls.MessageType, System.Double) -> Antd.Wpf.Controls.ToastHandle
+M:Antd.Wpf.Controls.Message.Success(System.String) -> Antd.Wpf.Controls.ToastHandle
+M:Antd.Wpf.Controls.Message.Warning(System.String) -> Antd.Wpf.Controls.ToastHandle
+M:Antd.Wpf.Controls.Modal.Confirm(System.String, System.Object, System.Action, System.Action) -> Antd.Wpf.Controls.Modal
+M:Antd.Wpf.Controls.Modal.Confirm(System.Windows.Window, System.String, System.Object, System.Action, System.Action) -> Antd.Wpf.Controls.Modal
+M:Antd.Wpf.Controls.Modal.ConfirmAsync(System.String, System.Object, System.Func<System.Threading.Tasks.Task>, System.Action, System.Windows.Window) -> Antd.Wpf.Controls.Modal
+M:Antd.Wpf.Controls.Modal.Error(System.String, System.Object, System.Windows.Window) -> Antd.Wpf.Controls.Modal
+M:Antd.Wpf.Controls.Modal.Info(System.String, System.Object, System.Windows.Window) -> Antd.Wpf.Controls.Modal
+M:Antd.Wpf.Controls.Modal.Success(System.String, System.Object, System.Windows.Window) -> Antd.Wpf.Controls.Modal
+M:Antd.Wpf.Controls.Modal.Warning(System.String, System.Object, System.Windows.Window) -> Antd.Wpf.Controls.Modal
+M:Antd.Wpf.Controls.Notification.DestroyAll() -> System.Void
+M:Antd.Wpf.Controls.Notification.Error(System.String, System.String) -> Antd.Wpf.Controls.ToastHandle
+M:Antd.Wpf.Controls.Notification.Info(System.String, System.String) -> Antd.Wpf.Controls.ToastHandle
+M:Antd.Wpf.Controls.Notification.Show(Antd.Wpf.Controls.NotificationConfig) -> Antd.Wpf.Controls.ToastHandle
+M:Antd.Wpf.Controls.Notification.Show(System.String, System.String, Antd.Wpf.Controls.MessageType) -> Antd.Wpf.Controls.ToastHandle
+M:Antd.Wpf.Controls.Notification.Success(System.String, System.String) -> Antd.Wpf.Controls.ToastHandle
+M:Antd.Wpf.Controls.Notification.Warning(System.String, System.String) -> Antd.Wpf.Controls.ToastHandle
+M:Antd.Wpf.Controls.OverlayBase.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.OverlayBase.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Pagination.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.Pagination.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Paragraph.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Popconfirm.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.Popconfirm.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.QRCode.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Radio.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Result.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Row.BreakpointFor(System.Double) -> Antd.Wpf.Controls.Breakpoint
+M:Antd.Wpf.Controls.Segmented.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Select.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.Select.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Slider.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Spin.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Statistic.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Steps.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.StepsItem.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Switch.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Table.CollapseAllNodes() -> System.Void
+M:Antd.Wpf.Controls.Table.ExpandAllNodes() -> System.Void
+M:Antd.Wpf.Controls.Table.ToggleNode(System.Object) -> System.Void
+M:Antd.Wpf.Controls.Tabs.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Tag.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.Tag.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Text.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.TimePicker.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.Timeline.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.TimelineItem.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Title.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.ToastHandle.Close() -> System.Void
+M:Antd.Wpf.Controls.Tour.Close() -> System.Void
+M:Antd.Wpf.Controls.Tour.Next() -> System.Void
+M:Antd.Wpf.Controls.Tour.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.Tour.Open() -> System.Void
+M:Antd.Wpf.Controls.Tour.Previous() -> System.Void
+M:Antd.Wpf.Controls.Tour.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.Transfer.MoveToSource(System.Collections.IList) -> System.Void
+M:Antd.Wpf.Controls.Transfer.MoveToTarget(System.Collections.IList) -> System.Void
+M:Antd.Wpf.Controls.Transfer.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.TransferItem.ToString() -> System.String
+M:Antd.Wpf.Controls.Tree.ExpandAll(System.Boolean) -> System.Void
+M:Antd.Wpf.Controls.Tree.GetCheckedItems() -> System.Collections.Generic.IEnumerable<Antd.Wpf.Controls.TreeItem>
+M:Antd.Wpf.Controls.TreeSelect.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.Upload.Cancel(Antd.Wpf.Controls.UploadFile) -> System.Void
+M:Antd.Wpf.Controls.Upload.CancelAll() -> System.Void
+M:Antd.Wpf.Controls.Upload.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.Upload.RemoveFile(Antd.Wpf.Controls.UploadFile) -> System.Void
+M:Antd.Wpf.Controls.Upload.StartUpload() -> System.Threading.Tasks.Task
+M:Antd.Wpf.Icons.AntdIcons.ByName(System.String) -> System.Windows.Media.Geometry
+M:Antd.Wpf.Theme.BrushSet.Contains(System.String) -> System.Boolean
+M:Antd.Wpf.Theme.ColorInterop.ToFrozenBrush(Antd.Wpf.Tokens.AntdColor) -> System.Windows.Media.SolidColorBrush
+M:Antd.Wpf.Theme.ColorInterop.ToMediaColor(Antd.Wpf.Tokens.AntdColor) -> System.Windows.Media.Color
+M:Antd.Wpf.Theme.Markup.BrushExtension.ProvideValue(System.IServiceProvider) -> System.Object
+M:Antd.Wpf.Theme.Markup.CornerRadiusExtension.ProvideValue(System.IServiceProvider) -> System.Object
+M:Antd.Wpf.Theme.Markup.DoubleToCornerRadiusConverter.Convert(System.Object, System.Type, System.Object, System.Globalization.CultureInfo) -> System.Object
+M:Antd.Wpf.Theme.Markup.DoubleToCornerRadiusConverter.ConvertBack(System.Object, System.Type, System.Object, System.Globalization.CultureInfo) -> System.Object
+M:Antd.Wpf.Theme.Markup.FontFamilyExtension.ProvideValue(System.IServiceProvider) -> System.Object
+M:Antd.Wpf.Theme.Markup.RatioConverter.Convert(System.Object, System.Type, System.Object, System.Globalization.CultureInfo) -> System.Object
+M:Antd.Wpf.Theme.Markup.RatioConverter.ConvertBack(System.Object, System.Type, System.Object, System.Globalization.CultureInfo) -> System.Object
+M:Antd.Wpf.Theme.Markup.TokenExtension.ProvideValue(System.IServiceProvider) -> System.Object
+M:Antd.Wpf.Theme.ThemeConfig.Clone() -> Antd.Wpf.Theme.ThemeConfig
+M:Antd.Wpf.Theme.ThemeConfig.Create(System.Action<Antd.Wpf.Tokens.SeedToken>, Antd.Wpf.Tokens.ThemeAlgorithm) -> Antd.Wpf.Theme.ThemeConfig
+M:Antd.Wpf.Theme.ThemeConfig.CreateDark() -> Antd.Wpf.Theme.ThemeConfig
+M:Antd.Wpf.Theme.ThemeConfig.CreateDefault() -> Antd.Wpf.Theme.ThemeConfig
+M:Antd.Wpf.Theme.ThemeManager.Apply(Antd.Wpf.Theme.ThemeConfig) -> System.Void
+M:Antd.Wpf.Theme.ThemeManager.ApplyDark() -> System.Void
+M:Antd.Wpf.Theme.ThemeManager.ApplyLight() -> System.Void
+M:Antd.Wpf.Theme.ThemeManager.Attach(System.Windows.ResourceDictionary) -> System.Void
+M:Antd.Wpf.Theme.ThemeManager.Detach(System.Windows.ResourceDictionary) -> System.Void
+M:Antd.Wpf.Theme.ThemeManager.ToggleDark() -> System.Void
+M:Antd.Wpf.Theme.ThemeManager.UpdateSeed(System.Action<Antd.Wpf.Tokens.SeedToken>) -> System.Void
+M:Antd.Wpf.Theme.ThemeSnapshot.Brush(System.String) -> System.Windows.Media.SolidColorBrush
+M:Antd.Wpf.Theme.ThemeSnapshot.Color(System.String) -> Antd.Wpf.Tokens.AntdColor
+M:Antd.Wpf.Theme.ThemeSnapshot.Number(System.String) -> System.Double
+M:Antd.Wpf.Tokens.AliasToken.Color(System.String) -> Antd.Wpf.Tokens.AntdColor
+M:Antd.Wpf.Tokens.AliasToken.Get(System.String) -> System.Object
+M:Antd.Wpf.Tokens.AliasToken.Number(System.String) -> System.Double
+M:Antd.Wpf.Tokens.AliasToken.Text(System.String) -> System.String
+M:Antd.Wpf.Tokens.AliasToken.TryGet(System.String, System.Object&) -> System.Boolean
+M:Antd.Wpf.Tokens.AntdColor.Darken(System.Double) -> Antd.Wpf.Tokens.AntdColor
+M:Antd.Wpf.Tokens.AntdColor.Equals(Antd.Wpf.Tokens.AntdColor) -> System.Boolean
+M:Antd.Wpf.Tokens.AntdColor.Equals(System.Object) -> System.Boolean
+M:Antd.Wpf.Tokens.AntdColor.FromHsl(System.Double, System.Double, System.Double, System.Double) -> Antd.Wpf.Tokens.AntdColor
+M:Antd.Wpf.Tokens.AntdColor.FromHsv(System.Double, System.Double, System.Double, System.Double) -> Antd.Wpf.Tokens.AntdColor
+M:Antd.Wpf.Tokens.AntdColor.GetHashCode() -> System.Int32
+M:Antd.Wpf.Tokens.AntdColor.Lighten(System.Double) -> Antd.Wpf.Tokens.AntdColor
+M:Antd.Wpf.Tokens.AntdColor.Mix(Antd.Wpf.Tokens.AntdColor, System.Double) -> Antd.Wpf.Tokens.AntdColor
+M:Antd.Wpf.Tokens.AntdColor.Parse(System.String) -> Antd.Wpf.Tokens.AntdColor
+M:Antd.Wpf.Tokens.AntdColor.ToHex() -> System.String
+M:Antd.Wpf.Tokens.AntdColor.ToHsv() -> Antd.Wpf.Tokens.Hsv
+M:Antd.Wpf.Tokens.AntdColor.ToRgbString() -> System.String
+M:Antd.Wpf.Tokens.AntdColor.ToString() -> System.String
+M:Antd.Wpf.Tokens.AntdColor.TryParse(System.String, Antd.Wpf.Tokens.AntdColor&) -> System.Boolean
+M:Antd.Wpf.Tokens.AntdColor.WithAlpha(System.Double) -> Antd.Wpf.Tokens.AntdColor
+M:Antd.Wpf.Tokens.AntdMath.Clamp(System.Double, System.Double, System.Double) -> System.Double
+M:Antd.Wpf.Tokens.AntdMath.Clamp01(System.Double) -> System.Double
+M:Antd.Wpf.Tokens.AntdMath.Round2(System.Double) -> System.Double
+M:Antd.Wpf.Tokens.AntdMath.RoundJs(System.Double) -> System.Double
+M:Antd.Wpf.Tokens.AntdMath.RoundJsInt(System.Double) -> System.Int32
+M:Antd.Wpf.Tokens.AntdMath.ToByteClamped(System.Double) -> System.Byte
+M:Antd.Wpf.Tokens.ColorAlgorithms.AlphaBlend(Antd.Wpf.Tokens.AntdColor, Antd.Wpf.Tokens.AntdColor) -> Antd.Wpf.Tokens.AntdColor
+M:Antd.Wpf.Tokens.ColorAlgorithms.SetAlpha(Antd.Wpf.Tokens.AntdColor, System.Double) -> Antd.Wpf.Tokens.AntdColor
+M:Antd.Wpf.Tokens.ColorAlgorithms.SolidColor(Antd.Wpf.Tokens.AntdColor, System.Double, System.Boolean) -> Antd.Wpf.Tokens.AntdColor
+M:Antd.Wpf.Tokens.PaletteGenerator.Generate(Antd.Wpf.Tokens.AntdColor) -> Antd.Wpf.Tokens.AntdColor[]
+M:Antd.Wpf.Tokens.PaletteGenerator.GenerateDark(Antd.Wpf.Tokens.AntdColor, Antd.Wpf.Tokens.AntdColor) -> Antd.Wpf.Tokens.AntdColor[]
+M:Antd.Wpf.Tokens.SeedToken.Clone() -> Antd.Wpf.Tokens.SeedToken
+M:Antd.Wpf.Tokens.SeedToken.EnumeratePresetColors() -> System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<System.String,Antd.Wpf.Tokens.AntdColor>>
+M:Antd.Wpf.Tokens.TokenBuilder.Build(Antd.Wpf.Tokens.SeedToken, Antd.Wpf.Tokens.ThemeAlgorithm) -> Antd.Wpf.Tokens.AliasToken
+P:Antd.Wpf.Controls.Affix.IsPinned : System.Boolean [get]
+P:Antd.Wpf.Controls.Affix.OffsetTop : System.Double [get;set]
+P:Antd.Wpf.Controls.Alert.Action : System.Object [get;set]
+P:Antd.Wpf.Controls.Alert.ActionVisibility : System.Windows.Visibility [get]
+P:Antd.Wpf.Controls.Alert.Banner : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Alert.Closable : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Alert.CloseVisibility : System.Windows.Visibility [get]
+P:Antd.Wpf.Controls.Alert.CornerRadius : System.Windows.CornerRadius [get;set]
+P:Antd.Wpf.Controls.Alert.Description : System.String [get;set]
+P:Antd.Wpf.Controls.Alert.DescriptionVisibility : System.Windows.Visibility [get]
+P:Antd.Wpf.Controls.Alert.HasDescription : System.Boolean [get]
+P:Antd.Wpf.Controls.Alert.IconBrush : System.Windows.Media.Brush [get;set]
+P:Antd.Wpf.Controls.Alert.IconGeometry : System.Windows.Media.Geometry [get;set]
+P:Antd.Wpf.Controls.Alert.IconSize : System.Double [get;set]
+P:Antd.Wpf.Controls.Alert.IconVisibility : System.Windows.Visibility [get]
+P:Antd.Wpf.Controls.Alert.Message : System.String [get;set]
+P:Antd.Wpf.Controls.Alert.MessageFontSize : System.Double [get;set]
+P:Antd.Wpf.Controls.Alert.MessageLineHeight : System.Double [get;set]
+P:Antd.Wpf.Controls.Alert.ShowIcon : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Alert.Type : Antd.Wpf.Controls.AlertType [get;set]
+P:Antd.Wpf.Controls.Anchor.ActiveIndex : System.Int32 [get]
+P:Antd.Wpf.Controls.Anchor.ScrollTarget : System.Windows.Controls.ScrollViewer [get;set]
+P:Antd.Wpf.Controls.AnchorLink.IsActive : System.Boolean [get]
+P:Antd.Wpf.Controls.AnchorLink.Target : System.Windows.FrameworkElement [get;set]
+P:Antd.Wpf.Controls.AntdLocale.Current : Antd.Wpf.Controls.AntdStrings [get]
+P:Antd.Wpf.Controls.AntdMotion.Enabled : System.Boolean [get;set]
+P:Antd.Wpf.Controls.AntdStrings.AllFiles : System.String [get;set]
+P:Antd.Wpf.Controls.AntdStrings.Cancel : System.String [get;set]
+P:Antd.Wpf.Controls.AntdStrings.Close : System.String [get;set]
+P:Antd.Wpf.Controls.AntdStrings.Collapse : System.String [get;set]
+P:Antd.Wpf.Controls.AntdStrings.Expand : System.String [get;set]
+P:Antd.Wpf.Controls.AntdStrings.Last30Days : System.String [get;set]
+P:Antd.Wpf.Controls.AntdStrings.Last7Days : System.String [get;set]
+P:Antd.Wpf.Controls.AntdStrings.NoData : System.String [get;set]
+P:Antd.Wpf.Controls.AntdStrings.Ok : System.String [get;set]
+P:Antd.Wpf.Controls.AntdStrings.Remove : System.String [get;set]
+P:Antd.Wpf.Controls.AntdStrings.RequiredField : System.String [get;set]
+P:Antd.Wpf.Controls.AntdStrings.Search : System.String [get;set]
+P:Antd.Wpf.Controls.AntdStrings.Today : System.String [get;set]
+P:Antd.Wpf.Controls.AntdStrings.UploadCancelled : System.String [get;set]
+P:Antd.Wpf.Controls.AntdStrings.UploadDone : System.String [get;set]
+P:Antd.Wpf.Controls.AntdStrings.UploadFailed : System.String [get;set]
+P:Antd.Wpf.Controls.AntdStrings.Uploading : System.String [get;set]
+P:Antd.Wpf.Controls.AutoComplete.CornerRadius : System.Windows.CornerRadius [get;set]
+P:Antd.Wpf.Controls.AutoComplete.FilterMode : Antd.Wpf.Controls.AntdFilterMode [get;set]
+P:Antd.Wpf.Controls.AutoComplete.HasSuggestions : System.Boolean [get]
+P:Antd.Wpf.Controls.AutoComplete.IsDropDownOpen : System.Boolean [get;set]
+P:Antd.Wpf.Controls.AutoComplete.IsFocusedState : System.Boolean [get]
+P:Antd.Wpf.Controls.AutoComplete.ItemsSource : System.Collections.IEnumerable [get;set]
+P:Antd.Wpf.Controls.AutoComplete.MaxDropDownHeight : System.Double [get;set]
+P:Antd.Wpf.Controls.AutoComplete.Placeholder : System.String [get;set]
+P:Antd.Wpf.Controls.AutoComplete.ShowPlaceholder : System.Boolean [get]
+P:Antd.Wpf.Controls.AutoComplete.Text : System.String [get;set]
+P:Antd.Wpf.Controls.Avatar.AvatarBackground : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Avatar.AvatarCornerRadius : System.Windows.CornerRadius [get]
+P:Antd.Wpf.Controls.Avatar.AvatarFontSize : System.Double [get]
+P:Antd.Wpf.Controls.Avatar.AvatarForeground : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Avatar.HasImage : System.Boolean [get]
+P:Antd.Wpf.Controls.Avatar.Shape : Antd.Wpf.Controls.AntdAvatarShape [get;set]
+P:Antd.Wpf.Controls.Avatar.Size : System.Double [get;set]
+P:Antd.Wpf.Controls.Avatar.Source : System.Windows.Media.ImageSource [get;set]
+P:Antd.Wpf.Controls.Badge.BadgeBackground : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Badge.BadgeFontSize : System.Double [get]
+P:Antd.Wpf.Controls.Badge.Content : System.Object [get;set]
+P:Antd.Wpf.Controls.Badge.Count : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Badge.CountColor : System.Windows.Media.Brush [get;set]
+P:Antd.Wpf.Controls.Badge.DisplayText : System.String [get]
+P:Antd.Wpf.Controls.Badge.Dot : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Badge.IsBadgeVisible : System.Boolean [get]
+P:Antd.Wpf.Controls.Badge.OverflowCount : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Badge.ShowZero : System.Boolean [get;set]
+P:Antd.Wpf.Controls.BorderBeam.BaseBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.BorderBeam.BeamBrush : System.Windows.Media.Brush [get;set]
+P:Antd.Wpf.Controls.BorderBeam.BeamThickness : System.Double [get;set]
+P:Antd.Wpf.Controls.BorderBeam.CornerRadius : System.Windows.CornerRadius [get;set]
+P:Antd.Wpf.Controls.BorderBeam.Duration : System.TimeSpan [get;set]
+P:Antd.Wpf.Controls.Breadcrumb.Separator : System.String [get;set]
+P:Antd.Wpf.Controls.BreadcrumbItem.IsLast : System.Boolean [get]
+P:Antd.Wpf.Controls.BreadcrumbItem.NavigateUrl : System.String [get;set]
+P:Antd.Wpf.Controls.Button.Block : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Button.CornerRadius : System.Windows.CornerRadius [get;set]
+P:Antd.Wpf.Controls.Button.Danger : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Button.HasIcon : System.Boolean [get]
+P:Antd.Wpf.Controls.Button.Icon : System.Object [get;set]
+P:Antd.Wpf.Controls.Button.IconMargin : System.Windows.Thickness [get;set]
+P:Antd.Wpf.Controls.Button.IconPlacement : Antd.Wpf.Controls.ButtonIconPlacement [get;set]
+P:Antd.Wpf.Controls.Button.IsDashed : System.Boolean [get]
+P:Antd.Wpf.Controls.Button.Loading : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Button.OutlineThickness : System.Double [get;set]
+P:Antd.Wpf.Controls.Button.Shape : Antd.Wpf.Controls.ButtonShape [get;set]
+P:Antd.Wpf.Controls.Button.Size : Antd.Wpf.Controls.AntdSize [get;set]
+P:Antd.Wpf.Controls.Button.Variant : Antd.Wpf.Controls.ButtonVariant [get;set]
+P:Antd.Wpf.Controls.Calendar.CornerRadius : System.Windows.CornerRadius [get;set]
+P:Antd.Wpf.Controls.Calendar.Days : System.Collections.ObjectModel.ObservableCollection<Antd.Wpf.Controls.CalendarDay> [get]
+P:Antd.Wpf.Controls.Calendar.DisabledDate : System.Func<System.DateTime,System.Boolean> [get;set]
+P:Antd.Wpf.Controls.Calendar.DisplayDate : System.DateTime [get;set]
+P:Antd.Wpf.Controls.Calendar.MonthLabel : System.String [get]
+P:Antd.Wpf.Controls.Calendar.SelectedDate : System.Nullable<System.DateTime> [get;set]
+P:Antd.Wpf.Controls.Calendar.WeekDays : System.String[] [get]
+P:Antd.Wpf.Controls.CalendarDay.Date : System.DateTime [get]
+P:Antd.Wpf.Controls.CalendarDay.Day : System.String [get]
+P:Antd.Wpf.Controls.CalendarDay.IsDisabled : System.Boolean [get;set]
+P:Antd.Wpf.Controls.CalendarDay.IsOutsideMonth : System.Boolean [get]
+P:Antd.Wpf.Controls.CalendarDay.IsToday : System.Boolean [get]
+P:Antd.Wpf.Controls.CalendarDay.Key : System.String [get]
+P:Antd.Wpf.Controls.Card.Bordered : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Card.CornerRadius : System.Windows.CornerRadius [get;set]
+P:Antd.Wpf.Controls.Card.Extra : System.Object [get;set]
+P:Antd.Wpf.Controls.Card.HasHeader : System.Boolean [get]
+P:Antd.Wpf.Controls.Card.Title : System.Object [get;set]
+P:Antd.Wpf.Controls.Carousel.Autoplay : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Carousel.CornerRadius : System.Windows.CornerRadius [get;set]
+P:Antd.Wpf.Controls.Carousel.Interval : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Carousel.SelectedIndex : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Carousel.SelectedItem : System.Object [get]
+P:Antd.Wpf.Controls.Carousel.ShowDots : System.Boolean [get;set]
+P:Antd.Wpf.Controls.CarouselDotButton.IsActive : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Cascader.AllowClear : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Cascader.CanClear : System.Boolean [get]
+P:Antd.Wpf.Controls.Cascader.CornerRadius : System.Windows.CornerRadius [get;set]
+P:Antd.Wpf.Controls.Cascader.DisplayText : System.String [get]
+P:Antd.Wpf.Controls.Cascader.IsDropDownOpen : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Cascader.ItemsSource : System.Collections.IEnumerable [get;set]
+P:Antd.Wpf.Controls.Cascader.Placeholder : System.String [get;set]
+P:Antd.Wpf.Controls.Cascader.SelectedPath : System.Collections.ObjectModel.ObservableCollection<Antd.Wpf.Controls.CascaderNode> [get]
+P:Antd.Wpf.Controls.Cascader.Separator : System.String [get;set]
+P:Antd.Wpf.Controls.Cascader.ShowPlaceholder : System.Boolean [get]
+P:Antd.Wpf.Controls.CascaderNode.Children : System.Collections.ObjectModel.ObservableCollection<Antd.Wpf.Controls.CascaderNode> [get]
+P:Antd.Wpf.Controls.CascaderNode.Label : System.String [get;set]
+P:Antd.Wpf.Controls.CascaderNode.Value : System.Object [get;set]
+P:Antd.Wpf.Controls.Checkbox.BoxBorderBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Checkbox.BoxBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Checkbox.BoxSize : System.Double [get]
+P:Antd.Wpf.Controls.Checkbox.CheckBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Checkbox.Size : Antd.Wpf.Controls.AntdSize [get;set]
+P:Antd.Wpf.Controls.Col.Lg : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Col.Md : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Col.Offset : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Col.Sm : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Col.Span : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Col.Xl : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Col.Xs : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Col.Xxl : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Collapse.Accordion : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Collapse.Bordered : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Collapse.CornerRadius : System.Windows.CornerRadius [get;set]
+P:Antd.Wpf.Controls.CollapseItem.Header : System.Object [get;set]
+P:Antd.Wpf.Controls.CollapseItem.IsExpanded : System.Boolean [get;set]
+P:Antd.Wpf.Controls.CollapseItem.IsFirst : System.Boolean [get]
+P:Antd.Wpf.Controls.CollapseItem.IsLast : System.Boolean [get]
+P:Antd.Wpf.Controls.ColorPicker.AllowClear : System.Boolean [get;set]
+P:Antd.Wpf.Controls.ColorPicker.CanClear : System.Boolean [get]
+P:Antd.Wpf.Controls.ColorPicker.CornerRadius : System.Windows.CornerRadius [get;set]
+P:Antd.Wpf.Controls.ColorPicker.HexText : System.String [get]
+P:Antd.Wpf.Controls.ColorPicker.HueBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.ColorPicker.HueOffset : System.Double [get]
+P:Antd.Wpf.Controls.ColorPicker.IsDropDownOpen : System.Boolean [get;set]
+P:Antd.Wpf.Controls.ColorPicker.MarkerX : System.Double [get]
+P:Antd.Wpf.Controls.ColorPicker.MarkerY : System.Double [get]
+P:Antd.Wpf.Controls.ColorPicker.Presets : System.Collections.Generic.IEnumerable<System.Windows.Media.Color> [get;set]
+P:Antd.Wpf.Controls.ColorPicker.SelectedColor : System.Nullable<System.Windows.Media.Color> [get;set]
+P:Antd.Wpf.Controls.ColorPicker.SwatchBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.ColorPresetButton.Swatch : System.Windows.Media.Color [get;set]
+P:Antd.Wpf.Controls.DatePicker.AllowClear : System.Boolean [get;set]
+P:Antd.Wpf.Controls.DatePicker.CanClear : System.Boolean [get]
+P:Antd.Wpf.Controls.DatePicker.CornerRadius : System.Windows.CornerRadius [get;set]
+P:Antd.Wpf.Controls.DatePicker.DisabledDate : System.Func<System.DateTime,System.Boolean> [get;set]
+P:Antd.Wpf.Controls.DatePicker.DisplayText : System.String [get]
+P:Antd.Wpf.Controls.DatePicker.Format : System.String [get;set]
+P:Antd.Wpf.Controls.DatePicker.IsDropDownOpen : System.Boolean [get;set]
+P:Antd.Wpf.Controls.DatePicker.IsRange : System.Boolean [get;set]
+P:Antd.Wpf.Controls.DatePicker.MaxDate : System.Nullable<System.DateTime> [get;set]
+P:Antd.Wpf.Controls.DatePicker.MinDate : System.Nullable<System.DateTime> [get;set]
+P:Antd.Wpf.Controls.DatePicker.Placeholder : System.String [get;set]
+P:Antd.Wpf.Controls.DatePicker.RangeEnd : System.Nullable<System.DateTime> [get;set]
+P:Antd.Wpf.Controls.DatePicker.RangeStart : System.Nullable<System.DateTime> [get;set]
+P:Antd.Wpf.Controls.DatePicker.SelectedDate : System.Nullable<System.DateTime> [get;set]
+P:Antd.Wpf.Controls.DatePicker.ShowPlaceholder : System.Boolean [get]
+P:Antd.Wpf.Controls.DatePicker.ShowShortcuts : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Descriptions.Bordered : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Descriptions.Column : System.Int32 [get;set]
+P:Antd.Wpf.Controls.DescriptionsItem.HasLabel : System.Boolean [get]
+P:Antd.Wpf.Controls.DescriptionsItem.Label : System.Object [get;set]
+P:Antd.Wpf.Controls.DescriptionsItem.Span : System.Int32 [get;set]
+P:Antd.Wpf.Controls.DescriptionsPanel.Columns : System.Int32 [get;set]
+P:Antd.Wpf.Controls.DialogBase.Closable : System.Boolean [get;set]
+P:Antd.Wpf.Controls.DialogBase.IsOpen : System.Boolean [get;set]
+P:Antd.Wpf.Controls.DialogBase.MaskBrush : System.Windows.Media.Brush [get;set]
+P:Antd.Wpf.Controls.DialogBase.MaskClosable : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Divider.Dashed : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Divider.LineBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Divider.Orientation : Antd.Wpf.Controls.DividerOrientation [get;set]
+P:Antd.Wpf.Controls.Divider.PlainText : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Divider.Text : System.String [get;set]
+P:Antd.Wpf.Controls.Divider.TextBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Divider.TextFontWeight : System.Windows.FontWeight [get]
+P:Antd.Wpf.Controls.Divider.TextLineHeight : System.Double [get]
+P:Antd.Wpf.Controls.Drawer.DrawerHeight : System.Double [get;set]
+P:Antd.Wpf.Controls.Drawer.DrawerWidth : System.Double [get;set]
+P:Antd.Wpf.Controls.Drawer.Footer : System.Object [get;set]
+P:Antd.Wpf.Controls.Drawer.FooterVisibility : System.Windows.Visibility [get;set]
+P:Antd.Wpf.Controls.Drawer.Placement : Antd.Wpf.Controls.AntdPlacement [get;set]
+P:Antd.Wpf.Controls.Drawer.Title : System.Object [get;set]
+P:Antd.Wpf.Controls.Dropdown.ItemTemplate : System.Windows.DataTemplate [get;set]
+P:Antd.Wpf.Controls.Dropdown.ItemsSource : System.Collections.IEnumerable [get;set]
+P:Antd.Wpf.Controls.Empty.Description : System.String [get;set]
+P:Antd.Wpf.Controls.Empty.DescriptionBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Empty.Image : System.Windows.Media.Geometry [get;set]
+P:Antd.Wpf.Controls.Empty.ImageBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Flex.Align : Antd.Wpf.Controls.FlexAlign [get;set]
+P:Antd.Wpf.Controls.Flex.Direction : Antd.Wpf.Controls.FlexDirection [get;set]
+P:Antd.Wpf.Controls.Flex.Gap : System.Double [get;set]
+P:Antd.Wpf.Controls.Flex.Justify : Antd.Wpf.Controls.FlexJustify [get;set]
+P:Antd.Wpf.Controls.Flex.Wrap : System.Boolean [get;set]
+P:Antd.Wpf.Controls.FloatButton.CornerRadius : System.Windows.CornerRadius [get]
+P:Antd.Wpf.Controls.FloatButton.Description : System.String [get;set]
+P:Antd.Wpf.Controls.FloatButton.Icon : System.Object [get;set]
+P:Antd.Wpf.Controls.FloatButton.Placement : Antd.Wpf.Controls.FloatButtonPlacement [get;set]
+P:Antd.Wpf.Controls.FloatButton.Shape : Antd.Wpf.Controls.FloatButtonShape [get;set]
+P:Antd.Wpf.Controls.FloatButton.ShowsDescription : System.Boolean [get]
+P:Antd.Wpf.Controls.Form.ItemSpacing : System.Double [get;set]
+P:Antd.Wpf.Controls.Form.LabelWidth : System.Double [get;set]
+P:Antd.Wpf.Controls.Form.Layout : Antd.Wpf.Controls.FormLayout [get;set]
+P:Antd.Wpf.Controls.Form.ValidationContext : System.Object [get;set]
+P:Antd.Wpf.Controls.FormItem.ActiveMessage : System.String [get]
+P:Antd.Wpf.Controls.FormItem.AsyncValidator : System.Func<System.Object,System.Threading.Tasks.Task<System.String>> [get;set]
+P:Antd.Wpf.Controls.FormItem.ContextValidator : System.Func<System.Object,System.Object,System.String> [get;set]
+P:Antd.Wpf.Controls.FormItem.Error : System.String [get;set]
+P:Antd.Wpf.Controls.FormItem.HasLabel : System.Boolean [get]
+P:Antd.Wpf.Controls.FormItem.HasMessage : System.Boolean [get]
+P:Antd.Wpf.Controls.FormItem.Help : System.String [get;set]
+P:Antd.Wpf.Controls.FormItem.HelpBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.FormItem.IsValidating : System.Boolean [get]
+P:Antd.Wpf.Controls.FormItem.Label : System.String [get;set]
+P:Antd.Wpf.Controls.FormItem.LabelBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.FormItem.LabelWidth : System.Double [get;set]
+P:Antd.Wpf.Controls.FormItem.Layout : Antd.Wpf.Controls.FormLayout [get;set]
+P:Antd.Wpf.Controls.FormItem.MessageBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.FormItem.Required : System.Boolean [get;set]
+P:Antd.Wpf.Controls.FormItem.RequiredBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.FormItem.Validator : System.Func<System.Object,System.String> [get;set]
+P:Antd.Wpf.Controls.Icon.Data : System.Windows.Media.Geometry [get;set]
+P:Antd.Wpf.Controls.Icon.Size : System.Double [get;set]
+P:Antd.Wpf.Controls.Icon.Spin : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Image.CornerRadius : System.Windows.CornerRadius [get;set]
+P:Antd.Wpf.Controls.Image.IsPreviewVisible : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Image.Preview : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Image.Source : System.Windows.Media.ImageSource [get;set]
+P:Antd.Wpf.Controls.Image.Stretch : System.Windows.Media.Stretch [get;set]
+P:Antd.Wpf.Controls.Input.AllowClear : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Input.CanClear : System.Boolean [get]
+P:Antd.Wpf.Controls.Input.ContentHeight : System.Double [get]
+P:Antd.Wpf.Controls.Input.CornerRadius : System.Windows.CornerRadius [get;set]
+P:Antd.Wpf.Controls.Input.HasPrefix : System.Boolean [get]
+P:Antd.Wpf.Controls.Input.HasSuffix : System.Boolean [get]
+P:Antd.Wpf.Controls.Input.HostHeight : System.Double [get]
+P:Antd.Wpf.Controls.Input.IsFocusedState : System.Boolean [get]
+P:Antd.Wpf.Controls.Input.IsMultiline : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Input.Placeholder : System.String [get;set]
+P:Antd.Wpf.Controls.Input.PlaceholderBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Input.Prefix : System.Object [get;set]
+P:Antd.Wpf.Controls.Input.ShowPlaceholder : System.Boolean [get]
+P:Antd.Wpf.Controls.Input.Size : Antd.Wpf.Controls.AntdSize [get;set]
+P:Antd.Wpf.Controls.Input.Status : Antd.Wpf.Controls.AntdStatus [get;set]
+P:Antd.Wpf.Controls.Input.Suffix : System.Object [get;set]
+P:Antd.Wpf.Controls.InputNumber.CornerRadius : System.Windows.CornerRadius [get;set]
+P:Antd.Wpf.Controls.InputNumber.HostHeight : System.Double [get]
+P:Antd.Wpf.Controls.InputNumber.Maximum : System.Double [get;set]
+P:Antd.Wpf.Controls.InputNumber.Minimum : System.Double [get;set]
+P:Antd.Wpf.Controls.InputNumber.Precision : System.Int32 [get;set]
+P:Antd.Wpf.Controls.InputNumber.Size : Antd.Wpf.Controls.AntdSize [get;set]
+P:Antd.Wpf.Controls.InputNumber.Step : System.Double [get;set]
+P:Antd.Wpf.Controls.InputNumber.StepDownEnabled : System.Boolean [get]
+P:Antd.Wpf.Controls.InputNumber.StepUpEnabled : System.Boolean [get]
+P:Antd.Wpf.Controls.InputNumber.Value : System.Nullable<System.Double> [get;set]
+P:Antd.Wpf.Controls.Layout.Orientation : System.Windows.Controls.Orientation [get;set]
+P:Antd.Wpf.Controls.Link.Disabled : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Link.Underline : System.Boolean [get;set]
+P:Antd.Wpf.Controls.List.Bordered : System.Boolean [get;set]
+P:Antd.Wpf.Controls.List.CornerRadius : System.Windows.CornerRadius [get;set]
+P:Antd.Wpf.Controls.ListItem.IsLast : System.Boolean [get]
+P:Antd.Wpf.Controls.Masonry.Columns : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Masonry.Gutter : System.Double [get;set]
+P:Antd.Wpf.Controls.MasonryPanel.Columns : System.Int32 [get;set]
+P:Antd.Wpf.Controls.MasonryPanel.Gutter : System.Double [get;set]
+P:Antd.Wpf.Controls.Mentions.CornerRadius : System.Windows.CornerRadius [get;set]
+P:Antd.Wpf.Controls.Mentions.IsDropDownOpen : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Mentions.ItemsSource : System.Collections.IEnumerable [get;set]
+P:Antd.Wpf.Controls.Mentions.Placeholder : System.String [get;set]
+P:Antd.Wpf.Controls.Mentions.ShowPlaceholder : System.Boolean [get]
+P:Antd.Wpf.Controls.Mentions.Text : System.String [get;set]
+P:Antd.Wpf.Controls.Mentions.TriggerChar : System.Char [get;set]
+P:Antd.Wpf.Controls.Menu.Mode : Antd.Wpf.Controls.MenuMode [get;set]
+P:Antd.Wpf.Controls.Menu.SelectedItem : Antd.Wpf.Controls.MenuNode [get]
+P:Antd.Wpf.Controls.MenuNode.Depth : System.Int32 [get]
+P:Antd.Wpf.Controls.MenuNode.HasChildren : System.Boolean [get]
+P:Antd.Wpf.Controls.MenuNode.IsActive : System.Boolean [get]
+P:Antd.Wpf.Controls.MenuNode.IsExpanded : System.Boolean [get;set]
+P:Antd.Wpf.Controls.MenuNode.PopupMode : System.Boolean [get]
+P:Antd.Wpf.Controls.Message.Owner : System.Windows.Window [get;set]
+P:Antd.Wpf.Controls.Modal.CancelText : System.String [get;set]
+P:Antd.Wpf.Controls.Modal.Centered : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Modal.CustomFooterVisibility : System.Windows.Visibility [get]
+P:Antd.Wpf.Controls.Modal.DefaultFooterVisibility : System.Windows.Visibility [get]
+P:Antd.Wpf.Controls.Modal.DialogWidth : System.Double [get;set]
+P:Antd.Wpf.Controls.Modal.Footer : System.Object [get;set]
+P:Antd.Wpf.Controls.Modal.IsOkLoading : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Modal.OkLoading : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Modal.OkText : System.String [get;set]
+P:Antd.Wpf.Controls.Modal.ShowCancel : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Modal.ShowFooter : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Modal.Title : System.Object [get;set]
+P:Antd.Wpf.Controls.ModalButtonEventArgs.Handled : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Notification.Owner : System.Windows.Window [get;set]
+P:Antd.Wpf.Controls.NotificationConfig.Closable : System.Boolean [get;set]
+P:Antd.Wpf.Controls.NotificationConfig.Closed : System.Action [get;set]
+P:Antd.Wpf.Controls.NotificationConfig.Description : System.String [get;set]
+P:Antd.Wpf.Controls.NotificationConfig.Duration : System.Double [get;set]
+P:Antd.Wpf.Controls.NotificationConfig.Placement : Antd.Wpf.Controls.NotificationPlacement [get;set]
+P:Antd.Wpf.Controls.NotificationConfig.ShowIcon : System.Boolean [get;set]
+P:Antd.Wpf.Controls.NotificationConfig.Title : System.String [get;set]
+P:Antd.Wpf.Controls.NotificationConfig.Type : Antd.Wpf.Controls.MessageType [get;set]
+P:Antd.Wpf.Controls.OverlayBase.IsOpen : System.Boolean [get;set]
+P:Antd.Wpf.Controls.OverlayBase.Placement : Antd.Wpf.Controls.AntdPlacement [get;set]
+P:Antd.Wpf.Controls.OverlayBase.Trigger : Antd.Wpf.Controls.AntdTrigger [get;set]
+P:Antd.Wpf.Controls.Pagination.Current : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Pagination.PageCount : System.Int32 [get]
+P:Antd.Wpf.Controls.Pagination.PageSize : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Pagination.Total : System.Int32 [get;set]
+P:Antd.Wpf.Controls.PaginationPageButton.IsActive : System.Boolean [get;set]
+P:Antd.Wpf.Controls.PaginationPageButton.IsEllipsis : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Paragraph.Type : Antd.Wpf.Controls.TextType [get;set]
+P:Antd.Wpf.Controls.Popconfirm.CancelText : System.String [get;set]
+P:Antd.Wpf.Controls.Popconfirm.ConfirmAction : System.Func<System.Threading.Tasks.Task> [get;set]
+P:Antd.Wpf.Controls.Popconfirm.ConfirmText : System.String [get;set]
+P:Antd.Wpf.Controls.Popconfirm.Description : System.Object [get;set]
+P:Antd.Wpf.Controls.Popconfirm.DescriptionVisibility : System.Windows.Visibility [get]
+P:Antd.Wpf.Controls.Popconfirm.IconBrush : System.Windows.Media.Brush [get;set]
+P:Antd.Wpf.Controls.Popconfirm.IconGeometry : System.Windows.Media.Geometry [get;set]
+P:Antd.Wpf.Controls.Popconfirm.IconVisibility : System.Windows.Visibility [get]
+P:Antd.Wpf.Controls.Popconfirm.IsConfirming : System.Boolean [get]
+P:Antd.Wpf.Controls.Popconfirm.ShowCancel : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Popconfirm.ShowIcon : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Popconfirm.Title : System.Object [get;set]
+P:Antd.Wpf.Controls.Popover.Body : System.Object [get;set]
+P:Antd.Wpf.Controls.Popover.HasTitle : System.Boolean [get]
+P:Antd.Wpf.Controls.Popover.Title : System.Object [get;set]
+P:Antd.Wpf.Controls.Progress.CircleSize : System.Double [get;set]
+P:Antd.Wpf.Controls.Progress.Percent : System.Double [get;set]
+P:Antd.Wpf.Controls.Progress.ShowInfo : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Progress.Status : Antd.Wpf.Controls.AntdProgressStatus [get;set]
+P:Antd.Wpf.Controls.Progress.StrokeWidth : System.Double [get;set]
+P:Antd.Wpf.Controls.Progress.Type : Antd.Wpf.Controls.AntdProgressType [get;set]
+P:Antd.Wpf.Controls.QRCode.ErrorCorrection : Antd.Wpf.Controls.Internal.QrEcc [get;set]
+P:Antd.Wpf.Controls.QRCode.ModuleBrush : System.Windows.Media.Brush [get;set]
+P:Antd.Wpf.Controls.QRCode.QuietZone : System.Int32 [get;set]
+P:Antd.Wpf.Controls.QRCode.Value : System.String [get;set]
+P:Antd.Wpf.Controls.Radio.DotBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Radio.RingBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Radio.RingSize : System.Double [get]
+P:Antd.Wpf.Controls.Rate.AllowHalf : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Rate.Count : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Rate.Gap : System.Double [get;set]
+P:Antd.Wpf.Controls.Rate.IsReadOnly : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Rate.StarSize : System.Double [get;set]
+P:Antd.Wpf.Controls.Rate.Value : System.Double [get;set]
+P:Antd.Wpf.Controls.Result.ContentVisibility : System.Windows.Visibility [get]
+P:Antd.Wpf.Controls.Result.Extra : System.Object [get;set]
+P:Antd.Wpf.Controls.Result.ExtraVisibility : System.Windows.Visibility [get]
+P:Antd.Wpf.Controls.Result.IconBrush : System.Windows.Media.Brush [get;set]
+P:Antd.Wpf.Controls.Result.IconGeometry : System.Windows.Media.Geometry [get;set]
+P:Antd.Wpf.Controls.Result.IconVisibility : System.Windows.Visibility [get]
+P:Antd.Wpf.Controls.Result.Status : Antd.Wpf.Controls.ResultStatus [get;set]
+P:Antd.Wpf.Controls.Result.StatusText : System.String [get;set]
+P:Antd.Wpf.Controls.Result.StatusTextVisibility : System.Windows.Visibility [get]
+P:Antd.Wpf.Controls.Result.SubTitle : System.String [get;set]
+P:Antd.Wpf.Controls.Result.SubTitleVisibility : System.Windows.Visibility [get]
+P:Antd.Wpf.Controls.Result.Title : System.String [get;set]
+P:Antd.Wpf.Controls.Result.TitleVisibility : System.Windows.Visibility [get]
+P:Antd.Wpf.Controls.Row.Align : Antd.Wpf.Controls.GridAlign [get;set]
+P:Antd.Wpf.Controls.Row.CurrentBreakpoint : Antd.Wpf.Controls.Breakpoint [get]
+P:Antd.Wpf.Controls.Row.Gutter : System.Double [get;set]
+P:Antd.Wpf.Controls.Row.RowGutter : System.Double [get;set]
+P:Antd.Wpf.Controls.Segmented.Block : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Segmented.ItemCornerRadius : System.Windows.CornerRadius [get]
+P:Antd.Wpf.Controls.Segmented.ItemFontSize : System.Double [get]
+P:Antd.Wpf.Controls.Segmented.TrackCornerRadius : System.Windows.CornerRadius [get]
+P:Antd.Wpf.Controls.Select.AllowClear : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Select.ArrowBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Select.CanClearSelection : System.Boolean [get]
+P:Antd.Wpf.Controls.Select.CornerRadius : System.Windows.CornerRadius [get;set]
+P:Antd.Wpf.Controls.Select.FilterLocally : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Select.Filterable : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Select.GroupMemberPath : System.String [get;set]
+P:Antd.Wpf.Controls.Select.HasSelection : System.Boolean [get]
+P:Antd.Wpf.Controls.Select.IsMultiple : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Select.MaxTagCount : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Select.Placeholder : System.String [get;set]
+P:Antd.Wpf.Controls.Select.PlaceholderBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Select.SelectedItems : System.Collections.ObjectModel.ObservableCollection<System.Object> [get]
+P:Antd.Wpf.Controls.Select.Size : Antd.Wpf.Controls.AntdSize [get;set]
+P:Antd.Wpf.Controls.Select.Status : Antd.Wpf.Controls.AntdStatus [get;set]
+P:Antd.Wpf.Controls.Sider.Collapsed : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Sider.CollapsedWidth : System.Double [get;set]
+P:Antd.Wpf.Controls.Sider.EffectiveWidth : System.Double [get]
+P:Antd.Wpf.Controls.Sider.SiderWidth : System.Double [get;set]
+P:Antd.Wpf.Controls.Skeleton.Active : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Skeleton.Avatar : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Skeleton.Rows : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Skeleton.Title : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Slider.Size : Antd.Wpf.Controls.AntdSize [get;set]
+P:Antd.Wpf.Controls.Slider.ThumbSize : System.Double [get]
+P:Antd.Wpf.Controls.Slider.TrackThickness : System.Double [get]
+P:Antd.Wpf.Controls.Space.Orientation : System.Windows.Controls.Orientation [get;set]
+P:Antd.Wpf.Controls.Space.Size : Antd.Wpf.Controls.AntdSize [get;set]
+P:Antd.Wpf.Controls.Space.Spacing : System.Double [get;set]
+P:Antd.Wpf.Controls.Spin.IndicatorBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Spin.IndicatorSize : System.Double [get]
+P:Antd.Wpf.Controls.Spin.ShowsTip : System.Boolean [get]
+P:Antd.Wpf.Controls.Spin.Size : Antd.Wpf.Controls.AntdSize [get;set]
+P:Antd.Wpf.Controls.Spin.Spinning : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Spin.Tip : System.String [get;set]
+P:Antd.Wpf.Controls.Spin.TipBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Splitter.BarBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Splitter.BarThickness : System.Double [get]
+P:Antd.Wpf.Controls.Statistic.Precision : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Statistic.Prefix : System.Object [get;set]
+P:Antd.Wpf.Controls.Statistic.Suffix : System.Object [get;set]
+P:Antd.Wpf.Controls.Statistic.Title : System.String [get;set]
+P:Antd.Wpf.Controls.Statistic.TitleBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Statistic.Value : System.Double [get;set]
+P:Antd.Wpf.Controls.Statistic.ValueBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Statistic.ValueFontSize : System.Double [get]
+P:Antd.Wpf.Controls.Statistic.ValueText : System.String [get]
+P:Antd.Wpf.Controls.Steps.Current : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Steps.Direction : System.Windows.Controls.Orientation [get;set]
+P:Antd.Wpf.Controls.StepsItem.Description : System.Object [get;set]
+P:Antd.Wpf.Controls.StepsItem.Index : System.Int32 [get]
+P:Antd.Wpf.Controls.StepsItem.IsLast : System.Boolean [get]
+P:Antd.Wpf.Controls.StepsItem.IsVertical : System.Boolean [get]
+P:Antd.Wpf.Controls.StepsItem.Number : System.String [get]
+P:Antd.Wpf.Controls.StepsItem.Status : Antd.Wpf.Controls.StepsStatus [get;set]
+P:Antd.Wpf.Controls.StepsItem.Title : System.Object [get;set]
+P:Antd.Wpf.Controls.Switch.ActiveText : System.String [get]
+P:Antd.Wpf.Controls.Switch.CheckedText : System.String [get;set]
+P:Antd.Wpf.Controls.Switch.Size : Antd.Wpf.Controls.AntdSize [get;set]
+P:Antd.Wpf.Controls.Switch.ThumbBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Switch.ThumbSize : System.Double [get]
+P:Antd.Wpf.Controls.Switch.TrackBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Switch.TrackCornerRadius : System.Windows.CornerRadius [get]
+P:Antd.Wpf.Controls.Switch.TrackHeight : System.Double [get]
+P:Antd.Wpf.Controls.Switch.TrackWidth : System.Double [get]
+P:Antd.Wpf.Controls.Switch.UncheckedText : System.String [get;set]
+P:Antd.Wpf.Controls.Table.Bordered : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Table.EmptyText : System.String [get;set]
+P:Antd.Wpf.Controls.Table.HasRows : System.Boolean [get]
+P:Antd.Wpf.Controls.Table.ShowRowDetails : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Table.TreeChildrenPath : System.String [get;set]
+P:Antd.Wpf.Controls.Table.TreeIndent : System.Double [get;set]
+P:Antd.Wpf.Controls.Table.TreeTextPath : System.String [get;set]
+P:Antd.Wpf.Controls.Tabs.ItemGutter : System.Double [get;set]
+P:Antd.Wpf.Controls.Tag.Bordered : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Tag.Closable : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Tag.Color : Antd.Wpf.Controls.AntdTagColor [get;set]
+P:Antd.Wpf.Controls.Tag.TagBackground : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Tag.TagBorderBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Tag.TagCornerRadius : System.Windows.CornerRadius [get]
+P:Antd.Wpf.Controls.Tag.TagFontSize : System.Double [get]
+P:Antd.Wpf.Controls.Tag.TagForeground : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Text.Code : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Text.Disabled : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Text.Italic : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Text.Strong : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Text.Type : Antd.Wpf.Controls.TextType [get;set]
+P:Antd.Wpf.Controls.Text.Underline : System.Boolean [get;set]
+P:Antd.Wpf.Controls.TimePicker.AllowClear : System.Boolean [get;set]
+P:Antd.Wpf.Controls.TimePicker.CanClear : System.Boolean [get]
+P:Antd.Wpf.Controls.TimePicker.CornerRadius : System.Windows.CornerRadius [get;set]
+P:Antd.Wpf.Controls.TimePicker.DisplayText : System.String [get]
+P:Antd.Wpf.Controls.TimePicker.Format : System.String [get;set]
+P:Antd.Wpf.Controls.TimePicker.Hours : System.Collections.Generic.IEnumerable<System.Int32> [get]
+P:Antd.Wpf.Controls.TimePicker.IsDropDownOpen : System.Boolean [get;set]
+P:Antd.Wpf.Controls.TimePicker.Placeholder : System.String [get;set]
+P:Antd.Wpf.Controls.TimePicker.SelectedTime : System.Nullable<System.TimeSpan> [get;set]
+P:Antd.Wpf.Controls.TimePicker.ShowPlaceholder : System.Boolean [get]
+P:Antd.Wpf.Controls.TimePicker.ShowSeconds : System.Boolean [get;set]
+P:Antd.Wpf.Controls.TimePicker.Sixty : System.Collections.Generic.IEnumerable<System.Int32> [get]
+P:Antd.Wpf.Controls.TimelineItem.DotBrush : System.Windows.Media.Brush [get;set]
+P:Antd.Wpf.Controls.TimelineItem.DotSize : System.Double [get;set]
+P:Antd.Wpf.Controls.TimelineItem.IsLast : System.Boolean [get]
+P:Antd.Wpf.Controls.Title.Level : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Tooltip.Text : System.String [get;set]
+P:Antd.Wpf.Controls.Tour.Current : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Tour.CurrentDescription : System.String [get]
+P:Antd.Wpf.Controls.Tour.CurrentTitle : System.String [get]
+P:Antd.Wpf.Controls.Tour.IsLastStep : System.Boolean [get]
+P:Antd.Wpf.Controls.Tour.IsOpen : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Tour.PositionText : System.String [get]
+P:Antd.Wpf.Controls.Tour.StepCount : System.Int32 [get]
+P:Antd.Wpf.Controls.Tour.Steps : System.Collections.ObjectModel.ObservableCollection<Antd.Wpf.Controls.TourStep> [get]
+P:Antd.Wpf.Controls.TourStep.Description : System.String [get;set]
+P:Antd.Wpf.Controls.TourStep.Target : System.Windows.FrameworkElement [get;set]
+P:Antd.Wpf.Controls.TourStep.Title : System.String [get;set]
+P:Antd.Wpf.Controls.Transfer.ItemsSource : System.Collections.IEnumerable [get;set]
+P:Antd.Wpf.Controls.Transfer.SourceCount : System.String [get]
+P:Antd.Wpf.Controls.Transfer.SourceItems : System.Collections.ObjectModel.ObservableCollection<Antd.Wpf.Controls.TransferItem> [get]
+P:Antd.Wpf.Controls.Transfer.SourceTitle : System.String [get;set]
+P:Antd.Wpf.Controls.Transfer.TargetCount : System.String [get]
+P:Antd.Wpf.Controls.Transfer.TargetItems : System.Collections.ObjectModel.ObservableCollection<Antd.Wpf.Controls.TransferItem> [get]
+P:Antd.Wpf.Controls.Transfer.TargetTitle : System.String [get;set]
+P:Antd.Wpf.Controls.TransferItem.Key : System.String [get;set]
+P:Antd.Wpf.Controls.TransferItem.Title : System.String [get;set]
+P:Antd.Wpf.Controls.TransferMoveButton.ToTarget : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Tree.Checkable : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Tree.ShowIcon : System.Boolean [get;set]
+P:Antd.Wpf.Controls.TreeItem.Children : System.Collections.ObjectModel.ObservableCollection<Antd.Wpf.Controls.TreeItem> [get]
+P:Antd.Wpf.Controls.TreeItem.HasChildren : System.Boolean [get]
+P:Antd.Wpf.Controls.TreeItem.Header : System.Object [get;set]
+P:Antd.Wpf.Controls.TreeItem.Icon : System.Object [get;set]
+P:Antd.Wpf.Controls.TreeItem.IsChecked : System.Nullable<System.Boolean> [get;set]
+P:Antd.Wpf.Controls.TreeItem.IsEnabled : System.Boolean [get;set]
+P:Antd.Wpf.Controls.TreeItem.IsExpanded : System.Boolean [get;set]
+P:Antd.Wpf.Controls.TreeItem.Key : System.String [get;set]
+P:Antd.Wpf.Controls.TreeItem.Parent : Antd.Wpf.Controls.TreeItem [get]
+P:Antd.Wpf.Controls.TreeSelect.AllowClear : System.Boolean [get;set]
+P:Antd.Wpf.Controls.TreeSelect.CanClear : System.Boolean [get]
+P:Antd.Wpf.Controls.TreeSelect.CornerRadius : System.Windows.CornerRadius [get;set]
+P:Antd.Wpf.Controls.TreeSelect.DisplayText : System.String [get]
+P:Antd.Wpf.Controls.TreeSelect.IsDropDownOpen : System.Boolean [get;set]
+P:Antd.Wpf.Controls.TreeSelect.ItemsSource : System.Collections.IEnumerable [get;set]
+P:Antd.Wpf.Controls.TreeSelect.Placeholder : System.String [get;set]
+P:Antd.Wpf.Controls.TreeSelect.SelectedItem : Antd.Wpf.Controls.TreeItem [get;set]
+P:Antd.Wpf.Controls.TreeSelect.ShowPlaceholder : System.Boolean [get]
+P:Antd.Wpf.Controls.Upload.Accept : System.String [get;set]
+P:Antd.Wpf.Controls.Upload.AutoUpload : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Upload.ButtonText : System.String [get;set]
+P:Antd.Wpf.Controls.Upload.Files : System.Collections.ObjectModel.ObservableCollection<Antd.Wpf.Controls.UploadFile> [get]
+P:Antd.Wpf.Controls.Upload.HasFiles : System.Boolean [get]
+P:Antd.Wpf.Controls.Upload.Hint : System.String [get;set]
+P:Antd.Wpf.Controls.Upload.IsDraggingOver : System.Boolean [get]
+P:Antd.Wpf.Controls.Upload.MaxConcurrent : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Upload.Multiple : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Upload.Uploader : System.Func<Antd.Wpf.Controls.UploadFile,System.IProgress<System.Double>,System.Threading.CancellationToken,System.Threading.Tasks.Task> [get;set]
+P:Antd.Wpf.Controls.UploadFile.Error : System.String [get;set]
+P:Antd.Wpf.Controls.UploadFile.Name : System.String [get;set]
+P:Antd.Wpf.Controls.UploadFile.Path : System.String [get;set]
+P:Antd.Wpf.Controls.UploadFile.Progress : System.Double [get;set]
+P:Antd.Wpf.Controls.UploadFile.Size : System.Int64 [get;set]
+P:Antd.Wpf.Controls.UploadFile.SizeText : System.String [get]
+P:Antd.Wpf.Controls.UploadFile.Status : Antd.Wpf.Controls.AntdUploadStatus [get;set]
+P:Antd.Wpf.Controls.UploadFile.StatusText : System.String [get]
+P:Antd.Wpf.Controls.Watermark.Gap : System.Double [get;set]
+P:Antd.Wpf.Controls.Watermark.Rotate : System.Double [get;set]
+P:Antd.Wpf.Controls.Watermark.Text : System.String [get;set]
+P:Antd.Wpf.Controls.Watermark.TileBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.Watermark.WatermarkFontSize : System.Double [get;set]
+P:Antd.Wpf.Icons.AntdIcons.AccountBook : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AccountBookFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AccountBookTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Aim : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Alert : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AlertFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AlertTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Alibaba : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AlignCenter : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AlignLeft : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AlignRight : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Alipay : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AlipayCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AlipayCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AlipaySquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Aliwangwang : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AliwangwangFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Aliyun : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Amazon : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AmazonCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AmazonSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Android : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AndroidFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AntCloud : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AntDesign : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AnthropicFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Apartment : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Api : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ApiFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ApiTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Apple : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AppleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Appstore : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AppstoreAdd : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AppstoreFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AppstoreTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AreaChart : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ArrowDown : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ArrowLeft : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ArrowRight : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ArrowUp : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ArrowsAlt : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Audio : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AudioFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AudioMuted : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.AudioTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Audit : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Backward : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BackwardFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Baidu : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Bank : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BankFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BankTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BarChart : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Barcode : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Bars : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Behance : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BehanceCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BehanceSquare : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BehanceSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Bell : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BellFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BellTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BgColors : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Bilibili : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BilibiliFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Block : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Bold : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Book : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BookFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BookTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Border : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BorderBottom : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BorderHorizontal : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BorderInner : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BorderLeft : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BorderOuter : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BorderRight : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BorderTop : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BorderVerticle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BorderlessTable : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BoxPlot : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BoxPlotFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BoxPlotTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Branches : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Bug : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BugFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BugTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Build : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BuildFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BuildTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Bulb : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BulbFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.BulbTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Calculator : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CalculatorFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CalculatorTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Calendar : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CalendarFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CalendarTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Camera : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CameraFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CameraTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Car : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CarFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CarTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CaretDown : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CaretDownFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CaretLeft : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CaretLeftFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CaretRight : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CaretRightFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CaretUp : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CaretUpFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CarryOut : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CarryOutFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CarryOutTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Check : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CheckCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CheckCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CheckCircleTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CheckSquare : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CheckSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CheckSquareTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Chrome : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ChromeFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Ci : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CiCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CiCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CiCircleTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CiTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ClaudeFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Clear : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ClockCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ClockCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ClockCircleTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Close : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CloseCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CloseCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CloseCircleTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CloseSquare : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CloseSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CloseSquareTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Cloud : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CloudDownload : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CloudFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CloudServer : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CloudSync : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CloudTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CloudUpload : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Cluster : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Code : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CodeFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CodeSandbox : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CodeSandboxCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CodeSandboxSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CodeTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Codepen : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CodepenCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CodepenCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CodepenSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Coffee : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ColumnHeight : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ColumnWidth : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Comment : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Compass : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CompassFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CompassTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Compress : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ConsoleSql : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Contacts : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ContactsFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ContactsTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Container : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ContainerFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ContainerTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Control : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ControlFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ControlTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Copy : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CopyFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CopyTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Copyright : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CopyrightCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CopyrightCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CopyrightCircleTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CopyrightTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CreditCard : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CreditCardFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CreditCardTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Crown : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CrownFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CrownTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CustomerService : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CustomerServiceFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.CustomerServiceTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Dash : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Dashboard : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DashboardFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DashboardTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Database : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DatabaseFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DatabaseTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DeepSeekFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Delete : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DeleteColumn : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DeleteFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DeleteRow : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DeleteTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DeliveredProcedure : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DeploymentUnit : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Desktop : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Diff : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DiffFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DiffTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Dingding : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Dingtalk : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DingtalkCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DingtalkSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Disconnect : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Discord : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DiscordFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Dislike : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DislikeFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DislikeTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Docker : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Dollar : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DollarCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DollarCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DollarCircleTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DollarTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DotChart : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DoubleLeft : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DoubleRight : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Down : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DownCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DownCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DownCircleTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DownSquare : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DownSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DownSquareTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Download : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Drag : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Dribbble : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DribbbleCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DribbbleSquare : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DribbbleSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Dropbox : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DropboxCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.DropboxSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Edit : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.EditFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.EditTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ElevenLabsFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Ellipsis : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Enter : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Environment : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.EnvironmentFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.EnvironmentTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Euro : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.EuroCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.EuroCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.EuroCircleTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.EuroTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Exception : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Exclamation : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ExclamationCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ExclamationCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ExclamationCircleTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Expand : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ExpandAlt : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Experiment : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ExperimentFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ExperimentTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Export : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Eye : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.EyeFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.EyeInvisible : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.EyeInvisibleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.EyeInvisibleTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.EyeTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Facebook : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FacebookFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Fall : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FastBackward : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FastBackwardFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FastForward : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FastForwardFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FieldBinary : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FieldNumber : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FieldString : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FieldTime : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.File : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileAdd : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileAddFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileAddTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileDone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileExcel : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileExcelFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileExcelTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileExclamation : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileExclamationFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileExclamationTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileGif : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileImage : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileImageFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileImageTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileJpg : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileMarkdown : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileMarkdownFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileMarkdownTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FilePdf : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FilePdfFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FilePdfTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FilePpt : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FilePptFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FilePptTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileProtect : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileSearch : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileSync : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileText : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileTextFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileTextTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileUnknown : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileUnknownFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileUnknownTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileWord : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileWordFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileWordTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileZip : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileZipFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FileZipTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Filter : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FilterFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FilterTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Fire : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FireFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FireTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Flag : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FlagFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FlagTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Folder : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FolderAdd : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FolderAddFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FolderAddTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FolderFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FolderOpen : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FolderOpenFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FolderOpenTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FolderTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FolderView : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FontColors : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FontSize : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Fork : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Form : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FormatPainter : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FormatPainterFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Forward : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ForwardFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Frown : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FrownFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FrownTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Fullscreen : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FullscreenExit : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Function : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Fund : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FundFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FundProjectionScreen : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FundTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FundView : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FunnelPlot : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FunnelPlotFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.FunnelPlotTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Gateway : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.GeminiFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Gif : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Gift : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.GiftFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.GiftTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Github : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.GithubFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Gitlab : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.GitlabFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Global : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Gold : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.GoldFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.GoldTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.GoldenFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Google : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.GoogleCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.GooglePlus : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.GooglePlusCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.GooglePlusSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.GoogleSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Group : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.HarmonyOS : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Hdd : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.HddFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.HddTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Heart : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.HeartFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.HeartTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.HeatMap : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Highlight : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.HighlightFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.HighlightTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.History : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Holder : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Home : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.HomeFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.HomeTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Hourglass : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.HourglassFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.HourglassTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Html5 : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Html5Filled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Html5TwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.HuggingFaceFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Idcard : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.IdcardFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.IdcardTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Ie : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.IeCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.IeSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Import : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Inbox : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Info : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.InfoCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.InfoCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.InfoCircleTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.InsertRowAbove : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.InsertRowBelow : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.InsertRowLeft : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.InsertRowRight : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Instagram : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.InstagramFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Insurance : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.InsuranceFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.InsuranceTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Interaction : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.InteractionFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.InteractionTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.IssuesClose : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Italic : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Java : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.JavaScript : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Key : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Kubernetes : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Laptop : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Layout : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.LayoutFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.LayoutTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Left : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.LeftCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.LeftCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.LeftCircleTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.LeftSquare : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.LeftSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.LeftSquareTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Like : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.LikeFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.LikeTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Line : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.LineChart : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.LineHeight : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Link : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Linkedin : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.LinkedinFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Linux : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Loading : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Loading3Quarters : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Lock : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.LockFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.LockTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Login : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Logout : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MacCommand : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MacCommandFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Mail : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MailFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MailTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Man : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MastodonFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MedicineBox : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MedicineBoxFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MedicineBoxTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Medium : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MediumCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MediumSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MediumWorkmark : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Meh : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MehFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MehTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Menu : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MenuFold : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MenuUnfold : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Merge : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MergeCells : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MergeFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Message : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MessageFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MessageTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MetaFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Minus : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MinusCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MinusCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MinusCircleTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MinusSquare : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MinusSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MinusSquareTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MistralFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Mobile : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MobileFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MobileTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MoneyCollect : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MoneyCollectFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MoneyCollectTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Monitor : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Moon : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MoonFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.More : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Muted : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.MutedFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Names : System.Collections.Generic.IEnumerable<System.String> [get]
+P:Antd.Wpf.Icons.AntdIcons.NetflixFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.NodeCollapse : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.NodeExpand : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.NodeIndex : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Notification : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.NotificationFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.NotificationTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Number : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.OllamaFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.OneToOne : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.OpenAI : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.OpenAIFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.OrderedList : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PaperClip : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Partition : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Pause : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PauseCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PauseCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PauseCircleTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PayCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PayCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Percentage : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PerplexityFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Phone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PhoneFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PhoneTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PicCenter : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PicLeft : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PicRight : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Picture : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PictureFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PictureTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PieChart : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PieChartFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PieChartTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Pinterest : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PinterestFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PlayCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PlayCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PlayCircleTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PlaySquare : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PlaySquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PlaySquareTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Plus : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PlusCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PlusCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PlusCircleTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PlusSquare : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PlusSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PlusSquareTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Pound : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PoundCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PoundCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PoundCircleTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Poweroff : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Printer : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PrinterFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PrinterTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Product : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ProductFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Profile : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ProfileFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ProfileTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Project : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ProjectFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ProjectTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PropertySafety : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PropertySafetyFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PropertySafetyTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PullRequest : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Pushpin : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PushpinFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.PushpinTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Python : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Qq : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.QqCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.QqSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Qrcode : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Question : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.QuestionCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.QuestionCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.QuestionCircleTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.QwenFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.RadarChart : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.RadiusBottomleft : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.RadiusBottomright : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.RadiusSetting : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.RadiusUpleft : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.RadiusUpright : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Read : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ReadFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Reconciliation : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ReconciliationFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ReconciliationTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.RedEnvelope : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.RedEnvelopeFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.RedEnvelopeTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Reddit : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.RedditCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.RedditSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Redo : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Reload : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ReplicateFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Rest : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.RestFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.RestTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Retweet : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Right : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.RightCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.RightCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.RightCircleTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.RightSquare : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.RightSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.RightSquareTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Rise : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Robot : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.RobotFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Rocket : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.RocketFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.RocketTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Rollback : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.RotateLeft : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.RotateRight : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Ruby : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Safety : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SafetyCertificate : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SafetyCertificateFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SafetyCertificateTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Save : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SaveFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SaveTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Scan : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Schedule : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ScheduleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ScheduleTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Scissor : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Search : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SecurityScan : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SecurityScanFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SecurityScanTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Select : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Send : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Setting : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SettingFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SettingTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Shake : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ShareAlt : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Shop : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ShopFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ShopTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Shopping : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ShoppingCart : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ShoppingFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ShoppingTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Shrink : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SignalFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Signature : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SignatureFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Sisternode : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Sketch : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SketchCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SketchSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Skin : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SkinFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SkinTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Skype : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SkypeFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Slack : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SlackCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SlackSquare : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SlackSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Sliders : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SlidersFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SlidersTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SmallDash : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Smile : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SmileFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SmileTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SnapchatFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Snippets : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SnippetsFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SnippetsTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Solution : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SortAscending : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SortDescending : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Sound : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SoundFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SoundTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SplitCells : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Spotify : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SpotifyFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Star : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.StarFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.StarTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.StepBackward : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.StepBackwardFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.StepForward : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.StepForwardFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Stock : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Stop : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.StopFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.StopTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Strikethrough : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Subnode : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Sun : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SunFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Swap : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SwapLeft : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SwapRight : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Switcher : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SwitcherFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.SwitcherTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Sync : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Table : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Tablet : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.TabletFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.TabletTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Tag : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.TagFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.TagTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Tags : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.TagsFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.TagsTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Taobao : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.TaobaoCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.TaobaoCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.TaobaoSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Team : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.TelegramFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ThreadsFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Thunderbolt : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ThunderboltFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ThunderboltTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.TikTok : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.TikTokFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ToTop : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Tool : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ToolFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ToolTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Trademark : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.TrademarkCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.TrademarkCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.TrademarkCircleTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Transaction : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Translation : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Trophy : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.TrophyFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.TrophyTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Truck : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.TruckFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Twitch : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.TwitchFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Twitter : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.TwitterCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.TwitterSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Underline : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Undo : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Ungroup : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Unlock : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.UnlockFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.UnlockTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.UnorderedList : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Up : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.UpCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.UpCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.UpCircleTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.UpSquare : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.UpSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.UpSquareTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Upload : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Usb : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.UsbFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.UsbTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.User : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.UserAdd : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.UserDelete : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.UserSwitch : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.UsergroupAdd : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.UsergroupDelete : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Verified : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.VerticalAlignBottom : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.VerticalAlignMiddle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.VerticalAlignTop : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.VerticalLeft : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.VerticalRight : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.VideoCamera : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.VideoCameraAdd : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.VideoCameraFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.VideoCameraTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Wallet : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.WalletFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.WalletTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Warning : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.WarningFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.WarningTwoTone : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Wechat : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.WechatFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.WechatWork : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.WechatWorkFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Weibo : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.WeiboCircle : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.WeiboCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.WeiboSquare : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.WeiboSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.WhatsApp : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Wifi : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Windows : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.WindowsFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Woman : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.X : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.XFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Yahoo : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.YahooFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Youtube : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.YoutubeFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Yuque : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.YuqueFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.Zhihu : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ZhihuCircleFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ZhihuSquareFilled : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ZoomIn : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ZoomOut : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Theme.BrushSet.Count : System.Int32 [get]
+P:Antd.Wpf.Theme.BrushSet.Item : System.Windows.Media.SolidColorBrush [get]
+P:Antd.Wpf.Theme.Markup.BrushExtension.Name : System.String [get;set]
+P:Antd.Wpf.Theme.Markup.CornerRadiusExtension.Token : System.String [get;set]
+P:Antd.Wpf.Theme.Markup.RatioConverter.Ratio : System.Double [get;set]
+P:Antd.Wpf.Theme.Markup.TokenExtension.Path : System.String [get;set]
+P:Antd.Wpf.Theme.ThemeConfig.Algorithm : Antd.Wpf.Tokens.ThemeAlgorithm [get;set]
+P:Antd.Wpf.Theme.ThemeConfig.IsDark : System.Boolean [get]
+P:Antd.Wpf.Theme.ThemeConfig.Seed : Antd.Wpf.Tokens.SeedToken [get;set]
+P:Antd.Wpf.Theme.ThemeManager.Config : Antd.Wpf.Theme.ThemeConfig [get]
+P:Antd.Wpf.Theme.ThemeManager.Current : Antd.Wpf.Theme.ThemeManager [get]
+P:Antd.Wpf.Theme.ThemeManager.Resources : System.Windows.ResourceDictionary [get]
+P:Antd.Wpf.Theme.ThemeManager.Snapshot : Antd.Wpf.Theme.ThemeSnapshot [get]
+P:Antd.Wpf.Theme.ThemeSnapshot.Algorithm : Antd.Wpf.Tokens.ThemeAlgorithm [get]
+P:Antd.Wpf.Theme.ThemeSnapshot.Brushes : Antd.Wpf.Theme.BrushSet [get]
+P:Antd.Wpf.Theme.ThemeSnapshot.FontFamily : System.Windows.Media.FontFamily [get]
+P:Antd.Wpf.Theme.ThemeSnapshot.FontFamilyCode : System.Windows.Media.FontFamily [get]
+P:Antd.Wpf.Theme.ThemeSnapshot.FontSize : System.Double [get]
+P:Antd.Wpf.Theme.ThemeSnapshot.IsDark : System.Boolean [get]
+P:Antd.Wpf.Theme.ThemeSnapshot.Tokens : Antd.Wpf.Tokens.AliasToken [get]
+P:Antd.Wpf.Tokens.AliasToken.AlgorithmName : System.String [get]
+P:Antd.Wpf.Tokens.AliasToken.BorderRadius : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.BorderRadiusLG : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.BorderRadiusOuter : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.BorderRadiusSM : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.BorderRadiusXS : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.BoxShadow : System.String [get]
+P:Antd.Wpf.Tokens.AliasToken.BoxShadowSecondary : System.String [get]
+P:Antd.Wpf.Tokens.AliasToken.BoxShadowTertiary : System.String [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorBgBase : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorBgContainer : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorBgContainerDisabled : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorBgElevated : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorBgLayout : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorBgMask : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorBgSpotlight : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorBorder : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorBorderDisabled : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorBorderSecondary : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorError : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorErrorActive : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorErrorBg : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorErrorBorder : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorErrorHover : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorFill : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorFillAlter : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorFillQuaternary : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorFillSecondary : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorFillTertiary : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorInfo : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorLink : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorLinkActive : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorLinkHover : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorPrimary : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorPrimaryActive : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorPrimaryBg : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorPrimaryBgHover : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorPrimaryBorder : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorPrimaryBorderHover : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorPrimaryHover : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorPrimaryText : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorSplit : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorSuccess : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorText : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorTextDisabled : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorTextHeading : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorTextLightSolid : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorTextPlaceholder : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorTextQuaternary : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorTextSecondary : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorTextTertiary : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ColorWarning : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ControlHeight : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.ControlHeightLG : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.ControlHeightSM : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.ControlHeightXS : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.ControlInteractiveSize : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.ControlItemBgActive : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ControlItemBgHover : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ControlOutline : Antd.Wpf.Tokens.AntdColor [get]
+P:Antd.Wpf.Tokens.AliasToken.ControlOutlineWidth : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.ControlPaddingHorizontal : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.ControlPaddingHorizontalSM : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.FontFamily : System.String [get]
+P:Antd.Wpf.Tokens.AliasToken.FontFamilyCode : System.String [get]
+P:Antd.Wpf.Tokens.AliasToken.FontHeight : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.FontHeightLG : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.FontHeightSM : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.FontSize : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.FontSizeHeading1 : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.FontSizeHeading2 : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.FontSizeHeading3 : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.FontSizeHeading4 : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.FontSizeHeading5 : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.FontSizeIcon : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.FontSizeLG : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.FontSizeSM : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.FontSizeXL : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.FontWeightStrong : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.LineHeight : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.LineHeightHeading1 : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.LineHeightHeading2 : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.LineHeightHeading3 : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.LineHeightHeading4 : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.LineHeightHeading5 : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.LineHeightLG : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.LineHeightSM : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.LineWidth : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.LineWidthBold : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.LineWidthFocus : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.MotionDurationFast : System.String [get]
+P:Antd.Wpf.Tokens.AliasToken.MotionDurationMid : System.String [get]
+P:Antd.Wpf.Tokens.AliasToken.MotionDurationSlow : System.String [get]
+P:Antd.Wpf.Tokens.AliasToken.MotionEaseInOut : System.String [get]
+P:Antd.Wpf.Tokens.AliasToken.MotionEaseOut : System.String [get]
+P:Antd.Wpf.Tokens.AliasToken.MotionEaseOutQuint : System.String [get]
+P:Antd.Wpf.Tokens.AliasToken.OpacityLoading : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.Padding : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.PaddingLG : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.PaddingMD : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.PaddingSM : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.PaddingXL : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.PaddingXS : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.PaddingXXS : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.Size : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.SizeLG : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.SizeMD : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.SizeMS : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.SizeSM : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.SizeXL : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.SizeXS : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.SizeXXL : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.SizeXXS : System.Double [get]
+P:Antd.Wpf.Tokens.AliasToken.Values : System.Collections.Generic.IReadOnlyDictionary<System.String,System.Object> [get]
+P:Antd.Wpf.Tokens.AntdColor.IsTransparent : System.Boolean [get]
+P:Antd.Wpf.Tokens.AntdColor.Lightness : System.Double [get]
+P:Antd.Wpf.Tokens.AntdColor.Max : System.Double [get]
+P:Antd.Wpf.Tokens.AntdColor.Min : System.Double [get]
+P:Antd.Wpf.Tokens.SeedToken.Blue : Antd.Wpf.Tokens.AntdColor [get;set]
+P:Antd.Wpf.Tokens.SeedToken.BorderRadius : System.Double [get;set]
+P:Antd.Wpf.Tokens.SeedToken.ColorBgBase : System.Nullable<Antd.Wpf.Tokens.AntdColor> [get;set]
+P:Antd.Wpf.Tokens.SeedToken.ColorError : Antd.Wpf.Tokens.AntdColor [get;set]
+P:Antd.Wpf.Tokens.SeedToken.ColorInfo : Antd.Wpf.Tokens.AntdColor [get;set]
+P:Antd.Wpf.Tokens.SeedToken.ColorLink : System.Nullable<Antd.Wpf.Tokens.AntdColor> [get;set]
+P:Antd.Wpf.Tokens.SeedToken.ColorPrimary : Antd.Wpf.Tokens.AntdColor [get;set]
+P:Antd.Wpf.Tokens.SeedToken.ColorSuccess : Antd.Wpf.Tokens.AntdColor [get;set]
+P:Antd.Wpf.Tokens.SeedToken.ColorTextBase : System.Nullable<Antd.Wpf.Tokens.AntdColor> [get;set]
+P:Antd.Wpf.Tokens.SeedToken.ColorWarning : Antd.Wpf.Tokens.AntdColor [get;set]
+P:Antd.Wpf.Tokens.SeedToken.ControlHeight : System.Double [get;set]
+P:Antd.Wpf.Tokens.SeedToken.Cyan : Antd.Wpf.Tokens.AntdColor [get;set]
+P:Antd.Wpf.Tokens.SeedToken.FocusOutline : System.Boolean [get;set]
+P:Antd.Wpf.Tokens.SeedToken.FontFamily : System.String [get;set]
+P:Antd.Wpf.Tokens.SeedToken.FontFamilyCode : System.String [get;set]
+P:Antd.Wpf.Tokens.SeedToken.FontSize : System.Double [get;set]
+P:Antd.Wpf.Tokens.SeedToken.Geekblue : Antd.Wpf.Tokens.AntdColor [get;set]
+P:Antd.Wpf.Tokens.SeedToken.Gold : Antd.Wpf.Tokens.AntdColor [get;set]
+P:Antd.Wpf.Tokens.SeedToken.Green : Antd.Wpf.Tokens.AntdColor [get;set]
+P:Antd.Wpf.Tokens.SeedToken.Lime : Antd.Wpf.Tokens.AntdColor [get;set]
+P:Antd.Wpf.Tokens.SeedToken.LineType : System.String [get;set]
+P:Antd.Wpf.Tokens.SeedToken.LineWidth : System.Double [get;set]
+P:Antd.Wpf.Tokens.SeedToken.Magenta : Antd.Wpf.Tokens.AntdColor [get;set]
+P:Antd.Wpf.Tokens.SeedToken.Motion : System.Boolean [get;set]
+P:Antd.Wpf.Tokens.SeedToken.MotionBase : System.Double [get;set]
+P:Antd.Wpf.Tokens.SeedToken.MotionEaseInBack : System.String [get;set]
+P:Antd.Wpf.Tokens.SeedToken.MotionEaseInOut : System.String [get;set]
+P:Antd.Wpf.Tokens.SeedToken.MotionEaseInOutCirc : System.String [get;set]
+P:Antd.Wpf.Tokens.SeedToken.MotionEaseInQuint : System.String [get;set]
+P:Antd.Wpf.Tokens.SeedToken.MotionEaseOut : System.String [get;set]
+P:Antd.Wpf.Tokens.SeedToken.MotionEaseOutBack : System.String [get;set]
+P:Antd.Wpf.Tokens.SeedToken.MotionEaseOutCirc : System.String [get;set]
+P:Antd.Wpf.Tokens.SeedToken.MotionEaseOutQuint : System.String [get;set]
+P:Antd.Wpf.Tokens.SeedToken.MotionUnit : System.Double [get;set]
+P:Antd.Wpf.Tokens.SeedToken.OpacityImage : System.Double [get;set]
+P:Antd.Wpf.Tokens.SeedToken.Orange : Antd.Wpf.Tokens.AntdColor [get;set]
+P:Antd.Wpf.Tokens.SeedToken.Pink : Antd.Wpf.Tokens.AntdColor [get;set]
+P:Antd.Wpf.Tokens.SeedToken.Purple : Antd.Wpf.Tokens.AntdColor [get;set]
+P:Antd.Wpf.Tokens.SeedToken.Red : Antd.Wpf.Tokens.AntdColor [get;set]
+P:Antd.Wpf.Tokens.SeedToken.SizePopupArrow : System.Double [get;set]
+P:Antd.Wpf.Tokens.SeedToken.SizeStep : System.Double [get;set]
+P:Antd.Wpf.Tokens.SeedToken.SizeUnit : System.Double [get;set]
+P:Antd.Wpf.Tokens.SeedToken.Volcano : Antd.Wpf.Tokens.AntdColor [get;set]
+P:Antd.Wpf.Tokens.SeedToken.Wireframe : System.Boolean [get;set]
+P:Antd.Wpf.Tokens.SeedToken.Yellow : Antd.Wpf.Tokens.AntdColor [get;set]
+P:Antd.Wpf.Tokens.SeedToken.ZIndexBase : System.Double [get;set]
+P:Antd.Wpf.Tokens.SeedToken.ZIndexPopupBase : System.Double [get;set]
+T:Antd.Wpf.Controls.Affix
+T:Antd.Wpf.Controls.Alert
+T:Antd.Wpf.Controls.AlertType
+T:Antd.Wpf.Controls.Anchor
+T:Antd.Wpf.Controls.AnchorLink
+T:Antd.Wpf.Controls.AntdAvatarShape
+T:Antd.Wpf.Controls.AntdFilterMode
+T:Antd.Wpf.Controls.AntdLocale
+T:Antd.Wpf.Controls.AntdMotion
+T:Antd.Wpf.Controls.AntdPlacement
+T:Antd.Wpf.Controls.AntdProgressStatus
+T:Antd.Wpf.Controls.AntdProgressType
+T:Antd.Wpf.Controls.AntdSize
+T:Antd.Wpf.Controls.AntdStatus
+T:Antd.Wpf.Controls.AntdStrings
+T:Antd.Wpf.Controls.AntdTagColor
+T:Antd.Wpf.Controls.AntdTrigger
+T:Antd.Wpf.Controls.AntdUploadStatus
+T:Antd.Wpf.Controls.AutoComplete
+T:Antd.Wpf.Controls.Avatar
+T:Antd.Wpf.Controls.Badge
+T:Antd.Wpf.Controls.BorderBeam
+T:Antd.Wpf.Controls.Breadcrumb
+T:Antd.Wpf.Controls.BreadcrumbItem
+T:Antd.Wpf.Controls.Breakpoint
+T:Antd.Wpf.Controls.Button
+T:Antd.Wpf.Controls.ButtonIconPlacement
+T:Antd.Wpf.Controls.ButtonShape
+T:Antd.Wpf.Controls.ButtonVariant
+T:Antd.Wpf.Controls.Calendar
+T:Antd.Wpf.Controls.CalendarDay
+T:Antd.Wpf.Controls.Card
+T:Antd.Wpf.Controls.Carousel
+T:Antd.Wpf.Controls.CarouselDotButton
+T:Antd.Wpf.Controls.Cascader
+T:Antd.Wpf.Controls.CascaderNode
+T:Antd.Wpf.Controls.Checkbox
+T:Antd.Wpf.Controls.Col
+T:Antd.Wpf.Controls.Collapse
+T:Antd.Wpf.Controls.CollapseItem
+T:Antd.Wpf.Controls.ColorPicker
+T:Antd.Wpf.Controls.ColorPresetButton
+T:Antd.Wpf.Controls.Content
+T:Antd.Wpf.Controls.DatePicker
+T:Antd.Wpf.Controls.Descriptions
+T:Antd.Wpf.Controls.DescriptionsItem
+T:Antd.Wpf.Controls.DescriptionsPanel
+T:Antd.Wpf.Controls.DialogBase
+T:Antd.Wpf.Controls.Divider
+T:Antd.Wpf.Controls.DividerOrientation
+T:Antd.Wpf.Controls.Drawer
+T:Antd.Wpf.Controls.Dropdown
+T:Antd.Wpf.Controls.Empty
+T:Antd.Wpf.Controls.Flex
+T:Antd.Wpf.Controls.FlexAlign
+T:Antd.Wpf.Controls.FlexDirection
+T:Antd.Wpf.Controls.FlexJustify
+T:Antd.Wpf.Controls.FloatButton
+T:Antd.Wpf.Controls.FloatButtonPlacement
+T:Antd.Wpf.Controls.FloatButtonShape
+T:Antd.Wpf.Controls.Footer
+T:Antd.Wpf.Controls.Form
+T:Antd.Wpf.Controls.FormItem
+T:Antd.Wpf.Controls.FormLayout
+T:Antd.Wpf.Controls.GridAlign
+T:Antd.Wpf.Controls.Header
+T:Antd.Wpf.Controls.Icon
+T:Antd.Wpf.Controls.Image
+T:Antd.Wpf.Controls.Input
+T:Antd.Wpf.Controls.InputNumber
+T:Antd.Wpf.Controls.Internal.QrEcc
+T:Antd.Wpf.Controls.Layout
+T:Antd.Wpf.Controls.Link
+T:Antd.Wpf.Controls.List
+T:Antd.Wpf.Controls.ListItem
+T:Antd.Wpf.Controls.Masonry
+T:Antd.Wpf.Controls.MasonryPanel
+T:Antd.Wpf.Controls.Mentions
+T:Antd.Wpf.Controls.Menu
+T:Antd.Wpf.Controls.MenuMode
+T:Antd.Wpf.Controls.MenuNode
+T:Antd.Wpf.Controls.Message
+T:Antd.Wpf.Controls.MessageType
+T:Antd.Wpf.Controls.Modal
+T:Antd.Wpf.Controls.ModalButtonEventArgs
+T:Antd.Wpf.Controls.Notification
+T:Antd.Wpf.Controls.NotificationConfig
+T:Antd.Wpf.Controls.NotificationPlacement
+T:Antd.Wpf.Controls.OverlayBase
+T:Antd.Wpf.Controls.Pagination
+T:Antd.Wpf.Controls.PaginationPageButton
+T:Antd.Wpf.Controls.Paragraph
+T:Antd.Wpf.Controls.Popconfirm
+T:Antd.Wpf.Controls.Popover
+T:Antd.Wpf.Controls.Progress
+T:Antd.Wpf.Controls.QRCode
+T:Antd.Wpf.Controls.Radio
+T:Antd.Wpf.Controls.Rate
+T:Antd.Wpf.Controls.Result
+T:Antd.Wpf.Controls.ResultStatus
+T:Antd.Wpf.Controls.Row
+T:Antd.Wpf.Controls.Segmented
+T:Antd.Wpf.Controls.Select
+T:Antd.Wpf.Controls.Sider
+T:Antd.Wpf.Controls.Skeleton
+T:Antd.Wpf.Controls.Slider
+T:Antd.Wpf.Controls.Space
+T:Antd.Wpf.Controls.Spin
+T:Antd.Wpf.Controls.Splitter
+T:Antd.Wpf.Controls.Statistic
+T:Antd.Wpf.Controls.Steps
+T:Antd.Wpf.Controls.StepsItem
+T:Antd.Wpf.Controls.StepsStatus
+T:Antd.Wpf.Controls.Switch
+T:Antd.Wpf.Controls.Table
+T:Antd.Wpf.Controls.Tabs
+T:Antd.Wpf.Controls.TabsItem
+T:Antd.Wpf.Controls.Tag
+T:Antd.Wpf.Controls.Text
+T:Antd.Wpf.Controls.TextType
+T:Antd.Wpf.Controls.TimePicker
+T:Antd.Wpf.Controls.Timeline
+T:Antd.Wpf.Controls.TimelineItem
+T:Antd.Wpf.Controls.Title
+T:Antd.Wpf.Controls.ToastHandle
+T:Antd.Wpf.Controls.Tooltip
+T:Antd.Wpf.Controls.Tour
+T:Antd.Wpf.Controls.TourStep
+T:Antd.Wpf.Controls.Transfer
+T:Antd.Wpf.Controls.TransferItem
+T:Antd.Wpf.Controls.TransferMoveButton
+T:Antd.Wpf.Controls.Tree
+T:Antd.Wpf.Controls.TreeItem
+T:Antd.Wpf.Controls.TreeSelect
+T:Antd.Wpf.Controls.Upload
+T:Antd.Wpf.Controls.UploadFile
+T:Antd.Wpf.Controls.UploadRemoveButton
+T:Antd.Wpf.Controls.Watermark
+T:Antd.Wpf.Icons.AntdIcons
+T:Antd.Wpf.Theme.BrushSet
+T:Antd.Wpf.Theme.ColorInterop
+T:Antd.Wpf.Theme.Markup.BrushExtension
+T:Antd.Wpf.Theme.Markup.CornerRadiusExtension
+T:Antd.Wpf.Theme.Markup.DoubleToCornerRadiusConverter
+T:Antd.Wpf.Theme.Markup.FontFamilyExtension
+T:Antd.Wpf.Theme.Markup.RatioConverter
+T:Antd.Wpf.Theme.Markup.TokenExtension
+T:Antd.Wpf.Theme.ThemeConfig
+T:Antd.Wpf.Theme.ThemeManager
+T:Antd.Wpf.Theme.ThemeSnapshot
+T:Antd.Wpf.Tokens.AliasToken
+T:Antd.Wpf.Tokens.AntdColor
+T:Antd.Wpf.Tokens.AntdMath
+T:Antd.Wpf.Tokens.ColorAlgorithms
+T:Antd.Wpf.Tokens.Hsv
+T:Antd.Wpf.Tokens.PaletteGenerator
+T:Antd.Wpf.Tokens.SeedToken
+T:Antd.Wpf.Tokens.ThemeAlgorithm
+T:Antd.Wpf.Tokens.TokenBuilder

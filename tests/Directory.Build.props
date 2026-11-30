@@ -1,0 +1,10 @@
+<Project>
+
+  <!-- The harnesses are friends of Antd.Wpf.Controls, and a friend of a strong-named assembly must
+       be strong named with the same key. -->
+  <PropertyGroup>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)..\src\Antd.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+
+</Project>

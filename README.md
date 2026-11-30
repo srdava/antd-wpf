@@ -131,6 +131,10 @@ dotnet run --project tools/docs-gen
 # 重新渲染 README 截图
 dotnet run --project tools/shots
 
+# 公开 API 基线 / 更新记录
+dotnet run --project tools/api-baseline -- --check
+dotnet run --project tools/changelog
+
 # 打包并验证包能被真实项目安装
 dotnet pack src/Antd.Wpf.Controls -c Release -o artifacts/packages
 dotnet run --project tools/package-check
@@ -150,6 +154,8 @@ tools/token-sync                          Node：从 antd 导出 golden token �
 tools/icon-gen                            Node：从 @ant-design/icons-svg 生成 Geometry
 tools/docs-gen                            net8：反射程序集生成文档站与中英文手册
 tools/shots                               net8：用真实控件渲染 README 截图
+tools/api-baseline                        net8：公开 API 快照与 CI 门禁
+tools/changelog                           net8：conventional commits → CHANGELOG.md
 tools/package-check                       消费者工程：验证发布的包能装能用
 ```
 
