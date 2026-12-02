@@ -13,6 +13,8 @@ E:Antd.Wpf.Controls.Popconfirm.Canceled
 E:Antd.Wpf.Controls.Popconfirm.Confirmed
 E:Antd.Wpf.Controls.SelectBase.LoadMoreRequested
 E:Antd.Wpf.Controls.SelectBase.SearchTextChanged
+E:Antd.Wpf.Controls.SelectCore.SelectionChanged
+E:Antd.Wpf.Controls.SelectItemCollection.CollectionChanged
 E:Antd.Wpf.Controls.Tag.Closed
 E:Antd.Wpf.Controls.Tour.Finished
 E:Antd.Wpf.Controls.Transfer.Changed
@@ -496,6 +498,14 @@ F:Antd.Wpf.Controls.SelectBase.SelectedItemsProperty : System.Windows.Dependency
 F:Antd.Wpf.Controls.SelectBase.ShowLoadMoreProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.SelectBase.SizeProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.SelectBase.StatusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectCore.DisplayMemberPathProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectCore.IsDropDownOpenProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectCore.ItemContainerStyleProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectCore.ItemTemplateProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectCore.ItemsSourceProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectCore.MaxDropDownHeightProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectCore.SelectedIndexProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectCore.SelectedItemProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Sider.CollapsedProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Sider.CollapsedWidthProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Sider.SiderWidthProperty : System.Windows.DependencyProperty
@@ -758,6 +768,17 @@ M:Antd.Wpf.Controls.Segmented.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.SelectBase.CompleteLoadMore() -> System.Void
 M:Antd.Wpf.Controls.SelectBase.OnApplyTemplate() -> System.Void
 M:Antd.Wpf.Controls.SelectBase.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.SelectItemCollection.Add(System.Object) -> System.Int32
+M:Antd.Wpf.Controls.SelectItemCollection.Clear() -> System.Void
+M:Antd.Wpf.Controls.SelectItemCollection.Contains(System.Object) -> System.Boolean
+M:Antd.Wpf.Controls.SelectItemCollection.CopyTo(System.Array, System.Int32) -> System.Void
+M:Antd.Wpf.Controls.SelectItemCollection.GetEnumerator() -> System.Collections.IEnumerator
+M:Antd.Wpf.Controls.SelectItemCollection.IndexOf(System.Object) -> System.Int32
+M:Antd.Wpf.Controls.SelectItemCollection.Insert(System.Int32, System.Object) -> System.Void
+M:Antd.Wpf.Controls.SelectItemCollection.Remove(System.Object) -> System.Void
+M:Antd.Wpf.Controls.SelectItemCollection.RemoveAt(System.Int32) -> System.Void
+M:Antd.Wpf.Controls.SelectItemCollection.SetFilter(System.Predicate<System.Object>) -> System.Void
+M:Antd.Wpf.Controls.SelectItemCollection.SetGrouping(System.String) -> System.Void
 M:Antd.Wpf.Controls.Slider.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Spin.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Statistic.UpdateVisualState() -> System.Void
@@ -1268,6 +1289,25 @@ P:Antd.Wpf.Controls.SelectBase.SelectedItems : System.Collections.ObjectModel.Ob
 P:Antd.Wpf.Controls.SelectBase.ShowLoadMore : System.Boolean [get;set]
 P:Antd.Wpf.Controls.SelectBase.Size : Antd.Wpf.Controls.AntdSize [get;set]
 P:Antd.Wpf.Controls.SelectBase.Status : Antd.Wpf.Controls.AntdStatus [get;set]
+P:Antd.Wpf.Controls.SelectCore.DisplayMemberPath : System.String [get;set]
+P:Antd.Wpf.Controls.SelectCore.GroupStyle : System.Collections.ObjectModel.ObservableCollection<System.Windows.Controls.GroupStyle> [get]
+P:Antd.Wpf.Controls.SelectCore.IsDropDownOpen : System.Boolean [get;set]
+P:Antd.Wpf.Controls.SelectCore.ItemContainerStyle : System.Windows.Style [get;set]
+P:Antd.Wpf.Controls.SelectCore.ItemTemplate : System.Windows.DataTemplate [get;set]
+P:Antd.Wpf.Controls.SelectCore.Items : Antd.Wpf.Controls.SelectItemCollection [get]
+P:Antd.Wpf.Controls.SelectCore.ItemsSource : System.Collections.IEnumerable [get;set]
+P:Antd.Wpf.Controls.SelectCore.ItemsView : System.ComponentModel.ICollectionView [get]
+P:Antd.Wpf.Controls.SelectCore.MaxDropDownHeight : System.Double [get;set]
+P:Antd.Wpf.Controls.SelectCore.SelectedIndex : System.Int32 [get;set]
+P:Antd.Wpf.Controls.SelectCore.SelectedItem : System.Object [get;set]
+P:Antd.Wpf.Controls.SelectCore.VisibleCount : System.Int32 [get]
+P:Antd.Wpf.Controls.SelectItemCollection.Count : System.Int32 [get]
+P:Antd.Wpf.Controls.SelectItemCollection.IsFixedSize : System.Boolean [get]
+P:Antd.Wpf.Controls.SelectItemCollection.IsReadOnly : System.Boolean [get]
+P:Antd.Wpf.Controls.SelectItemCollection.IsSynchronized : System.Boolean [get]
+P:Antd.Wpf.Controls.SelectItemCollection.Item : System.Object [get;set]
+P:Antd.Wpf.Controls.SelectItemCollection.SyncRoot : System.Object [get]
+P:Antd.Wpf.Controls.SelectItemCollection.View : System.Windows.Data.ListCollectionView [get]
 P:Antd.Wpf.Controls.Sider.Collapsed : System.Boolean [get;set]
 P:Antd.Wpf.Controls.Sider.CollapsedWidth : System.Double [get;set]
 P:Antd.Wpf.Controls.Sider.EffectiveWidth : System.Double [get]
@@ -2561,6 +2601,8 @@ T:Antd.Wpf.Controls.Row
 T:Antd.Wpf.Controls.Segmented
 T:Antd.Wpf.Controls.Select
 T:Antd.Wpf.Controls.SelectBase
+T:Antd.Wpf.Controls.SelectCore
+T:Antd.Wpf.Controls.SelectItemCollection
 T:Antd.Wpf.Controls.Sider
 T:Antd.Wpf.Controls.Skeleton
 T:Antd.Wpf.Controls.Slider

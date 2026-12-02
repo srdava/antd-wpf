@@ -18,7 +18,7 @@ namespace Antd.Wpf.Controls
     /// popup placement come from the framework; only the visual tree is antd's.
     /// Multi-select and remote search are not covered yet (see M2 notes).
     /// </summary>
-    public class SelectBase : ComboBox
+    public class SelectBase : SelectCore
     {
         private readonly DependencyPropertyDescriptor _openDescriptor;
         private DependencyPropertyDescriptor _itemsSourceHook;
@@ -252,6 +252,11 @@ namespace Antd.Wpf.Controls
             SetValue(DisplayItemKey, IsMultiple ? null : SelectedItem);
         }
 
+        protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer()
+        {
+            return new SelectAutomationPeer(this);
+        }
+
         protected override void OnSelectionChanged(SelectionChangedEventArgs e)
         {
             UpdateDisplayItem();
@@ -411,7 +416,7 @@ namespace Antd.Wpf.Controls
 
             if (ItemsSource != null)
             {
-                ICollectionView view = CollectionViewSource.GetDefaultView(ItemsSource);
+                ICollectionView view = ItemsView;
                 if (view != null)
                 {
                     view.GroupDescriptions.Clear();
@@ -419,7 +424,7 @@ namespace Antd.Wpf.Controls
                                         view.Refresh();
                     
                                         // The dropdown binds Items, not ItemsSource, so that view needs grouping too.
-                                        ICollectionView itemsView = CollectionViewSource.GetDefaultView(Items);
+                                        ICollectionView itemsView = ItemsView;
                                         if (itemsView != null)
                                         {
                                             itemsView.GroupDescriptions.Clear();
@@ -645,7 +650,7 @@ namespace Antd.Wpf.Controls
             if (_itemsView == null) return;
 
             _highlightIndex = -1;
-            _itemsView.ItemsSource = System.Windows.Data.CollectionViewSource.GetDefaultView(Items);
+            _itemsView.ItemsSource = ItemsView;
             // The container style comes from the template: the ComboBoxItem style cannot apply here.
             _itemsView.ItemTemplate = ItemTemplate;
             _itemsView.DisplayMemberPath = DisplayMemberPath;
@@ -901,24 +906,24 @@ namespace Antd.Wpf.Controls
         {
             if (!Filterable)
             {
-                Items.Filter = null;
+                Items.SetFilter(null);
                 return;
             }
 
             string needle = text == null ? string.Empty : text.Trim();
-            if (!FilterLocally) { Items.Filter = null; return; }
+            if (!FilterLocally) { Items.SetFilter(null); return; }
             if (needle.Length == 0)
             {
-                Items.Filter = null;
+                Items.SetFilter(null);
                 return;
             }
 
             string path = System.Windows.Controls.TextSearch.GetTextPath(this);
-            Items.Filter = delegate(object item)
+            Items.SetFilter(delegate(object item)
             {
                 string value = DescribeItem(item, path);
                 return value != null && value.IndexOf(needle, StringComparison.CurrentCultureIgnoreCase) >= 0;
-            };
+            });
         }
 
         private static string DescribeItem(object item, string path)

@@ -170,6 +170,68 @@ namespace Antd.Wpf.Controls
         }
     }
 
+    /// <summary>
+    /// Select: a combo box that can actually be expanded. The old ComboBox-derived control relied on
+    /// WPF's peer, which never exposed ExpandCollapse through our templates.
+    /// </summary>
+    internal sealed class SelectAutomationPeer : AntdAutomationPeer, System.Windows.Automation.Provider.IExpandCollapseProvider
+    {
+        public SelectAutomationPeer(FrameworkElement owner)
+            : base(owner)
+        {
+        }
+
+        protected override string AutomationName
+        {
+            get { return System.Windows.Automation.AutomationProperties.GetName(Owner); }
+        }
+
+        protected override System.Windows.Automation.Peers.AutomationControlType GetAutomationControlTypeCore()
+        {
+            return System.Windows.Automation.Peers.AutomationControlType.ComboBox;
+        }
+
+        protected override string GetClassNameCore()
+        {
+            return "Select";
+        }
+
+        protected override string GetAutomationIdCore()
+        {
+            string id = base.GetAutomationIdCore();
+            return string.IsNullOrEmpty(id) ? ((FrameworkElement)Owner).Name : id;
+        }
+
+        public System.Windows.Automation.ExpandCollapseState ExpandCollapseState
+        {
+            get
+            {
+                var select = Owner as SelectBase;
+                return select != null && select.IsDropDownOpen
+                    ? System.Windows.Automation.ExpandCollapseState.Expanded
+                    : System.Windows.Automation.ExpandCollapseState.Collapsed;
+            }
+        }
+
+        public void Expand()
+        {
+            var select = Owner as SelectBase;
+            if (select != null) select.IsDropDownOpen = true;
+        }
+
+        public void Collapse()
+        {
+            var select = Owner as SelectBase;
+            if (select != null) select.IsDropDownOpen = false;
+        }
+
+        public override object GetPattern(System.Windows.Automation.Peers.PatternInterface patternInterface)
+        {
+            if (patternInterface == System.Windows.Automation.Peers.PatternInterface.ExpandCollapse) return this;
+            return base.GetPattern(patternInterface);
+        }
+    }
+
     /// <summary>Modal and Drawer: a pane announced by its title.</summary>
     internal sealed class DialogAutomationPeer : AntdAutomationPeer
     {

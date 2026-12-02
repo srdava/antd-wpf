@@ -2608,7 +2608,7 @@ namespace Antd.Wpf.SmokeTests
                 search.Text = "ap";
                 DoEvents();
             }
-            Check("typing filters the dropdown", select.Items.Count == 2, select.Items.Count.ToString());
+            Check("typing filters the dropdown", select.VisibleCount == 2, select.VisibleCount.ToString());
 
             select.SelectedIndex = 0;
             Check("filtered item can be selected",
@@ -2617,7 +2617,7 @@ namespace Antd.Wpf.SmokeTests
             select.IsDropDownOpen = false;
             DoEvents();
             Check("closing the dropdown clears the filter", select.Items.Count == 3,
-                select.Items.Count + " filter=" + (select.Items.Filter != null));
+                select.Items.Count + " filter=" + (select.Items.View.Filter != null));
 
             var popup = select.Template.FindName("PART_Popup", select) as System.Windows.Controls.Primitives.Popup;
             var panel = popup == null ? null : popup.Child as FrameworkElement;
@@ -2952,9 +2952,9 @@ namespace Antd.Wpf.SmokeTests
             Check("remote search leaves filtering to the host",
                 select.Items.Count == 2, select.Items.Count.ToString());
 
-            var panel = select.ItemsPanel;
+            var panel = select.Template.FindName("PART_ItemsView", select) as FrameworkElement;
             Check("select list is virtualised",
-                panel != null && System.Windows.Controls.VirtualizingPanel.GetIsVirtualizing(select),
+                panel != null && System.Windows.Controls.VirtualizingPanel.GetIsVirtualizing(panel),
                 panel == null ? "no panel" : "panel ok");
 
             host.Close();
@@ -3956,7 +3956,7 @@ namespace Antd.Wpf.SmokeTests
 
             var view = System.Windows.Data.CollectionViewSource.GetDefaultView(options);
             Check("grouping adds a description to the view",
-                view != null && view.GroupDescriptions.Count == 1,
+                view != null && select.Items.View.GroupDescriptions.Count == 1,
                 view == null ? "no view" : view.GroupDescriptions.Count.ToString());
 
             var popup = select.Template.FindName("PART_Popup", select) as System.Windows.Controls.Primitives.Popup;
@@ -3964,7 +3964,7 @@ namespace Antd.Wpf.SmokeTests
             int groupItems = popupChild == null ? 0 : FindVisualChildren<GroupItem>(popupChild).Count;
             Check("dropdown renders group headers", groupItems == 2, groupItems.ToString());
 
-            var groups = view == null ? null : view.Groups;
+            var groups = select.Items.View.Groups;
             Check("options split into two groups",
                 groups != null && groups.Count == 2,
                 groups == null ? "no groups" : groups.Count.ToString());
@@ -4117,11 +4117,11 @@ namespace Antd.Wpf.SmokeTests
             {
                 box.Text = "zzz";
                 DoEvents();
-                Check("delayed search does not filter on the keystroke", select.Items.Count == 2,
+                Check("delayed search does not filter on the keystroke", select.VisibleCount == 2,
                     select.Items.Count.ToString());
 
                 Pump(400);
-                Check("delayed search filters after the delay", select.Items.Count == 0,
+                Check("delayed search filters after the delay", select.VisibleCount == 0,
                     select.Items.Count.ToString());
             }
 
