@@ -139,6 +139,7 @@ namespace Antd.Wpf.SmokeTests
             CheckCornerPlacements();
             CheckSidePlacements();
             CheckTooltipDelayAndArrow();
+            CheckSelectListTakeover();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -3292,7 +3293,7 @@ namespace Antd.Wpf.SmokeTests
             }
 
             Check("toggling the field opens the dropdown", select.IsDropDownOpen, select.IsDropDownOpen.ToString());
-            Check("open dropdown builds item containers", CountContainers(select) == 2, CountContainers(select).ToString());
+            Check("open dropdown builds item containers", CountListItems(select) == 2, CountListItems(select).ToString());
 
             select.SelectedIndex = 1;
             DoEvents();
@@ -3306,6 +3307,15 @@ namespace Antd.Wpf.SmokeTests
             Check("clear button still reaches the control", select.SelectedIndex == -1, select.SelectedIndex.ToString());
 
             host.Close();
+        }
+
+        /// <summary>The dropdown is rendered by our own ListBox, so containers live there now.</summary>
+        private static int CountListItems(Antd.Wpf.Controls.Select select)
+        {
+            var list = select.Template.FindName("PART_ItemsView", select) as ListBox;
+            if (list == null) return 0;
+
+            return FindVisualChildren<ListBoxItem>(list).Count;
         }
 
         private static int CountContainers(ItemsControl control)
@@ -4300,6 +4310,66 @@ namespace Antd.Wpf.SmokeTests
                 arrow != null && arrow.HorizontalAlignment == HorizontalAlignment.Left,
                 arrow == null ? "missing" : arrow.HorizontalAlignment.ToString());
 
+            host.Close();
+        }
+
+        // ---------------------------------------------------------------- list takeover
+
+        private static void CheckSelectListTakeover()
+        {
+            var select = new Antd.Wpf.Controls.Select { Width = 240 };
+            select.Items.Add("甲");
+            select.Items.Add("乙");
+            select.Items.Add("丙");
+
+            var host = new Window
+            {
+                Width = 620, Height = 420, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new StackPanel { Children = { select } }
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+
+            select.IsDropDownOpen = true;
+            DoEvents();
+            Pump(250);
+
+            var list = select.Template.FindName("PART_ItemsView", select) as ListBox;
+            Check("dropdown items render through our list", list != null, list == null ? "missing" : "ok");
+            if (list == null) { host.Close(); return; }
+
+            Check("list is bound to the items view", list.Items.Count == 3, list.Items.Count.ToString());
+
+            // Picking in the list must write back to the ComboBox selection.
+            list.SelectedItem = "乙";
+            DoEvents();
+            Pump(120);
+
+            Check("picking in the list selects in the control", Equals(select.SelectedItem, "乙"),
+                "" + select.SelectedItem);
+            Check("the list clears its own selection after use", list.SelectedItem == null,
+                "" + list.SelectedItem);
+
+            // Multi-select treats the list as a command surface. Clear first: switching to multi
+            // seeds the tag collection with whatever was selected, which is intended behaviour.
+            select.SelectedIndex = -1;
+            DoEvents();
+            select.IsMultiple = true;
+            DoEvents();
+            Pump(120);
+
+            list.SelectedItem = "甲";
+            DoEvents();
+            list.SelectedItem = "丙";
+            DoEvents();
+            Pump(120);
+
+            Check("multi-select collects picks into tags", select.SelectedItems.Count == 2,
+                select.SelectedItems.Count.ToString());
+
+            select.IsMultiple = false;
+            DoEvents();
             host.Close();
         }
 

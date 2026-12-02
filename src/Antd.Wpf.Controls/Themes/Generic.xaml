@@ -1174,6 +1174,33 @@
 
     <!-- ============================================================ Select -->
 
+    <!-- Same visual as Antd.Select.Item, but for the ListBox that renders the dropdown. -->
+    <Style x:Key="Antd.Select.ListItem" TargetType="{x:Type ListBoxItem}">
+        <Setter Property="FontFamily" Value="{DynamicResource Antd.FontFamily}" />
+        <Setter Property="Foreground" Value="{DynamicResource Antd.colorText}" />
+        <Setter Property="Padding" Value="12,5" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                    <Border x:Name="ItemRoot" Background="Transparent" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter TextElement.Foreground="{TemplateBinding Foreground}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="ItemRoot" Property="Background" Value="{DynamicResource Antd.controlItemBgHover}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="ItemRoot" Property="Background" Value="{DynamicResource Antd.controlItemBgActive}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{DynamicResource Antd.colorTextDisabled}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style x:Key="Antd.Select.Item" TargetType="{x:Type ComboBoxItem}">
         <Setter Property="FontFamily" Value="{DynamicResource Antd.FontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource Antd.colorText}" />
@@ -1309,13 +1336,14 @@
                                                    Foreground="{DynamicResource Antd.colorTextPlaceholder}" />
                                     </Grid>
 
-                                    <ScrollViewer Grid.Row="1" MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                                                  VerticalScrollBarVisibility="Auto"
-                                                  CanContentScroll="True"
-                                                  VirtualizingPanel.IsVirtualizing="True"
-                                                  VirtualizingPanel.VirtualizationMode="Recycling">
-                                        <ItemsPresenter />
-                                    </ScrollViewer>
+                                    <ListBox x:Name="PART_ItemsView" Grid.Row="1"
+                                             ItemContainerStyle="{StaticResource Antd.Select.ListItem}"
+                                             MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                             Background="Transparent" BorderThickness="0"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                             ScrollViewer.CanContentScroll="True"
+                                             VirtualizingPanel.IsVirtualizing="True"
+                                             VirtualizingPanel.VirtualizationMode="Recycling" />
 
                                     <Border x:Name="PART_LoadMoreHost" Grid.Row="2" Visibility="Collapsed"
                                             BorderBrush="{DynamicResource Antd.colorSplit}" BorderThickness="0,1,0,0"

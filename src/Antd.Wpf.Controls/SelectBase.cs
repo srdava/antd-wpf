@@ -385,6 +385,16 @@ namespace Antd.Wpf.Controls
                 {
                     view.GroupDescriptions.Clear();
                     if (!string.IsNullOrEmpty(path)) view.GroupDescriptions.Add(new PropertyGroupDescription(path));
+                                        view.Refresh();
+                    
+                                        // The dropdown binds Items, not ItemsSource, so that view needs grouping too.
+                                        ICollectionView itemsView = CollectionViewSource.GetDefaultView(Items);
+                                        if (itemsView != null)
+                                        {
+                                            itemsView.GroupDescriptions.Clear();
+                                            if (!string.IsNullOrEmpty(path)) itemsView.GroupDescriptions.Add(new PropertyGroupDescription(path));
+                                            itemsView.Refresh();
+                                        }
                     view.Refresh();
                 }
             }
@@ -406,7 +416,15 @@ namespace Antd.Wpf.Controls
             header.SetValue(TextBlock.MarginProperty, new Thickness(4, 6, 4, 2));
             header.SetValue(TextBlock.ForegroundProperty, ThemeManager.Current.Snapshot.Brush("colorTextTertiary"));
 
-            GroupStyle.Add(new GroupStyle { HeaderTemplate = new DataTemplate { VisualTree = header } });
+            var style = new GroupStyle { HeaderTemplate = new DataTemplate { VisualTree = header } };
+                        GroupStyle.Clear();
+                        GroupStyle.Add(style);
+            
+                        if (_itemsView != null)
+                        {
+                            _itemsView.GroupStyle.Clear();
+                            _itemsView.GroupStyle.Add(new GroupStyle { HeaderTemplate = new DataTemplate { VisualTree = header } });
+                        }
         }
         private void OnPopupOpenedHookClicks(object sender, EventArgs e)
         {
@@ -561,6 +579,72 @@ namespace Antd.Wpf.Controls
             button.IsEnabled = !IsLoadingMore;
         }
 
+        // ---------------------------------------------------------------- dropdown list
+
+        private System.Windows.Controls.ListBox _itemsView;
+        private bool _suppressViewSync;
+
+        /// <summary>
+        /// The dropdown renders through our own ListBox so filtering, grouping and the pager footer
+        /// all act on one view. ComboBox keeps owning the selection model; this list is a command
+        /// surface that writes back and never holds a selection of its own.
+        /// </summary>
+        private void AttachItemsView()
+        {
+            var list = GetTemplateChild("PART_ItemsView") as System.Windows.Controls.ListBox;
+            if (ReferenceEquals(list, _itemsView))
+            {
+                SyncItemsView();
+                return;
+            }
+
+            if (_itemsView != null) _itemsView.SelectionChanged -= OnItemsViewSelectionChanged;
+            _itemsView = list;
+
+            if (list == null) return;
+
+            list.SelectionChanged += OnItemsViewSelectionChanged;
+            SyncItemsView();
+        }
+
+        private void SyncItemsView()
+        {
+            if (_itemsView == null) return;
+
+            _itemsView.ItemsSource = System.Windows.Data.CollectionViewSource.GetDefaultView(Items);
+            // The container style comes from the template: the ComboBoxItem style cannot apply here.
+            _itemsView.ItemTemplate = ItemTemplate;
+            _itemsView.DisplayMemberPath = DisplayMemberPath;
+
+            SyncViewSelection();
+        }
+
+        private void OnItemsViewSelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+            if (_suppressViewSync || _itemsView == null) return;
+
+            object item = _itemsView.SelectedItem;
+
+            // Reset immediately: the list is a command surface, the highlight comes from ComboBox.
+            _suppressViewSync = true;
+            try { _itemsView.SelectedItem = null; }
+            finally { _suppressViewSync = false; }
+
+            if (item == null) return;
+
+            if (IsMultiple) ToggleItem(item);
+            else SetCurrentValue(SelectedItemProperty, item);
+        }
+
+        private void SyncViewSelection()
+        {
+            if (_itemsView == null) return;
+
+            _suppressViewSync = true;
+            try { _itemsView.SelectedItem = IsMultiple ? null : SelectedItem; }
+            finally { _suppressViewSync = false; }
+        }
+
         private void ScheduleFilter(string text)
         {
             int delay = SearchDelay;
@@ -688,6 +772,7 @@ namespace Antd.Wpf.Controls
             {
                 _itemsSourceHook = DependencyPropertyDescriptor.FromProperty(ItemsSourceProperty, typeof(SelectBase));
                 _itemsSourceHook.AddValueChanged(this, delegate { ApplyGrouping(); });
+            AttachItemsView();
             }
 
             ApplyGrouping();

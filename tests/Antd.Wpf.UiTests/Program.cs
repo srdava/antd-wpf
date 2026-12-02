@@ -146,7 +146,13 @@ namespace Antd.Wpf.UiTests
             button.Click();
             Thread.Sleep(600);
 
-            AutomationElement ok = automation.GetDesktop().FindFirstDescendant(cf => cf.ByName("确定"));
+            // The dialog fades in; poll instead of sampling once.
+            AutomationElement ok = null;
+            WaitFor(delegate
+            {
+                ok = automation.GetDesktop().FindFirstDescendant(cf => cf.ByName("确定"));
+                return ok != null;
+            }, 3000);
             Check("confirm dialog shows an OK button", ok != null, ok == null ? "missing" : "ok");
             if (ok == null) return;
 
