@@ -222,8 +222,39 @@ namespace Antd.Wpf.Controls
             ((SelectBase)d).UpdateVisualState();
         }
 
+        // ---------------------------------------------------------------- display
+
+        private static readonly DependencyPropertyKey DisplayItemKey = DependencyProperty.RegisterReadOnly(
+            "DisplayItem", typeof(object), typeof(SelectBase), new FrameworkPropertyMetadata(null));
+
+        public static readonly DependencyProperty DisplayItemProperty = DisplayItemKey.DependencyProperty;
+
+        /// <summary>What the field shows for the current selection; the template binds this instead</summary>
+        /// <summary>of the ComboBox-only SelectionBoxItem.</summary>
+        public object DisplayItem
+        {
+            get { return GetValue(DisplayItemProperty); }
+            private set { SetValue(DisplayItemKey, value); }
+        }
+
+        public static readonly DependencyProperty DisplayTemplateProperty = DependencyProperty.Register(
+            "DisplayTemplate", typeof(DataTemplate), typeof(SelectBase),
+            new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsMeasure));
+
+        public DataTemplate DisplayTemplate
+        {
+            get { return (DataTemplate)GetValue(DisplayTemplateProperty); }
+            set { SetValue(DisplayTemplateProperty, value); }
+        }
+
+        private void UpdateDisplayItem()
+        {
+            SetValue(DisplayItemKey, IsMultiple ? null : SelectedItem);
+        }
+
         protected override void OnSelectionChanged(SelectionChangedEventArgs e)
         {
+            UpdateDisplayItem();
             base.OnSelectionChanged(e);
 
             // Programmatic or keyboard selection still lands in SelectedItem; in multiple mode it

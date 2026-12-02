@@ -480,6 +480,8 @@ F:Antd.Wpf.Controls.SelectBase.AllowClearProperty : System.Windows.DependencyPro
 F:Antd.Wpf.Controls.SelectBase.ArrowBrushProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.SelectBase.CanClearSelectionProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.SelectBase.CornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectBase.DisplayItemProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectBase.DisplayTemplateProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.SelectBase.FilterLocallyProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.SelectBase.FilterableProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.SelectBase.GroupMemberPathProperty : System.Windows.DependencyProperty
@@ -1250,6 +1252,8 @@ P:Antd.Wpf.Controls.SelectBase.AllowClear : System.Boolean [get;set]
 P:Antd.Wpf.Controls.SelectBase.ArrowBrush : System.Windows.Media.Brush [get]
 P:Antd.Wpf.Controls.SelectBase.CanClearSelection : System.Boolean [get]
 P:Antd.Wpf.Controls.SelectBase.CornerRadius : System.Windows.CornerRadius [get;set]
+P:Antd.Wpf.Controls.SelectBase.DisplayItem : System.Object [get]
+P:Antd.Wpf.Controls.SelectBase.DisplayTemplate : System.Windows.DataTemplate [get;set]
 P:Antd.Wpf.Controls.SelectBase.FilterLocally : System.Boolean [get;set]
 P:Antd.Wpf.Controls.SelectBase.Filterable : System.Boolean [get;set]
 P:Antd.Wpf.Controls.SelectBase.GroupMemberPath : System.String [get;set]

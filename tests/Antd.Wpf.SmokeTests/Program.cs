@@ -3300,8 +3300,8 @@ namespace Antd.Wpf.SmokeTests
             select.SelectedIndex = 1;
             DoEvents();
             Check("picking an item fills the field",
-                select.SelectionBoxItem != null && select.SelectionBoxItem.ToString() == "乙",
-                "" + select.SelectionBoxItem);
+                select.DisplayItem != null && select.DisplayItem.ToString() == "乙",
+                "" + select.DisplayItem);
 
             var clear = select.Template.FindName("PART_ClearButton", select) as System.Windows.Controls.Button;
             if (clear != null) clear.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));

@@ -1273,9 +1273,9 @@
 
                                 <ContentPresenter x:Name="SelectionHost" Grid.Column="0"
                                                   IsHitTestVisible="False"
-                                                  Content="{TemplateBinding SelectionBoxItem}"
-                                                  ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
-                                                  ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+                                                  Content="{TemplateBinding DisplayItem}"
+                                                  ContentTemplate="{TemplateBinding DisplayTemplate}"
+                                                  
                                                   VerticalAlignment="Center" />
 
                                 <StackPanel x:Name="PART_TagHost" Grid.Column="0" Orientation="Horizontal"
