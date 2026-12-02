@@ -151,6 +151,18 @@ namespace Antd.Wpf.Theme
 
         // ---------------------------------------------------------------- resources
 
+        /// <summary>
+        /// Builds the token dictionary for a config without touching the global theme. Used by
+        /// subtree scopes (a dark panel inside a light window) and by the system-theme follower.
+        /// </summary>
+        public static ResourceDictionary ResourcesFor(ThemeConfig config)
+        {
+            if (config == null) throw new ArgumentNullException("config");
+
+            var snapshot = new ThemeSnapshot(TokenBuilder.Build(config.Seed, config.Algorithm), config.Algorithm);
+            return BuildResources(snapshot);
+        }
+
         private static ResourceDictionary BuildResources(ThemeSnapshot snapshot)
         {
             var dictionary = new ResourceDictionary();

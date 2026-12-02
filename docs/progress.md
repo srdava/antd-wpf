@@ -100,6 +100,14 @@ Table 的固定列与展开行、Form 的异步校验。下面是**仍然缺**�
 
 统计口径：**基础版本 69 / 71；完整能力的逐项校准尚未开始**，上表每关掉一行才加一。
 
+## 主题作用域（v2）
+
+`ThemeScope` 让子树使用另一套 token：`antd:ThemeScope Mode="Dark"`。
+`SystemTheme.IsDarkMode` / `SystemTheme.Config()` 读取 Windows 应用模式。
+
+**已知限制**：控件里用 C# 计算的状态色（按钮 hover、标签态等）读的是全局快照，
+不跟随作用域；只有 XAML 的 `{DynamicResource Antd.*}` 会跟随。
+
 ## 能力边界（做了但与 antd 有差距）
 
 | 组件 | 现状 | antd 完整能力 |

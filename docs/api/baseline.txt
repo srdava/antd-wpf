@@ -575,6 +575,11 @@ F:Antd.Wpf.Controls.TextType.Default : Antd.Wpf.Controls.TextType
 F:Antd.Wpf.Controls.TextType.Secondary : Antd.Wpf.Controls.TextType
 F:Antd.Wpf.Controls.TextType.Success : Antd.Wpf.Controls.TextType
 F:Antd.Wpf.Controls.TextType.Warning : Antd.Wpf.Controls.TextType
+F:Antd.Wpf.Controls.ThemeScope.ModeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.ThemeScopeMode.Dark : Antd.Wpf.Controls.ThemeScopeMode
+F:Antd.Wpf.Controls.ThemeScopeMode.Inherit : Antd.Wpf.Controls.ThemeScopeMode
+F:Antd.Wpf.Controls.ThemeScopeMode.Light : Antd.Wpf.Controls.ThemeScopeMode
+F:Antd.Wpf.Controls.ThemeScopeMode.System : Antd.Wpf.Controls.ThemeScopeMode
 F:Antd.Wpf.Controls.TimePicker.AllowClearProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.TimePicker.CanClearProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.TimePicker.CornerRadiusProperty : System.Windows.DependencyProperty
@@ -757,6 +762,7 @@ M:Antd.Wpf.Controls.Statistic.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Steps.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.StepsItem.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Switch.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.SystemTheme.Config() -> Antd.Wpf.Theme.ThemeConfig
 M:Antd.Wpf.Controls.Table.CollapseAllNodes() -> System.Void
 M:Antd.Wpf.Controls.Table.ExpandAllNodes() -> System.Void
 M:Antd.Wpf.Controls.Table.ToggleNode(System.Object) -> System.Void
@@ -764,6 +770,7 @@ M:Antd.Wpf.Controls.Tabs.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Tag.OnApplyTemplate() -> System.Void
 M:Antd.Wpf.Controls.Tag.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Text.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.ThemeScope.RefreshSystemMode() -> System.Void
 M:Antd.Wpf.Controls.TimePicker.OnApplyTemplate() -> System.Void
 M:Antd.Wpf.Controls.Timeline.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.TimelineItem.UpdateVisualState() -> System.Void
@@ -809,6 +816,7 @@ M:Antd.Wpf.Theme.ThemeManager.ApplyDark() -> System.Void
 M:Antd.Wpf.Theme.ThemeManager.ApplyLight() -> System.Void
 M:Antd.Wpf.Theme.ThemeManager.Attach(System.Windows.ResourceDictionary) -> System.Void
 M:Antd.Wpf.Theme.ThemeManager.Detach(System.Windows.ResourceDictionary) -> System.Void
+M:Antd.Wpf.Theme.ThemeManager.ResourcesFor(Antd.Wpf.Theme.ThemeConfig) -> System.Windows.ResourceDictionary
 M:Antd.Wpf.Theme.ThemeManager.ToggleDark() -> System.Void
 M:Antd.Wpf.Theme.ThemeManager.UpdateSeed(System.Action<Antd.Wpf.Tokens.SeedToken>) -> System.Void
 M:Antd.Wpf.Theme.ThemeSnapshot.Brush(System.String) -> System.Windows.Media.SolidColorBrush
@@ -1307,6 +1315,7 @@ P:Antd.Wpf.Controls.Switch.TrackCornerRadius : System.Windows.CornerRadius [get]
 P:Antd.Wpf.Controls.Switch.TrackHeight : System.Double [get]
 P:Antd.Wpf.Controls.Switch.TrackWidth : System.Double [get]
 P:Antd.Wpf.Controls.Switch.UncheckedText : System.String [get;set]
+P:Antd.Wpf.Controls.SystemTheme.IsDarkMode : System.Boolean [get]
 P:Antd.Wpf.Controls.Table.Bordered : System.Boolean [get;set]
 P:Antd.Wpf.Controls.Table.EmptyText : System.String [get;set]
 P:Antd.Wpf.Controls.Table.HasRows : System.Boolean [get]
@@ -1329,6 +1338,7 @@ P:Antd.Wpf.Controls.Text.Italic : System.Boolean [get;set]
 P:Antd.Wpf.Controls.Text.Strong : System.Boolean [get;set]
 P:Antd.Wpf.Controls.Text.Type : Antd.Wpf.Controls.TextType [get;set]
 P:Antd.Wpf.Controls.Text.Underline : System.Boolean [get;set]
+P:Antd.Wpf.Controls.ThemeScope.Mode : Antd.Wpf.Controls.ThemeScopeMode [get;set]
 P:Antd.Wpf.Controls.TimePicker.AllowClear : System.Boolean [get;set]
 P:Antd.Wpf.Controls.TimePicker.CanClear : System.Boolean [get]
 P:Antd.Wpf.Controls.TimePicker.CornerRadius : System.Windows.CornerRadius [get;set]
@@ -2558,12 +2568,15 @@ T:Antd.Wpf.Controls.Steps
 T:Antd.Wpf.Controls.StepsItem
 T:Antd.Wpf.Controls.StepsStatus
 T:Antd.Wpf.Controls.Switch
+T:Antd.Wpf.Controls.SystemTheme
 T:Antd.Wpf.Controls.Table
 T:Antd.Wpf.Controls.Tabs
 T:Antd.Wpf.Controls.TabsItem
 T:Antd.Wpf.Controls.Tag
 T:Antd.Wpf.Controls.Text
 T:Antd.Wpf.Controls.TextType
+T:Antd.Wpf.Controls.ThemeScope
+T:Antd.Wpf.Controls.ThemeScopeMode
 T:Antd.Wpf.Controls.TimePicker
 T:Antd.Wpf.Controls.Timeline
 T:Antd.Wpf.Controls.TimelineItem

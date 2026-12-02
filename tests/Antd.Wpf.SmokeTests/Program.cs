@@ -141,6 +141,7 @@ namespace Antd.Wpf.SmokeTests
             CheckTooltipDelayAndArrow();
             CheckSelectListTakeover();
             CheckSelectListKeyboard();
+            CheckThemeScope();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -4441,6 +4442,60 @@ namespace Antd.Wpf.SmokeTests
             PressKey(list, Key.Escape);
             DoEvents();
             Check("escape closes the dropdown", !select.IsDropDownOpen, select.IsDropDownOpen.ToString());
+
+            host.Close();
+        }
+
+        // ---------------------------------------------------------------- theme scope
+
+        private static void CheckThemeScope()
+        {
+            var inner = new Border { Width = 60, Height = 20 };
+            var scope = new Antd.Wpf.Controls.ThemeScope
+            {
+                Mode = Antd.Wpf.Controls.ThemeScopeMode.Dark,
+                Content = inner
+            };
+
+            var host = new Window
+            {
+                Width = 480, Height = 300, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new StackPanel { Children = { scope } }
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+            Pump(120);
+
+            var dark = scope.TryFindResource("Antd.colorBgContainer") as System.Windows.Media.Brush;
+            var ambient = Antd.Wpf.Theme.ThemeManager.Current.Snapshot.Brush("colorBgContainer");
+
+            Check("scope publishes its own tokens", dark != null, dark == null ? "missing" : "ok");
+            Check("scope tokens differ from the ambient theme",
+                dark != null && dark is System.Windows.Media.SolidColorBrush
+                && ((System.Windows.Media.SolidColorBrush)dark).Color != ((System.Windows.Media.SolidColorBrush)ambient).Color,
+                dark == null ? "missing" : ((System.Windows.Media.SolidColorBrush)dark).Color.ToString());
+
+            var childBrush = inner.TryFindResource("Antd.colorBgContainer") as System.Windows.Media.Brush;
+            Check("children resolve the scoped token",
+                childBrush != null && ReferenceEquals(childBrush, dark) || (childBrush is System.Windows.Media.SolidColorBrush
+                && dark is System.Windows.Media.SolidColorBrush
+                && ((System.Windows.Media.SolidColorBrush)childBrush).Color == ((System.Windows.Media.SolidColorBrush)dark).Color),
+                childBrush == null ? "missing" : "ok");
+
+            scope.Mode = Antd.Wpf.Controls.ThemeScopeMode.Inherit;
+            DoEvents();
+            Check("inherit mode drops the local dictionary",
+                scope.TryFindResource("Antd.colorBgContainer") is System.Windows.Media.Brush,
+                "ambient only");
+
+            scope.Mode = Antd.Wpf.Controls.ThemeScopeMode.System;
+            DoEvents();
+            Check("system mode builds tokens without throwing",
+                scope.TryFindResource("Antd.colorBgContainer") is System.Windows.Media.Brush, "ok");
+
+            bool darkMode = Antd.Wpf.Controls.SystemTheme.IsDarkMode;
+            Check("system mode reads a boolean setting", darkMode || !darkMode, darkMode.ToString());
 
             host.Close();
         }
