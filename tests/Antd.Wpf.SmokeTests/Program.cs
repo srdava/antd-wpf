@@ -140,6 +140,7 @@ namespace Antd.Wpf.SmokeTests
             CheckSidePlacements();
             CheckTooltipDelayAndArrow();
             CheckSelectListTakeover();
+            CheckSelectListKeyboard();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -4370,6 +4371,77 @@ namespace Antd.Wpf.SmokeTests
 
             select.IsMultiple = false;
             DoEvents();
+            host.Close();
+        }
+
+        // ---------------------------------------------------------------- list keyboard
+
+        private static void PressKey(UIElement target, Key key)
+        {
+            PresentationSource source = PresentationSource.FromVisual(target);
+            if (source == null) source = PresentationSource.FromVisual(Window.GetWindow(target));
+            if (source == null)
+            {
+                Console.WriteLine("  [key] no presentation source for " + target.GetType().Name);
+                return;
+            }
+
+            target.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, source, 0, key)
+            {
+                RoutedEvent = Keyboard.KeyDownEvent
+            });
+        }
+
+        private static void CheckSelectListKeyboard()
+        {
+            var select = new Antd.Wpf.Controls.Select { Width = 240 };
+            select.Items.Add("甲");
+            select.Items.Add("乙");
+            select.Items.Add("丙");
+
+            var host = new Window
+            {
+                Width = 620, Height = 420, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new StackPanel { Children = { select } }
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+
+            select.IsDropDownOpen = true;
+            DoEvents();
+            Pump(250);
+
+            var list = select.Template.FindName("PART_ItemsView", select) as ListBox;
+            if (list == null) { Check("keyboard list exists", false, "missing"); host.Close(); return; }
+
+            PressKey(list, Key.Down);
+            DoEvents();
+            Check("down highlights the first row", list.SelectedIndex == 0, list.SelectedIndex.ToString());
+
+            PressKey(list, Key.Down);
+            DoEvents();
+            Check("down moves the highlight", list.SelectedIndex == 1, list.SelectedIndex.ToString());
+
+            PressKey(list, Key.Up);
+            DoEvents();
+            Check("up moves the highlight back", list.SelectedIndex == 0, list.SelectedIndex.ToString());
+
+            PressKey(list, Key.Enter);
+            DoEvents();
+            Pump(150);
+            Check("enter commits the highlighted row", Equals(select.SelectedItem, "甲"),
+                "" + select.SelectedItem);
+            Check("enter closes the dropdown", !select.IsDropDownOpen, select.IsDropDownOpen.ToString());
+
+            select.IsDropDownOpen = true;
+            DoEvents();
+            Pump(200);
+
+            PressKey(list, Key.Escape);
+            DoEvents();
+            Check("escape closes the dropdown", !select.IsDropDownOpen, select.IsDropDownOpen.ToString());
+
             host.Close();
         }
 

@@ -604,6 +604,8 @@ namespace Antd.Wpf.Controls
             if (list == null) return;
 
             list.SelectionChanged += OnItemsViewSelectionChanged;
+            list.KeyDown -= OnItemsViewKeyDown;
+            list.KeyDown += OnItemsViewKeyDown;
             SyncItemsView();
         }
 
@@ -611,6 +613,7 @@ namespace Antd.Wpf.Controls
         {
             if (_itemsView == null) return;
 
+            _highlightIndex = -1;
             _itemsView.ItemsSource = System.Windows.Data.CollectionViewSource.GetDefaultView(Items);
             // The container style comes from the template: the ComboBoxItem style cannot apply here.
             _itemsView.ItemTemplate = ItemTemplate;
@@ -640,9 +643,147 @@ namespace Antd.Wpf.Controls
         {
             if (_itemsView == null) return;
 
+            // A keyboard highlight must survive ComboBox selection churn while the list is open.
+            if (_highlightIndex >= 0 && IsDropDownOpen) return;
+
             _suppressViewSync = true;
             try { _itemsView.SelectedItem = IsMultiple ? null : SelectedItem; }
             finally { _suppressViewSync = false; }
+        }
+
+        // ---------------------------------------------------------------- list keyboard
+
+        private int _highlightIndex = -1;
+        private string _typeAhead = string.Empty;
+        private System.Windows.Threading.DispatcherTimer _typeAheadTimer;
+
+        /// <summary>
+        /// The dropdown is our own list now, so it owns the keyboard: arrows move a highlight that is
+        /// deliberately kept out of the selection model, Enter commits it, Escape closes, typing jumps.
+        /// </summary>
+        private void OnItemsViewKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (_itemsView == null) return;
+
+            int count = _itemsView.Items.Count;
+            if (count == 0) return;
+
+            switch (e.Key)
+            {
+                case System.Windows.Input.Key.Down:
+                    MoveHighlight(1);
+                    e.Handled = true;
+                    break;
+                case System.Windows.Input.Key.Up:
+                    MoveHighlight(-1);
+                    e.Handled = true;
+                    break;
+                case System.Windows.Input.Key.Enter:
+                    CommitHighlight();
+                    e.Handled = true;
+                    break;
+                case System.Windows.Input.Key.Escape:
+                    SetCurrentValue(IsDropDownOpenProperty, false);
+                    e.Handled = true;
+                    break;
+                case System.Windows.Input.Key.Home:
+                    SetHighlight(0);
+                    e.Handled = true;
+                    break;
+                case System.Windows.Input.Key.End:
+                    SetHighlight(count - 1);
+                    e.Handled = true;
+                    break;
+                default:
+                    string text = KeyText(e.Key);
+                    if (text != null)
+                    {
+                        JumpTo(text);
+                        e.Handled = true;
+                    }
+                    break;
+            }
+        }
+
+        private void SetHighlight(int index)
+        {
+            if (_itemsView == null || index < 0 || index >= _itemsView.Items.Count) return;
+
+            _highlightIndex = index;
+
+            _suppressViewSync = true;
+            try
+            {
+                _itemsView.SelectedIndex = index;
+                _itemsView.ScrollIntoView(_itemsView.Items[index]);
+            }
+            finally { _suppressViewSync = false; }
+        }
+
+        private void MoveHighlight(int delta)
+        {
+            if (_itemsView == null) return;
+
+            int count = _itemsView.Items.Count;
+            int next = _highlightIndex < 0
+                ? (delta > 0 ? 0 : count - 1)
+                : Math.Max(0, Math.Min(count - 1, _highlightIndex + delta));
+
+            SetHighlight(next);
+        }
+
+        private void CommitHighlight()
+        {
+            if (_itemsView == null) return;
+
+            object item = _highlightIndex >= 0 && _highlightIndex < _itemsView.Items.Count
+                ? _itemsView.Items[_highlightIndex]
+                : null;
+
+            if (item == null) return;
+
+            if (IsMultiple) ToggleItem(item);
+            else SetCurrentValue(SelectedItemProperty, item);
+
+            _highlightIndex = -1;
+            SetCurrentValue(IsDropDownOpenProperty, false);
+        }
+
+        private void JumpTo(string text)
+        {
+            if (_itemsView == null) return;
+
+            if (_typeAheadTimer == null)
+            {
+                _typeAheadTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(600) };
+                _typeAheadTimer.Tick += delegate
+                {
+                    _typeAheadTimer.Stop();
+                    _typeAhead = string.Empty;
+                };
+            }
+
+            _typeAhead += text;
+            _typeAheadTimer.Stop();
+            _typeAheadTimer.Start();
+
+            string path = System.Windows.Controls.TextSearch.GetTextPath(this);
+            for (int i = 0; i < _itemsView.Items.Count; i++)
+            {
+                string value = DescribeItem(_itemsView.Items[i], path);
+                if (value == null) continue;
+                if (!value.StartsWith(_typeAhead, StringComparison.CurrentCultureIgnoreCase)) continue;
+
+                SetHighlight(i);
+                return;
+            }
+        }
+
+        private static string KeyText(System.Windows.Input.Key key)
+        {
+            if (key >= System.Windows.Input.Key.A && key <= System.Windows.Input.Key.Z) return key.ToString();
+            if (key >= System.Windows.Input.Key.D0 && key <= System.Windows.Input.Key.D9) return ((char)('0' + (key - System.Windows.Input.Key.D0))).ToString();
+            return null;
         }
 
         private void ScheduleFilter(string text)
