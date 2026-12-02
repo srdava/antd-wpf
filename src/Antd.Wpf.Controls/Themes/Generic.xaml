@@ -3313,6 +3313,15 @@
                                PopupAnimation="Fade"
                                Focusable="False"
                                StaysOpen="True">
+                            <Grid>
+                                <Border x:Name="PART_Arrow" Width="8" Height="8"
+                                        Background="{DynamicResource Antd.colorBgSpotlight}"
+                                        HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                                        Margin="0,0,0,-4" RenderTransformOrigin="0.5,0.5">
+                                    <Border.RenderTransform>
+                                        <RotateTransform Angle="45" />
+                                    </Border.RenderTransform>
+                                </Border>
                             <Border Background="{DynamicResource Antd.colorBgSpotlight}"
                                     CornerRadius="6"
                                     Padding="8,6"
@@ -3322,6 +3331,7 @@
                                            FontSize="14"
                                            Foreground="{DynamicResource Antd.colorTextLightSolid}" />
                             </Border>
+                            </Grid>
                         </Popup>
                     </Grid>
                 </ControlTemplate>

@@ -138,6 +138,7 @@ namespace Antd.Wpf.SmokeTests
             CheckSelectRemoteHelpers();
             CheckCornerPlacements();
             CheckSidePlacements();
+            CheckTooltipDelayAndArrow();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -4239,6 +4240,66 @@ namespace Antd.Wpf.SmokeTests
 
             tip.IsOpen = false;
             DoEvents();
+            host.Close();
+        }
+
+        // ---------------------------------------------------------------- tooltip delays + arrow
+
+        private static void CheckTooltipDelayAndArrow()
+        {
+            var tip = new Antd.Wpf.Controls.Tooltip
+            {
+                Text = "提示",
+                MouseEnterDelay = 200,
+                MouseLeaveDelay = 200,
+                Content = new Border { Width = 100, Height = 28, Background = System.Windows.Media.Brushes.Gainsboro }
+            };
+
+            var host = new Window
+            {
+                Width = 620, Height = 380, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new Grid { Children = { tip }, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top }
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+            Pump(120);
+
+            tip.RaiseEvent(new System.Windows.Input.MouseEventArgs(System.Windows.Input.Mouse.PrimaryDevice, 0)
+            {
+                RoutedEvent = System.Windows.Input.Mouse.MouseEnterEvent
+            });
+            DoEvents();
+            Check("enter delay keeps the tooltip closed at first", !tip.IsOpen, tip.IsOpen.ToString());
+
+            Pump(350);
+            Check("enter delay opens the tooltip afterwards", tip.IsOpen, tip.IsOpen.ToString());
+
+            tip.RaiseEvent(new System.Windows.Input.MouseEventArgs(System.Windows.Input.Mouse.PrimaryDevice, 0)
+            {
+                RoutedEvent = System.Windows.Input.Mouse.MouseLeaveEvent
+            });
+            DoEvents();
+            Check("leave delay keeps the tooltip open at first", tip.IsOpen, tip.IsOpen.ToString());
+
+            Pump(350);
+            Check("leave delay closes the tooltip afterwards", !tip.IsOpen, tip.IsOpen.ToString());
+
+            var arrow = tip.Template.FindName("PART_Arrow", tip) as FrameworkElement;
+            Check("tooltip draws an arrow", arrow != null, arrow == null ? "missing" : "ok");
+
+            tip.Placement = Antd.Wpf.Controls.AntdPlacement.Top;
+            DoEvents();
+            Check("top placement puts the arrow on the bottom edge",
+                arrow != null && arrow.VerticalAlignment == VerticalAlignment.Bottom,
+                arrow == null ? "missing" : arrow.VerticalAlignment.ToString());
+
+            tip.Placement = Antd.Wpf.Controls.AntdPlacement.Right;
+            DoEvents();
+            Check("right placement puts the arrow on the left edge",
+                arrow != null && arrow.HorizontalAlignment == HorizontalAlignment.Left,
+                arrow == null ? "missing" : arrow.HorizontalAlignment.ToString());
+
             host.Close();
         }
 

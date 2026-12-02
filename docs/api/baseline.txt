@@ -406,6 +406,8 @@ F:Antd.Wpf.Controls.NotificationPlacement.BottomRight : Antd.Wpf.Controls.Notifi
 F:Antd.Wpf.Controls.NotificationPlacement.TopLeft : Antd.Wpf.Controls.NotificationPlacement
 F:Antd.Wpf.Controls.NotificationPlacement.TopRight : Antd.Wpf.Controls.NotificationPlacement
 F:Antd.Wpf.Controls.OverlayBase.IsOpenProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.OverlayBase.MouseEnterDelayProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.OverlayBase.MouseLeaveDelayProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.OverlayBase.PlacementProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.OverlayBase.TriggerProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Pagination.CurrentProperty : System.Windows.DependencyProperty
@@ -767,6 +769,7 @@ M:Antd.Wpf.Controls.Timeline.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.TimelineItem.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Title.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.ToastHandle.Close() -> System.Void
+M:Antd.Wpf.Controls.Tooltip.OnApplyTemplate() -> System.Void
 M:Antd.Wpf.Controls.Tour.Close() -> System.Void
 M:Antd.Wpf.Controls.Tour.Next() -> System.Void
 M:Antd.Wpf.Controls.Tour.OnApplyTemplate() -> System.Void
@@ -1169,6 +1172,8 @@ P:Antd.Wpf.Controls.NotificationConfig.ShowIcon : System.Boolean [get;set]
 P:Antd.Wpf.Controls.NotificationConfig.Title : System.String [get;set]
 P:Antd.Wpf.Controls.NotificationConfig.Type : Antd.Wpf.Controls.MessageType [get;set]
 P:Antd.Wpf.Controls.OverlayBase.IsOpen : System.Boolean [get;set]
+P:Antd.Wpf.Controls.OverlayBase.MouseEnterDelay : System.Int32 [get;set]
+P:Antd.Wpf.Controls.OverlayBase.MouseLeaveDelay : System.Int32 [get;set]
 P:Antd.Wpf.Controls.OverlayBase.Placement : Antd.Wpf.Controls.AntdPlacement [get;set]
 P:Antd.Wpf.Controls.OverlayBase.Trigger : Antd.Wpf.Controls.AntdTrigger [get;set]
 P:Antd.Wpf.Controls.Pagination.Current : System.Int32 [get;set]
@@ -2598,3 +2603,4 @@ T:Antd.Wpf.Tokens.PaletteGenerator
 T:Antd.Wpf.Tokens.SeedToken
 T:Antd.Wpf.Tokens.ThemeAlgorithm
 T:Antd.Wpf.Tokens.TokenBuilder
+T:XamlGeneratedNamespace.GeneratedInternalTypeHelper

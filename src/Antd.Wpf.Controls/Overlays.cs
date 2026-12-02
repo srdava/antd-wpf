@@ -138,16 +138,67 @@ namespace Antd.Wpf.Controls
             ApplyPlacement();
         }
 
+        public static readonly DependencyProperty MouseEnterDelayProperty = DependencyProperty.Register(
+            "MouseEnterDelay", typeof(int), typeof(OverlayBase), new FrameworkPropertyMetadata(0));
+
+        /// <summary>Milliseconds before a hover overlay opens. Zero opens immediately.</summary>
+        public int MouseEnterDelay
+        {
+            get { return (int)GetValue(MouseEnterDelayProperty); }
+            set { SetValue(MouseEnterDelayProperty, value); }
+        }
+
+        public static readonly DependencyProperty MouseLeaveDelayProperty = DependencyProperty.Register(
+            "MouseLeaveDelay", typeof(int), typeof(OverlayBase), new FrameworkPropertyMetadata(0));
+
+        /// <summary>Milliseconds before a hover overlay closes; lets the pointer travel to the bubble.</summary>
+        public int MouseLeaveDelay
+        {
+            get { return (int)GetValue(MouseLeaveDelayProperty); }
+            set { SetValue(MouseLeaveDelayProperty, value); }
+        }
+
+        private System.Windows.Threading.DispatcherTimer _hoverTimer;
+
+        private void ScheduleHover(bool open, int delay)
+        {
+            if (_hoverTimer == null)
+            {
+                _hoverTimer = new System.Windows.Threading.DispatcherTimer();
+                _hoverTimer.Tick += delegate
+                {
+                    _hoverTimer.Stop();
+                    if (_hoverTargetOpen) SetCurrentValue(IsOpenProperty, true);
+                    else if (!IsMouseOver) SetCurrentValue(IsOpenProperty, false);
+                };
+            }
+
+            _hoverTargetOpen = open;
+
+            if (delay <= 0)
+            {
+                _hoverTimer.Stop();
+                if (open) SetCurrentValue(IsOpenProperty, true);
+                else if (!IsMouseOver) SetCurrentValue(IsOpenProperty, false);
+                return;
+            }
+
+            _hoverTimer.Stop();
+            _hoverTimer.Interval = TimeSpan.FromMilliseconds(delay);
+            _hoverTimer.Start();
+        }
+
+        private bool _hoverTargetOpen;
         protected override void OnMouseEnter(MouseEventArgs e)
         {
             base.OnMouseEnter(e);
-            if (Trigger == AntdTrigger.Hover) SetCurrentValue(IsOpenProperty, true);
+            if (Trigger == AntdTrigger.Hover) ScheduleHover(true, MouseEnterDelay);
         }
 
         protected override void OnMouseLeave(MouseEventArgs e)
         {
             base.OnMouseLeave(e);
-            if (Trigger == AntdTrigger.Hover && !IsMouseOver) SetCurrentValue(IsOpenProperty, false);
+            if (Trigger == AntdTrigger.Hover && !IsMouseOver) ScheduleHover(false, MouseLeaveDelay);
         }
 
         private void OnOverlayClick(object sender, MouseButtonEventArgs e)
@@ -390,6 +441,51 @@ namespace Antd.Wpf.Controls
             Trigger = AntdTrigger.Hover;
         }
 
+        public override void OnApplyTemplate()
+        {
+            base.OnApplyTemplate();
+            UpdateArrow();
+        }
+
+        /// <summary>Keeps the little triangle on the edge that faces the trigger.</summary>
+        private void UpdateArrow()
+        {
+            var arrow = GetTemplateChild("PART_Arrow") as FrameworkElement;
+            if (arrow == null) return;
+
+            const double overlap = 4;
+
+            switch (Placement)
+            {
+                case AntdPlacement.Top:
+                    arrow.VerticalAlignment = VerticalAlignment.Bottom;
+                    arrow.HorizontalAlignment = HorizontalAlignment.Center;
+                    arrow.Margin = new Thickness(0, 0, 0, -overlap);
+                    break;
+                case AntdPlacement.Left:
+                    arrow.HorizontalAlignment = HorizontalAlignment.Right;
+                    arrow.VerticalAlignment = VerticalAlignment.Center;
+                    arrow.Margin = new Thickness(0, 0, -overlap, 0);
+                    break;
+                case AntdPlacement.Right:
+                    arrow.HorizontalAlignment = HorizontalAlignment.Left;
+                    arrow.VerticalAlignment = VerticalAlignment.Center;
+                    arrow.Margin = new Thickness(-overlap, 0, 0, 0);
+                    break;
+                case AntdPlacement.Bottom:
+                default:
+                    arrow.VerticalAlignment = VerticalAlignment.Top;
+                    arrow.HorizontalAlignment = HorizontalAlignment.Center;
+                    arrow.Margin = new Thickness(0, -overlap, 0, 0);
+                    break;
+            }
+        }
+
+        protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
+        {
+            base.OnPropertyChanged(e);
+            if (e.Property == PlacementProperty) UpdateArrow();
+        }
         public static readonly DependencyProperty TextProperty = DependencyProperty.Register(
             "Text", typeof(string), typeof(Tooltip), new FrameworkPropertyMetadata(string.Empty));
 
