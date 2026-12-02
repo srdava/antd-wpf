@@ -228,12 +228,15 @@ F:Antd.Wpf.Controls.DatePicker.IsDropDownOpenProperty : System.Windows.Dependenc
 F:Antd.Wpf.Controls.DatePicker.IsRangeProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.DatePicker.MaxDateProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.DatePicker.MinDateProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DatePicker.ModeProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.DatePicker.PlaceholderProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.DatePicker.RangeEndProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.DatePicker.RangeStartProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.DatePicker.SelectedDateProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.DatePicker.ShowPlaceholderProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.DatePicker.ShowShortcutsProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.DatePickerMode.Day : Antd.Wpf.Controls.DatePickerMode
+F:Antd.Wpf.Controls.DatePickerMode.Month : Antd.Wpf.Controls.DatePickerMode
 F:Antd.Wpf.Controls.Descriptions.BorderedProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Descriptions.ColumnProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.DescriptionsItem.HasLabelProperty : System.Windows.DependencyProperty
@@ -1053,6 +1056,7 @@ P:Antd.Wpf.Controls.DatePicker.IsDropDownOpen : System.Boolean [get;set]
 P:Antd.Wpf.Controls.DatePicker.IsRange : System.Boolean [get;set]
 P:Antd.Wpf.Controls.DatePicker.MaxDate : System.Nullable<System.DateTime> [get;set]
 P:Antd.Wpf.Controls.DatePicker.MinDate : System.Nullable<System.DateTime> [get;set]
+P:Antd.Wpf.Controls.DatePicker.Mode : Antd.Wpf.Controls.DatePickerMode [get;set]
 P:Antd.Wpf.Controls.DatePicker.Placeholder : System.String [get;set]
 P:Antd.Wpf.Controls.DatePicker.RangeEnd : System.Nullable<System.DateTime> [get;set]
 P:Antd.Wpf.Controls.DatePicker.RangeStart : System.Nullable<System.DateTime> [get;set]
@@ -2541,6 +2545,7 @@ T:Antd.Wpf.Controls.ColorPicker
 T:Antd.Wpf.Controls.ColorPresetButton
 T:Antd.Wpf.Controls.Content
 T:Antd.Wpf.Controls.DatePicker
+T:Antd.Wpf.Controls.DatePickerMode
 T:Antd.Wpf.Controls.Descriptions
 T:Antd.Wpf.Controls.DescriptionsItem
 T:Antd.Wpf.Controls.DescriptionsPanel

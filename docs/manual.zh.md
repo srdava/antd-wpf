@@ -732,6 +732,7 @@ picker.DisabledDate = d => d < DateTime.Today;
 | `IsRange` | Boolean | false |
 | `MaxDate` | Nullable`1 | null |
 | `MinDate` | Nullable`1 | null |
+| `Mode` | DatePickerMode | DatePickerMode |
 | `Placeholder` | String | "Select date" |
 | `RangeEnd` | Nullable`1 | null |
 | `RangeStart` | Nullable`1 | null |

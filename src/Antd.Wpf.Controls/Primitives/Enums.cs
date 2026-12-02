@@ -55,6 +55,13 @@ namespace Antd.Wpf.Controls
         RightBottom = 11
     }
 
+    /// <summary>Grain of the date picker.</summary>
+    public enum DatePickerMode
+    {
+        Day = 0,
+        Month = 1
+    }
+
     /// <summary>When a floating panel opens.</summary>
     public enum AntdTrigger
     {

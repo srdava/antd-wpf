@@ -1777,6 +1777,44 @@
                                                        Margin="8,0,0,0"
                                                        Visibility="Collapsed" />
                                     </StackPanel>
+                                    <StackPanel x:Name="PART_MonthHost" Orientation="Vertical" Visibility="Collapsed" Margin="4,2,0,0">
+                                        <TextBlock x:Name="PART_MonthYear" FontSize="14" HorizontalAlignment="Center"
+                                                   Margin="0,4,0,8" Foreground="{DynamicResource Antd.colorTextHeading}" />
+                                        <ListBox x:Name="PART_MonthGrid" Width="248" Height="196"
+                                                 Background="Transparent" BorderThickness="0"
+                                                 ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                                            <ListBox.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <UniformGrid Columns="3" Rows="4" />
+                                                </ItemsPanelTemplate>
+                                            </ListBox.ItemsPanel>
+                                            <ListBox.ItemContainerStyle>
+                                                <Style TargetType="ListBoxItem">
+                                                    <Setter Property="HorizontalContentAlignment" Value="Center" />
+                                                    <Setter Property="VerticalContentAlignment" Value="Center" />
+                                                    <Setter Property="Margin" Value="2" />
+                                                    <Setter Property="Padding" Value="0,8" />
+                                                    <Setter Property="Template">
+                                                        <Setter.Value>
+                                                            <ControlTemplate TargetType="ListBoxItem">
+                                                                <Border x:Name="Cell" Background="Transparent" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                                </Border>
+                                                                <ControlTemplate.Triggers>
+                                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                                        <Setter TargetName="Cell" Property="Background" Value="{DynamicResource Antd.controlItemBgHover}" />
+                                                                    </Trigger>
+                                                                    <Trigger Property="IsSelected" Value="True">
+                                                                        <Setter TargetName="Cell" Property="Background" Value="{DynamicResource Antd.colorPrimaryBg}" />
+                                                                    </Trigger>
+                                                                </ControlTemplate.Triggers>
+                                                            </ControlTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </Style>
+                                            </ListBox.ItemContainerStyle>
+                                        </ListBox>
+                                    </StackPanel>
                                     <Border BorderBrush="{DynamicResource Antd.colorSplit}"
                                             BorderThickness="0,1,0,0"
                                             Margin="0,8,0,0"

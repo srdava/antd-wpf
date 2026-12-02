@@ -136,6 +136,79 @@ namespace Antd.Wpf.Controls
             ((DatePicker)d).BuildShortcuts();
         }
 
+        // ---------------------------------------------------------------- month mode
+
+        public static readonly DependencyProperty ModeProperty = DependencyProperty.Register(
+            "Mode", typeof(DatePickerMode), typeof(DatePicker),
+            new FrameworkPropertyMetadata(DatePickerMode.Day, OnModeChanged));
+
+        /// <summary>Day (full calendar) or Month (12-cell grid, antd picker="month").</summary>
+        public DatePickerMode Mode
+        {
+            get { return (DatePickerMode)GetValue(ModeProperty); }
+            set { SetValue(ModeProperty, value); }
+        }
+
+        private static void OnModeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            ((DatePicker)d).ApplyMode();
+        }
+
+        private ListBox _monthGrid;
+        private bool _monthGridHooked;
+
+        private void ApplyMode()
+        {
+            var host = GetTemplateChild("PART_MonthHost") as FrameworkElement;
+            var calendar = GetTemplateChild("PART_Calendar") as Calendar;
+            var endCalendar = GetTemplateChild("PART_EndCalendar") as Calendar;
+            _monthGrid = GetTemplateChild("PART_MonthGrid") as ListBox;
+
+            bool month = Mode == DatePickerMode.Month;
+
+            if (host != null) host.Visibility = month ? Visibility.Visible : Visibility.Collapsed;
+            if (calendar != null) calendar.Visibility = month ? Visibility.Collapsed : Visibility.Visible;
+
+            if (!month || _monthGrid == null) return;
+
+            if (!_monthGridHooked)
+            {
+                _monthGrid.SelectionChanged += OnMonthPicked;
+                _monthGridHooked = true;
+            }
+
+            FillMonths(calendar == null ? DateTime.Today.Year : calendar.DisplayDate.Year);
+        }
+
+        private void FillMonths(int year)
+        {
+            if (_monthGrid == null) return;
+
+            _monthGrid.Items.Clear();
+            for (int month = 1; month <= 12; month++)
+            {
+                _monthGrid.Items.Add(year.ToString() + "-" + month.ToString("00"));
+            }
+
+            var label = GetTemplateChild("PART_MonthYear") as TextBlock;
+            if (label != null) label.Text = year.ToString();
+
+            if (!SelectedDate.HasValue || SelectedDate.Value.Year != year) return;
+            _monthGrid.SelectedIndex = SelectedDate.Value.Month - 1;
+        }
+
+        private void OnMonthPicked(object sender, SelectionChangedEventArgs e)
+        {
+            if (Mode != DatePickerMode.Month || _monthGrid == null || _monthGrid.SelectedIndex < 0) return;
+
+            var calendar = GetTemplateChild("PART_Calendar") as Calendar;
+            int year = calendar == null ? DateTime.Today.Year : calendar.DisplayDate.Year;
+            int month = _monthGrid.SelectedIndex + 1;
+
+            SetCurrentValue(SelectedDateProperty, new DateTime(year, month, 1));
+            SetCurrentValue(IsDropDownOpenProperty, false);
+        }
+
         private void BuildShortcuts()
         {
             var host = GetTemplateChild("PART_Shortcuts") as StackPanel;
@@ -313,6 +386,7 @@ namespace Antd.Wpf.Controls
             if (_today != null) _today.Content = AntdLocale.Current.Today;
             SyncDisabledRule();
             BuildShortcuts();
+            ApplyMode();
             if (_endCalendar != null) _endCalendar.Visibility = IsRange ? Visibility.Visible : Visibility.Collapsed;
             if (_field != null) _field.MouseLeftButtonUp += OnFieldClick;
             if (_clear != null) _clear.Click += OnClearClick;

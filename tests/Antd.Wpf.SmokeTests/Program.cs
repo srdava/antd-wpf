@@ -142,6 +142,7 @@ namespace Antd.Wpf.SmokeTests
             CheckSelectListTakeover();
             CheckSelectListKeyboard();
             CheckThemeScope();
+            CheckMonthPicker();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -4496,6 +4497,64 @@ namespace Antd.Wpf.SmokeTests
 
             bool darkMode = Antd.Wpf.Controls.SystemTheme.IsDarkMode;
             Check("system mode reads a boolean setting", darkMode || !darkMode, darkMode.ToString());
+
+            host.Close();
+        }
+
+        // ---------------------------------------------------------------- month picker
+
+        private static void CheckMonthPicker()
+        {
+            var picker = new Antd.Wpf.Controls.DatePicker
+            {
+                Width = 240,
+                Mode = Antd.Wpf.Controls.DatePickerMode.Month
+            };
+
+            var host = new Window
+            {
+                Width = 640, Height = 480, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new StackPanel { Children = { picker } }
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+
+            picker.IsDropDownOpen = true;
+            DoEvents();
+            Pump(300);
+
+            var monthHost = picker.Template.FindName("PART_MonthHost", picker) as FrameworkElement;
+            var calendar = picker.Template.FindName("PART_Calendar", picker) as Antd.Wpf.Controls.Calendar;
+            var grid = picker.Template.FindName("PART_MonthGrid", picker) as ListBox;
+
+            Check("month mode shows the month grid", monthHost != null && monthHost.Visibility == Visibility.Visible,
+                monthHost == null ? "missing" : monthHost.Visibility.ToString());
+            Check("month mode hides the calendar", calendar != null && calendar.Visibility != Visibility.Visible,
+                calendar == null ? "missing" : calendar.Visibility.ToString());
+            Check("month grid offers twelve months", grid != null && grid.Items.Count == 12,
+                grid == null ? "missing" : grid.Items.Count.ToString());
+
+            if (grid != null && grid.Items.Count == 12)
+            {
+                grid.SelectedIndex = 4;
+                DoEvents();
+                Pump(200);
+
+                DateTime? picked = picker.SelectedDate;
+                Check("picking a month sets the first day of that month",
+                    picked.HasValue && picked.Value.Month == 5 && picked.Value.Day == 1,
+                    picked.HasValue ? picked.Value.ToString("yyyy-MM-dd") : "null");
+                Check("picking a month closes the dropdown", !picker.IsDropDownOpen,
+                    picker.IsDropDownOpen.ToString());
+            }
+
+            picker.Mode = Antd.Wpf.Controls.DatePickerMode.Day;
+            DoEvents();
+            Pump(150);
+            Check("day mode restores the calendar",
+                calendar != null && calendar.Visibility == Visibility.Visible,
+                calendar == null ? "missing" : calendar.Visibility.ToString());
 
             host.Close();
         }
