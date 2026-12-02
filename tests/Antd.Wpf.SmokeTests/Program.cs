@@ -4131,7 +4131,7 @@ namespace Antd.Wpf.SmokeTests
             var host = new Window
             {
                 Width = 720, Height = 460, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
-                Content = new Grid { Children = { tip }, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top }
+                Content = new Grid { Children = { tip }, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }
             };
             host.Show();
             DoEvents();
@@ -4194,7 +4194,7 @@ namespace Antd.Wpf.SmokeTests
             var host = new Window
             {
                 Width = 720, Height = 460, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
-                Content = new Grid { Children = { tip }, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top }
+                Content = new Grid { Children = { tip }, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }
             };
             host.Show();
             DoEvents();
@@ -4258,7 +4258,7 @@ namespace Antd.Wpf.SmokeTests
             var host = new Window
             {
                 Width = 620, Height = 380, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
-                Content = new Grid { Children = { tip }, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top }
+                Content = new Grid { Children = { tip }, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }
             };
             host.Show();
             DoEvents();

@@ -293,14 +293,46 @@ namespace Antd.Wpf.Controls
 
             _popup.Opened -= OnCornerOpened;
             _popup.Opened += OnCornerOpened;
+            _popup.Closed -= OnCornerClosed;
+            _popup.Closed += OnCornerClosed;
         }
 
+        private FrameworkElement _cornerPanel;
+
+        private void OnCornerClosed(object sender, EventArgs e)
+        {
+            if (_cornerPanel != null)
+            {
+                _cornerPanel.SizeChanged -= OnCornerPanelSized;
+                _cornerPanel = null;
+            }
+        }
+
+        /// <summary>
+        /// Tooltip text wraps after the first measure, so the panel grows while it is already visible;
+        /// without this the alignment made at open time is stale by a few pixels.
+        /// </summary>
+        private void OnCornerPanelSized(object sender, SizeChangedEventArgs e)
+        {
+            if (!IsCorner(Placement)) return;
+
+            _cornerPass = 0;
+            AlignCorner();
+        }
         private void OnCornerOpened(object sender, EventArgs e)
         {
             if (!IsCorner(Placement)) return;
 
             _cornerPass = 0;
             Dispatcher.BeginInvoke(new Action(delegate { AlignCorner(); }), System.Windows.Threading.DispatcherPriority.Loaded);
+
+            var panel = _popup.Child as FrameworkElement;
+            if (panel != null && !ReferenceEquals(panel, _cornerPanel))
+            {
+                if (_cornerPanel != null) _cornerPanel.SizeChanged -= OnCornerPanelSized;
+                _cornerPanel = panel;
+                _cornerPanel.SizeChanged += OnCornerPanelSized;
+            }
         }
 
         private static bool IsCorner(AntdPlacement placement)
@@ -390,22 +422,32 @@ namespace Antd.Wpf.Controls
             _popup.HorizontalOffset -= dx - dxWanted;
             _popup.VerticalOffset -= dy - dyWanted;
 
-            if (_cornerPass++ >= 2) return;
+            if (_cornerPass++ >= 5) return;
 
-            Dispatcher.BeginInvoke(new Action(delegate { AlignCorner(); }), System.Windows.Threading.DispatcherPriority.Render);
+            Dispatcher.BeginInvoke(new Action(delegate { AlignCorner(); }), _cornerPass >= 3 ? System.Windows.Threading.DispatcherPriority.Background : System.Windows.Threading.DispatcherPriority.Render);
         }
         private CustomPopupPlacement[] PlaceAtCorner(Size popupSize, Size targetSize, Point offset)
         {
-            bool rightAligned = Placement == AntdPlacement.TopRight || Placement == AntdPlacement.BottomRight;
-            bool above = Placement == AntdPlacement.TopLeft || Placement == AntdPlacement.TopRight;
+            // First guess per family; AlignCorner then measures and corrects, because the analytic
+            // value never accounts for the shadow gutter the way the popup actually lays out.
+            bool toLeft = Placement == AntdPlacement.Left || Placement == AntdPlacement.LeftTop || Placement == AntdPlacement.LeftBottom;
+            bool toRight = Placement == AntdPlacement.Right || Placement == AntdPlacement.RightTop || Placement == AntdPlacement.RightBottom;
+            bool above = Placement == AntdPlacement.Top || Placement == AntdPlacement.TopLeft || Placement == AntdPlacement.TopRight;
+            bool rightAligned = Placement == AntdPlacement.TopRight || Placement == AntdPlacement.BottomRight
+                               || Placement == AntdPlacement.RightTop || Placement == AntdPlacement.RightBottom;
 
-            double x = rightAligned
-                ? targetSize.Width - popupSize.Width + ShadowGutter
-                : -ShadowGutter;
+            double x;
+            if (toLeft) x = -popupSize.Width + ShadowGutter - Gap;
+            else if (toRight) x = targetSize.Width - ShadowGutter + Gap;
+            else x = rightAligned ? targetSize.Width - popupSize.Width + ShadowGutter : -ShadowGutter;
 
-            double y = above
-                ? -popupSize.Height + ShadowGutter - Gap
-                : targetSize.Height - ShadowGutter + Gap;
+            double y;
+            if (above) y = -popupSize.Height + ShadowGutter - Gap;
+            else if (Placement == AntdPlacement.Bottom || Placement == AntdPlacement.BottomLeft || Placement == AntdPlacement.BottomRight)
+                y = targetSize.Height - ShadowGutter + Gap;
+            else if (Placement == AntdPlacement.LeftBottom || Placement == AntdPlacement.RightBottom)
+                y = targetSize.Height - popupSize.Height + ShadowGutter;
+            else y = -ShadowGutter;
 
             return new[] { new CustomPopupPlacement(new Point(x, y), PopupPrimaryAxis.Horizontal) };
         }
