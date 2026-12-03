@@ -100,6 +100,12 @@ Table 的固定列与展开行、Form 的异步校验。下面是**仍然缺**�
 
 统计口径：**基础版本 69 / 71；完整能力的逐项校准尚未开始**，上表每关掉一行才加一。
 
+## 应用上下文（v2）
+
+`AntdApp.Current.Owner = window;` 指定 Message / Notification 的落点窗口；
+`using (AntdApp.Current.Use(window)) { ... }` 做作用域覆盖。
+解析顺序：显式 Owner → 当前激活窗口 → MainWindow → 第一个可见窗口。
+
 ## 高对比度（v2）
 
 `HighContrastTheme.Map(tokenName)` 把控件实际使用的 token 映射到系统色（窗口底色/文字/高亮）。

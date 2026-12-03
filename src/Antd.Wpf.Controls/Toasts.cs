@@ -202,8 +202,18 @@ namespace Antd.Wpf.Controls
         {
             if (preferred != null && preferred.IsVisible) return preferred;
 
+            // A host can pin the target window (multi-window shells); otherwise prefer whatever the
+            // user is actually looking at before falling back to MainWindow.
+            Window scoped = AntdApp.Current.Owner;
+            if (scoped != null && scoped.IsVisible) return scoped;
+
             Application app = Application.Current;
             if (app == null) return null;
+
+            foreach (Window candidate in app.Windows)
+            {
+                if (candidate.IsActive && candidate.IsVisible) return candidate;
+            }
 
             if (app.MainWindow != null && app.MainWindow.IsVisible) return app.MainWindow;
 

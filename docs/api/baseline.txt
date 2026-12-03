@@ -678,6 +678,8 @@ M:Antd.Wpf.Controls.Alert.OnApplyTemplate() -> System.Void
 M:Antd.Wpf.Controls.Alert.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Anchor.Refresh() -> System.Void
 M:Antd.Wpf.Controls.Anchor.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.AntdApp.ResolveOwner() -> System.Windows.Window
+M:Antd.Wpf.Controls.AntdApp.Use(System.Windows.Window) -> System.IDisposable
 M:Antd.Wpf.Controls.AntdLocale.Use(Antd.Wpf.Controls.AntdStrings) -> System.Void
 M:Antd.Wpf.Controls.AntdLocale.UseCulture(System.String) -> System.Void
 M:Antd.Wpf.Controls.AntdMotion.Configure(System.Windows.Controls.Primitives.Popup) -> System.Windows.Controls.Primitives.Popup
@@ -921,6 +923,8 @@ P:Antd.Wpf.Controls.Anchor.ActiveIndex : System.Int32 [get]
 P:Antd.Wpf.Controls.Anchor.ScrollTarget : System.Windows.Controls.ScrollViewer [get;set]
 P:Antd.Wpf.Controls.AnchorLink.IsActive : System.Boolean [get]
 P:Antd.Wpf.Controls.AnchorLink.Target : System.Windows.FrameworkElement [get;set]
+P:Antd.Wpf.Controls.AntdApp.Current : Antd.Wpf.Controls.AntdApp [get]
+P:Antd.Wpf.Controls.AntdApp.Owner : System.Windows.Window [get;set]
 P:Antd.Wpf.Controls.AntdLocale.Current : Antd.Wpf.Controls.AntdStrings [get]
 P:Antd.Wpf.Controls.AntdMotion.Enabled : System.Boolean [get;set]
 P:Antd.Wpf.Controls.AntdStrings.AllFiles : System.String [get;set]
@@ -2542,6 +2546,7 @@ T:Antd.Wpf.Controls.Alert
 T:Antd.Wpf.Controls.AlertType
 T:Antd.Wpf.Controls.Anchor
 T:Antd.Wpf.Controls.AnchorLink
+T:Antd.Wpf.Controls.AntdApp
 T:Antd.Wpf.Controls.AntdAvatarShape
 T:Antd.Wpf.Controls.AntdFilterMode
 T:Antd.Wpf.Controls.AntdLocale

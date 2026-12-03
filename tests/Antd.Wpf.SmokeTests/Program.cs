@@ -149,6 +149,7 @@ namespace Antd.Wpf.SmokeTests
             CheckTreeLazyLoading();
             CheckClosableTabs();
             CheckHighContrastMapping();
+            CheckAntdAppContext();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -4880,6 +4881,37 @@ namespace Antd.Wpf.SmokeTests
                 dictionary.Contains("Antd.colorBgContainer") && dictionary.Contains("Antd.colorText"),
                 dictionary.Count.ToString());
             Check("dictionary marks itself light", Equals(dictionary["Antd.IsDark"], false), "false");
+        }
+
+        // ---------------------------------------------------------------- app context
+
+        private static void CheckAntdAppContext()
+        {
+            var first = new Window { Width = 260, Height = 160, ShowInTaskbar = false, WindowStyle = WindowStyle.None };
+            var second = new Window { Width = 260, Height = 160, ShowInTaskbar = false, WindowStyle = WindowStyle.None };
+            first.Show();
+            second.Show();
+            DoEvents();
+            Pump(120);
+
+            Check("no context resolves some visible window", Antd.Wpf.Controls.AntdApp.Current.ResolveOwner() != null,
+                "ok");
+
+            Antd.Wpf.Controls.AntdApp.Current.Owner = second;
+            Check("explicit owner wins", ReferenceEquals(Antd.Wpf.Controls.AntdApp.Current.ResolveOwner(), second),
+                "second");
+
+            var scope = Antd.Wpf.Controls.AntdApp.Current.Use(first);
+            Check("scope overrides the owner", ReferenceEquals(Antd.Wpf.Controls.AntdApp.Current.ResolveOwner(), first),
+                "first");
+
+            scope.Dispose();
+            Check("disposing restores the previous owner",
+                ReferenceEquals(Antd.Wpf.Controls.AntdApp.Current.Owner, second), "second");
+
+            Antd.Wpf.Controls.AntdApp.Current.Owner = null;
+            first.Close();
+            second.Close();
         }
 
         private static void DoEvents()
