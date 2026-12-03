@@ -15,6 +15,64 @@ namespace Antd.Wpf.Controls
             DefaultStyleKeyProperty.OverrideMetadata(typeof(Tree), new FrameworkPropertyMetadata(typeof(Tree)));
         }
 
+        // ---------------------------------------------------------------- lazy children
+
+        /// <summary>Called the first time a node with <c>HasUnloadedChildren</c> is expanded.</summary>
+        public System.Func<TreeItem, System.Threading.Tasks.Task<System.Collections.Generic.IEnumerable<TreeItem>>> LoadChildren { get; set; }
+
+        public Tree()
+        {
+            AddHandler(TreeViewItem.ExpandedEvent, new RoutedEventHandler(OnNodeExpanded), true);
+        }
+
+        private void OnNodeExpanded(object sender, RoutedEventArgs e)
+        {
+            var container = e.OriginalSource as TreeViewItem;
+            if (container == null) return;
+
+            StartLoading(container.DataContext as TreeItem);
+        }
+
+        /// <summary>Starts a fetch when the node asked for one and still has none.</summary>
+        public void StartLoading(TreeItem node)
+        {
+            if (node == null || LoadChildren == null) return;
+            if (node.IsLoaded || node.IsLoading) return;
+
+            // A node that already carries real children needs no fetch; only a placeholder qualifies.
+            foreach (TreeItem child in node.Children)
+            {
+                if (!child.IsPlaceholder) return;
+            }
+
+            node.IsLoading = true;
+
+            System.Threading.Tasks.Task<System.Collections.Generic.IEnumerable<TreeItem>> pending = LoadChildren(node);
+            if (pending == null)
+            {
+                node.IsLoading = false;
+                node.IsLoaded = true;
+                return;
+            }
+
+            pending.ContinueWith(delegate(System.Threading.Tasks.Task<System.Collections.Generic.IEnumerable<TreeItem>> task)
+            {
+                Dispatcher.BeginInvoke(new System.Action(delegate
+                {
+                    node.IsLoading = false;
+                    node.RemovePlaceholder();
+
+                    if (task.Status == System.Threading.Tasks.TaskStatus.RanToCompletion && task.Result != null)
+                    {
+                        foreach (TreeItem child in task.Result) node.Children.Add(child);
+                    }
+
+                    // Even an empty or failed load must stop the busy state.
+                    node.IsLoaded = true;
+                }));
+            });
+        }
+
         public static readonly DependencyProperty CheckableProperty = DependencyProperty.Register(
             "Checkable", typeof(bool), typeof(Tree),
             new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsMeasure));

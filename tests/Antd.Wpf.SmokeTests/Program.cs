@@ -145,6 +145,8 @@ namespace Antd.Wpf.SmokeTests
             CheckMonthPicker();
             CheckTableEditAndPaging();
             CheckPaginationExtras();
+            CheckTreeExpandEvent();
+            CheckTreeLazyLoading();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -4688,6 +4690,103 @@ namespace Antd.Wpf.SmokeTests
             }
 
             return null;
+        }
+
+        // ---------------------------------------------------------------- tree expand diagnostics
+
+        private static void CheckTreeExpandEvent()
+        {
+            var root = new Antd.Wpf.Controls.TreeItem("root");
+            var child = new Antd.Wpf.Controls.TreeItem("child");
+            root.Children.Add(child);
+
+            var tree = new Antd.Wpf.Controls.Tree { Width = 240 };
+            tree.Items.Add(root);
+
+            int fired = 0;
+            tree.AddHandler(System.Windows.Controls.TreeViewItem.ExpandedEvent,
+                new RoutedEventHandler(delegate { fired++; }), true);
+
+            var host = new Window
+            {
+                Width = 420, Height = 360, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new StackPanel { Children = { tree } }
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+            Pump(150);
+
+            var container = tree.ItemContainerGenerator.ContainerFromItem(root) as TreeViewItem;
+            Check("tree builds TreeViewItem containers", container != null,
+                container == null ? "missing" : container.GetType().Name);
+
+            if (container != null)
+            {
+                container.IsExpanded = true;
+                DoEvents();
+                Pump(200);
+                Check("expanding raises the routed Expanded event", fired == 1, fired.ToString());
+            }
+
+            host.Close();
+        }
+
+        // ---------------------------------------------------------------- tree lazy loading
+
+        private static void CheckTreeLazyLoading()
+        {
+            var root = new Antd.Wpf.Controls.TreeItem("root") { HasUnloadedChildren = true };
+            var tree = new Antd.Wpf.Controls.Tree { Width = 260 };
+            tree.Items.Add(root);
+
+            int loads = 0;
+            tree.LoadChildren = delegate(Antd.Wpf.Controls.TreeItem node)
+            {
+                loads++;
+                return System.Threading.Tasks.Task.Factory.StartNew(delegate
+                {
+                    System.Threading.Thread.Sleep(60);
+                    return (System.Collections.Generic.IEnumerable<Antd.Wpf.Controls.TreeItem>)new[]
+                    {
+                        new Antd.Wpf.Controls.TreeItem("child-1"),
+                        new Antd.Wpf.Controls.TreeItem("child-2")
+                    };
+                });
+            };
+
+            var host = new Window
+            {
+                Width = 480, Height = 420, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new StackPanel { Children = { tree } }
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+            Pump(120);
+
+            Check("lazy node shows a placeholder so it can be expanded",
+                root.Children.Count == 1, root.Children.Count.ToString());
+
+            var lazyContainer = tree.ItemContainerGenerator.ContainerFromItem(root) as TreeViewItem;
+            if (lazyContainer != null) lazyContainer.IsExpanded = true;
+            DoEvents();
+            Pump(600);
+
+            Check("expanding a lazy node calls the loader once", loads == 1, loads.ToString());
+            Check("loaded children replace the placeholder", root.Children.Count == 2,
+                root.Children.Count.ToString());
+            Check("node reports itself loaded", root.IsLoaded, root.IsLoaded.ToString());
+            Check("node is no longer busy", !root.IsLoading, root.IsLoading.ToString());
+
+            root.IsExpanded = false;
+            DoEvents();
+            root.IsExpanded = true;
+            DoEvents();
+            Pump(200);
+            Check("re-expanding does not load twice", loads == 1, loads.ToString());
+
+            host.Close();
         }
 
         private static void DoEvents()

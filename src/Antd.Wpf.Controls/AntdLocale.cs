@@ -25,6 +25,7 @@ namespace Antd.Wpf.Controls
             LoadMore = "Load more";
             JumpTo = "Go to";
             PageSuffix = "page";
+            Loading = "Loading...";
             UploadDone = "done";
             UploadFailed = "upload failed";
             UploadCancelled = "cancelled";
@@ -72,6 +73,9 @@ namespace Antd.Wpf.Controls
 
         /// <summary>Pagination suffix after the jump box.</summary>
         public string PageSuffix { get; set; }
+
+        /// <summary>Placeholder while a tree node fetches its children.</summary>
+        public string Loading { get; set; }
         public string UploadDone { get; set; }
         public string UploadFailed { get; set; }
         public string UploadCancelled { get; set; }
@@ -105,6 +109,7 @@ namespace Antd.Wpf.Controls
             strings.LoadMore = "加载更多";
             strings.JumpTo = "跳至";
             strings.PageSuffix = "页";
+            strings.Loading = "加载中…";
             strings.UploadDone = "已完成";
             strings.UploadFailed = "上传失败";
             strings.UploadCancelled = "已取消";
@@ -132,6 +137,7 @@ namespace Antd.Wpf.Controls
                 LoadMore = LoadMore,
                 JumpTo = JumpTo,
                 PageSuffix = PageSuffix,
+                Loading = Loading,
                 UploadDone = UploadDone,
                 UploadFailed = UploadFailed,
                 UploadCancelled = UploadCancelled,

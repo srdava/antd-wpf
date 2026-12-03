@@ -821,6 +821,7 @@ M:Antd.Wpf.Controls.Transfer.OnApplyTemplate() -> System.Void
 M:Antd.Wpf.Controls.TransferItem.ToString() -> System.String
 M:Antd.Wpf.Controls.Tree.ExpandAll(System.Boolean) -> System.Void
 M:Antd.Wpf.Controls.Tree.GetCheckedItems() -> System.Collections.Generic.IEnumerable<Antd.Wpf.Controls.TreeItem>
+M:Antd.Wpf.Controls.Tree.StartLoading(Antd.Wpf.Controls.TreeItem) -> System.Void
 M:Antd.Wpf.Controls.TreeSelect.OnApplyTemplate() -> System.Void
 M:Antd.Wpf.Controls.Upload.Cancel(Antd.Wpf.Controls.UploadFile) -> System.Void
 M:Antd.Wpf.Controls.Upload.CancelAll() -> System.Void
@@ -923,6 +924,7 @@ P:Antd.Wpf.Controls.AntdStrings.JumpTo : System.String [get;set]
 P:Antd.Wpf.Controls.AntdStrings.Last30Days : System.String [get;set]
 P:Antd.Wpf.Controls.AntdStrings.Last7Days : System.String [get;set]
 P:Antd.Wpf.Controls.AntdStrings.LoadMore : System.String [get;set]
+P:Antd.Wpf.Controls.AntdStrings.Loading : System.String [get;set]
 P:Antd.Wpf.Controls.AntdStrings.NoData : System.String [get;set]
 P:Antd.Wpf.Controls.AntdStrings.Ok : System.String [get;set]
 P:Antd.Wpf.Controls.AntdStrings.PageSuffix : System.String [get;set]
@@ -1442,14 +1444,19 @@ P:Antd.Wpf.Controls.TransferItem.Key : System.String [get;set]
 P:Antd.Wpf.Controls.TransferItem.Title : System.String [get;set]
 P:Antd.Wpf.Controls.TransferMoveButton.ToTarget : System.Boolean [get;set]
 P:Antd.Wpf.Controls.Tree.Checkable : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Tree.LoadChildren : System.Func<Antd.Wpf.Controls.TreeItem,System.Threading.Tasks.Task<System.Collections.Generic.IEnumerable<Antd.Wpf.Controls.TreeItem>>> [get;set]
 P:Antd.Wpf.Controls.Tree.ShowIcon : System.Boolean [get;set]
 P:Antd.Wpf.Controls.TreeItem.Children : System.Collections.ObjectModel.ObservableCollection<Antd.Wpf.Controls.TreeItem> [get]
 P:Antd.Wpf.Controls.TreeItem.HasChildren : System.Boolean [get]
+P:Antd.Wpf.Controls.TreeItem.HasUnloadedChildren : System.Boolean [get;set]
 P:Antd.Wpf.Controls.TreeItem.Header : System.Object [get;set]
 P:Antd.Wpf.Controls.TreeItem.Icon : System.Object [get;set]
 P:Antd.Wpf.Controls.TreeItem.IsChecked : System.Nullable<System.Boolean> [get;set]
 P:Antd.Wpf.Controls.TreeItem.IsEnabled : System.Boolean [get;set]
 P:Antd.Wpf.Controls.TreeItem.IsExpanded : System.Boolean [get;set]
+P:Antd.Wpf.Controls.TreeItem.IsLoaded : System.Boolean [get]
+P:Antd.Wpf.Controls.TreeItem.IsLoading : System.Boolean [get]
+P:Antd.Wpf.Controls.TreeItem.IsPlaceholder : System.Boolean [get]
 P:Antd.Wpf.Controls.TreeItem.Key : System.String [get;set]
 P:Antd.Wpf.Controls.TreeItem.Parent : Antd.Wpf.Controls.TreeItem [get]
 P:Antd.Wpf.Controls.TreeSelect.AllowClear : System.Boolean [get;set]

@@ -40,6 +40,72 @@ namespace Antd.Wpf.Controls
         /// <summary>Set by the collection so check cascades can walk upwards.</summary>
         public TreeItem Parent { get; internal set; }
 
+        private bool _isLoading;
+        private bool _isLoaded;
+        private bool _canLoad;
+        private TreeItem _placeholder;
+
+        /// <summary>True while <see cref="Tree.LoadChildren"/> is running.</summary>
+        public bool IsLoading
+        {
+            get { return _isLoading; }
+            internal set
+            {
+                if (_isLoading == value) return;
+                _isLoading = value;
+                Raise("IsLoading");
+            }
+        }
+
+        /// <summary>Children were fetched. Deliberately independent from <see cref="HasChildren"/>:</
+        /// a lazy node holds a placeholder child and must still report "not loaded".</summary>
+        public bool IsLoaded
+        {
+            get { return _isLoaded; }
+            internal set
+            {
+                if (_isLoaded == value) return;
+                _isLoaded = value;
+                Raise("IsLoaded");
+            }
+        }
+
+        /// <summary>Marks a node whose children only the host can fetch.</summary>
+        public bool HasUnloadedChildren
+        {
+            get { return _canLoad; }
+            set
+            {
+                if (_canLoad == value) return;
+                _canLoad = value;
+
+                // Without a child the expander never appears, so the user could never ask for the
+                // children. The placeholder keeps the caret visible until the real ones arrive.
+                if (value && Children.Count == 0)
+                {
+                    _placeholder = new TreeItem(Antd.Wpf.Controls.AntdLocale.Current.Loading) { IsPlaceholder = true };
+                    Children.Add(_placeholder);
+                }
+                else if (!value)
+                {
+                    RemovePlaceholder();
+                }
+
+                Raise("HasUnloadedChildren");
+            }
+        }
+
+        /// <summary>Placeholder row shown while children are being fetched.</summary>
+        public bool IsPlaceholder { get; private set; }
+
+        internal void RemovePlaceholder()
+        {
+            if (_placeholder == null) return;
+
+            Children.Remove(_placeholder);
+            _placeholder = null;
+        }
+
         public bool HasChildren
         {
             get { return Children.Count > 0; }
