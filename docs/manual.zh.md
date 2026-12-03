@@ -612,6 +612,8 @@ Typography 的标题，1–5 级。
 |---|---|---|
 | `ItemGutter` | Double | 32 |
 
+事件：`TabClosed`, `TabClosing`
+
 ### 树形控件 `Tree`
 
 层级数据展示与选择，键盘可导航。

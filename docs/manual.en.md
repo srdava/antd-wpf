@@ -612,6 +612,8 @@ Horizontal tab strip, line or centred style.
 |---|---|---|
 | `ItemGutter` | Double | 32 |
 
+Events: `TabClosed`, `TabClosing`
+
 ### Tree `Tree`
 
 Hierarchical display and selection, keyboard navigable.

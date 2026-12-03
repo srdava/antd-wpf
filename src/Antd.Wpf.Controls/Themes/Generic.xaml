@@ -3080,11 +3080,20 @@
                     <Grid Background="Transparent">
                         <Border Padding="{TemplateBinding Padding}">
                             <!-- Header, not Content: the content belongs to the panel host. -->
-                            <ContentPresenter x:Name="Label"
-                                              ContentSource="Header"
-                                              VerticalAlignment="Center"
-                                              TextElement.Foreground="{TemplateBinding Foreground}"
-                                              TextElement.FontSize="{TemplateBinding FontSize}" />
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <ContentPresenter x:Name="Label"
+                                                  ContentSource="Header"
+                                                  VerticalAlignment="Center"
+                                                  TextElement.Foreground="{TemplateBinding Foreground}"
+                                                  TextElement.FontSize="{TemplateBinding FontSize}" />
+                                <Button x:Name="PART_Close" Width="14" Height="14" Margin="8,0,0,0" Padding="0"
+                                        Background="Transparent" BorderThickness="0" Focusable="False"
+                                        Cursor="Hand" Visibility="Collapsed">
+                                    <Path Data="M1,1 L9,9 M9,1 L1,9" Stretch="None" StrokeThickness="1.2"
+                                          Stroke="{DynamicResource Antd.colorTextTertiary}"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Button>
+                            </StackPanel>
                         </Border>
                         <Border x:Name="Ink"
                                 Height="2"
@@ -3093,6 +3102,10 @@
                                 Visibility="Collapsed" />
                     </Grid>
                     <ControlTemplate.Triggers>
+                        <Trigger Property="Closable" Value="True">
+                            <Setter TargetName="PART_Close" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        
                         <Trigger Property="IsSelected" Value="True">
                             <Setter Property="Foreground" Value="{DynamicResource Antd.colorPrimary}" />
                             <Setter TargetName="Ink" Property="Visibility" Value="Visible" />

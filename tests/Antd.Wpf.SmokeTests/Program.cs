@@ -147,6 +147,7 @@ namespace Antd.Wpf.SmokeTests
             CheckPaginationExtras();
             CheckTreeExpandEvent();
             CheckTreeLazyLoading();
+            CheckClosableTabs();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -4785,6 +4786,67 @@ namespace Antd.Wpf.SmokeTests
             DoEvents();
             Pump(200);
             Check("re-expanding does not load twice", loads == 1, loads.ToString());
+
+            host.Close();
+        }
+
+        // ---------------------------------------------------------------- closable tabs
+
+        private static void CheckClosableTabs()
+        {
+            var tabs = new Antd.Wpf.Controls.Tabs { Width = 420, Height = 200 };
+            var first = new Antd.Wpf.Controls.TabsItem { Header = "一", Content = "one", Closable = true };
+            var second = new Antd.Wpf.Controls.TabsItem { Header = "二", Content = "two", Closable = true };
+            tabs.Items.Add(first);
+            tabs.Items.Add(second);
+
+            int closing = 0;
+            int closed = 0;
+            bool cancelNext = true;
+
+            tabs.TabClosing += delegate(object s, Antd.Wpf.Controls.TabsItemClosingEventArgs e)
+            {
+                closing++;
+                if (cancelNext) e.Cancel = true;
+            };
+
+            tabs.TabClosed += delegate { closed++; };
+
+            var host = new Window
+            {
+                Width = 620, Height = 320, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new Grid { Children = { tabs } }
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+            Pump(150);
+
+            first.ApplyTemplate();
+            var close = first.Template.FindName("PART_Close", first) as System.Windows.Controls.Button;
+            Check("closable tab draws a close button", close != null, close == null ? "missing" : "ok");
+            Check("close button is visible when closable",
+                close != null && close.Visibility == Visibility.Visible,
+                close == null ? "missing" : close.Visibility.ToString());
+
+            if (close != null)
+            {
+                close.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                DoEvents();
+                Pump(100);
+
+                Check("closing asks first", closing == 1, closing.ToString());
+                Check("cancelled close keeps the tab", tabs.Items.Count == 2, tabs.Items.Count.ToString());
+                Check("cancelled close reports nothing closed", closed == 0, closed.ToString());
+
+                cancelNext = false;
+                close.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                DoEvents();
+                Pump(100);
+
+                Check("confirmed close removes the tab", tabs.Items.Count == 1, tabs.Items.Count.ToString());
+                Check("confirmed close reports the removal", closed == 1, closed.ToString());
+            }
 
             host.Close();
         }

@@ -24,6 +24,34 @@ namespace Antd.Wpf.Controls
             UpdateVisualState();
         }
 
+        // ---------------------------------------------------------------- closing
+
+        /// <summary>Raised before a tab is removed; set <c>Cancel</c> to keep it.</summary>
+        public event System.EventHandler<TabsItemClosingEventArgs> TabClosing;
+
+        /// <summary>Raised after the item has been removed from <see cref="Items"/>.</summary>
+        public event System.EventHandler<TabsItemEventArgs> TabClosed;
+
+        internal void RequestClose(TabsItem item)
+        {
+            if (item == null) return;
+
+            var closing = new TabsItemClosingEventArgs(item);
+            System.EventHandler<TabsItemClosingEventArgs> closingHandler = TabClosing;
+            if (closingHandler != null)
+            {
+                closingHandler(this, closing);
+                if (closing.Cancel) return;
+            }
+
+            // The container may be generated from Items (bound) or be the item itself (authored).
+            if (ReferenceEquals(item.Parent, this)) Items.Remove(item);
+            else if (item.Content != null) Items.Remove(item.Content);
+
+            System.EventHandler<TabsItemEventArgs> closedHandler = TabClosed;
+            if (closedHandler != null) closedHandler(this, new TabsItemEventArgs(item));
+        }
+
         public static readonly DependencyProperty ItemGutterProperty = DependencyProperty.Register(
             "ItemGutter", typeof(double), typeof(Tabs), new FrameworkPropertyMetadata(32.0));
 
@@ -50,6 +78,35 @@ namespace Antd.Wpf.Controls
     /// </summary>
     public class TabsItem : TabItem
     {
+        public static readonly DependencyProperty ClosableProperty = DependencyProperty.Register(
+            "Closable", typeof(bool), typeof(TabsItem), new FrameworkPropertyMetadata(false));
+
+        /// <summary>Shows a close button on this tab.</summary>
+        public bool Closable
+        {
+            get { return (bool)GetValue(ClosableProperty); }
+            set { SetValue(ClosableProperty, value); }
+        }
+
+        public override void OnApplyTemplate()
+        {
+            base.OnApplyTemplate();
+
+            var close = GetTemplateChild("PART_Close") as System.Windows.Controls.Button;
+            if (close == null) return;
+
+            close.Click -= OnCloseClick;
+            close.Click += OnCloseClick;
+        }
+
+        private void OnCloseClick(object sender, RoutedEventArgs e)
+        {
+            e.Handled = true;
+
+            var tabs = ItemsControl.ItemsControlFromItemContainer(this) as Tabs;
+            if (tabs != null) tabs.RequestClose(this);
+        }
+
         static TabsItem()
         {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(TabsItem), new FrameworkPropertyMetadata(typeof(TabsItem)));

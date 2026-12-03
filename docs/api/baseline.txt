@@ -16,6 +16,8 @@ E:Antd.Wpf.Controls.SelectBase.SearchTextChanged
 E:Antd.Wpf.Controls.SelectCore.SelectionChanged
 E:Antd.Wpf.Controls.SelectItemCollection.CollectionChanged
 E:Antd.Wpf.Controls.Table.CellEditCommitted
+E:Antd.Wpf.Controls.Tabs.TabClosed
+E:Antd.Wpf.Controls.Tabs.TabClosing
 E:Antd.Wpf.Controls.Tag.Closed
 E:Antd.Wpf.Controls.Tour.Finished
 E:Antd.Wpf.Controls.Transfer.Changed
@@ -577,6 +579,7 @@ F:Antd.Wpf.Controls.Table.TreeChildrenPathProperty : System.Windows.DependencyPr
 F:Antd.Wpf.Controls.Table.TreeIndentProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Table.TreeTextPathProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Tabs.ItemGutterProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.TabsItem.ClosableProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Tag.BorderedProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Tag.ClosableProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Tag.ColorProperty : System.Windows.DependencyProperty
@@ -799,6 +802,7 @@ M:Antd.Wpf.Controls.Table.CollapseAllNodes() -> System.Void
 M:Antd.Wpf.Controls.Table.ExpandAllNodes() -> System.Void
 M:Antd.Wpf.Controls.Table.ToggleNode(System.Object) -> System.Void
 M:Antd.Wpf.Controls.Tabs.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.TabsItem.OnApplyTemplate() -> System.Void
 M:Antd.Wpf.Controls.Tag.OnApplyTemplate() -> System.Void
 M:Antd.Wpf.Controls.Tag.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Text.UpdateVisualState() -> System.Void
@@ -1390,6 +1394,10 @@ P:Antd.Wpf.Controls.TableCellEditEventArgs.Column : System.Windows.Controls.Data
 P:Antd.Wpf.Controls.TableCellEditEventArgs.Item : System.Object [get]
 P:Antd.Wpf.Controls.TableCellEditEventArgs.Value : System.Object [get]
 P:Antd.Wpf.Controls.Tabs.ItemGutter : System.Double [get;set]
+P:Antd.Wpf.Controls.TabsItem.Closable : System.Boolean [get;set]
+P:Antd.Wpf.Controls.TabsItemClosingEventArgs.Cancel : System.Boolean [get;set]
+P:Antd.Wpf.Controls.TabsItemClosingEventArgs.Item : Antd.Wpf.Controls.TabsItem [get]
+P:Antd.Wpf.Controls.TabsItemEventArgs.Item : Antd.Wpf.Controls.TabsItem [get]
 P:Antd.Wpf.Controls.Tag.Bordered : System.Boolean [get;set]
 P:Antd.Wpf.Controls.Tag.Closable : System.Boolean [get;set]
 P:Antd.Wpf.Controls.Tag.Color : Antd.Wpf.Controls.AntdTagColor [get;set]
@@ -2647,6 +2655,8 @@ T:Antd.Wpf.Controls.Table
 T:Antd.Wpf.Controls.TableCellEditEventArgs
 T:Antd.Wpf.Controls.Tabs
 T:Antd.Wpf.Controls.TabsItem
+T:Antd.Wpf.Controls.TabsItemClosingEventArgs
+T:Antd.Wpf.Controls.TabsItemEventArgs
 T:Antd.Wpf.Controls.Tag
 T:Antd.Wpf.Controls.Text
 T:Antd.Wpf.Controls.TextType
@@ -2691,4 +2701,3 @@ T:Antd.Wpf.Tokens.PaletteGenerator
 T:Antd.Wpf.Tokens.SeedToken
 T:Antd.Wpf.Tokens.ThemeAlgorithm
 T:Antd.Wpf.Tokens.TokenBuilder
-T:XamlGeneratedNamespace.GeneratedInternalTypeHelper
