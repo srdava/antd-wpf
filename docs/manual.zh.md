@@ -574,6 +574,8 @@ Typography 的标题，1–5 级。
 |---|---|---|
 | `Current` | Int32 | 1 |
 | `PageSize` | Int32 | 10 |
+| `ShowQuickJumper` | Boolean | false |
+| `ShowSizeChanger` | Boolean | false |
 | `Total` | Int32 | 0 |
 
 事件：`PageChanged`

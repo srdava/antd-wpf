@@ -23,6 +23,8 @@ namespace Antd.Wpf.Controls
             Today = "Today";
             Uploading = "uploading";
             LoadMore = "Load more";
+            JumpTo = "Go to";
+            PageSuffix = "page";
             UploadDone = "done";
             UploadFailed = "upload failed";
             UploadCancelled = "cancelled";
@@ -64,6 +66,12 @@ namespace Antd.Wpf.Controls
 
         /// <summary>Paged dropdown footer.</summary>
         public string LoadMore { get; set; }
+
+        /// <summary>Pagination quick jump label.</summary>
+        public string JumpTo { get; set; }
+
+        /// <summary>Pagination suffix after the jump box.</summary>
+        public string PageSuffix { get; set; }
         public string UploadDone { get; set; }
         public string UploadFailed { get; set; }
         public string UploadCancelled { get; set; }
@@ -95,6 +103,8 @@ namespace Antd.Wpf.Controls
             strings.Today = "今天";
             strings.Uploading = "上传中";
             strings.LoadMore = "加载更多";
+            strings.JumpTo = "跳至";
+            strings.PageSuffix = "页";
             strings.UploadDone = "已完成";
             strings.UploadFailed = "上传失败";
             strings.UploadCancelled = "已取消";
@@ -120,6 +130,8 @@ namespace Antd.Wpf.Controls
                 Today = Today,
                 Uploading = Uploading,
                 LoadMore = LoadMore,
+                JumpTo = JumpTo,
+                PageSuffix = PageSuffix,
                 UploadDone = UploadDone,
                 UploadFailed = UploadFailed,
                 UploadCancelled = UploadCancelled,

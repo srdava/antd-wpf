@@ -574,6 +574,8 @@ Page numbers with prev/next and an ellipsis for long ranges.
 |---|---|---|
 | `Current` | Int32 | 1 |
 | `PageSize` | Int32 | 10 |
+| `ShowQuickJumper` | Boolean | false |
+| `ShowSizeChanger` | Boolean | false |
 | `Total` | Int32 | 0 |
 
 Events: `PageChanged`

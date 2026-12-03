@@ -73,6 +73,107 @@ namespace Antd.Wpf.Controls
         /// <summary>Raised when the user picks a page; <c>NewValue</c> is the one-based page.</summary>
         public event RoutedPropertyChangedEventHandler<int> PageChanged;
 
+        // ---------------------------------------------------------------- size changer + jumper
+
+        public static readonly DependencyProperty ShowSizeChangerProperty = DependencyProperty.Register(
+            "ShowSizeChanger", typeof(bool), typeof(Pagination),
+            new FrameworkPropertyMetadata(false, OnRangeChanged));
+
+        /// <summary>Shows the "rows per page" selector to the left of the page buttons.</summary>
+        public bool ShowSizeChanger
+        {
+            get { return (bool)GetValue(ShowSizeChangerProperty); }
+            set { SetValue(ShowSizeChangerProperty, value); }
+        }
+
+        public static readonly DependencyProperty ShowQuickJumperProperty = DependencyProperty.Register(
+            "ShowQuickJumper", typeof(bool), typeof(Pagination),
+            new FrameworkPropertyMetadata(false, OnRangeChanged));
+
+        /// <summary>Shows a "jump to page" box to the right of the page buttons.</summary>
+        public bool ShowQuickJumper
+        {
+            get { return (bool)GetValue(ShowQuickJumperProperty); }
+            set { SetValue(ShowQuickJumperProperty, value); }
+        }
+
+        private int[] _sizes = { 10, 20, 50, 100 };
+
+        private void AddSizeChanger()
+        {
+            if (_host == null) return;
+
+            var box = new ComboBox
+            {
+                Name = "PART_SizeChanger",
+                Width = 88,
+                Margin = new Thickness(0, 0, 8, 0),
+                VerticalAlignment = VerticalAlignment.Center
+            };
+
+            foreach (int size in _sizes) box.Items.Add(size);
+            box.SelectedItem = PageSize;
+
+            if (box.SelectedItem == null)
+            {
+                box.Items.Add(PageSize);
+                box.SelectedItem = PageSize;
+            }
+
+            box.SelectionChanged += delegate
+            {
+                if (box.SelectedItem == null) return;
+                int size = (int)box.SelectedItem;
+                if (size == PageSize) return;
+
+                SetCurrentValue(PageSizeProperty, size);
+                SetCurrentValue(CurrentProperty, 1);
+            };
+
+            _host.Children.Insert(0, box);
+        }
+
+        private void AddQuickJumper()
+        {
+            if (_host == null) return;
+
+            var panel = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(8, 0, 0, 0)
+            };
+
+            panel.Children.Add(new TextBlock
+            {
+                Text = AntdLocale.Current.JumpTo,
+                VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(0, 0, 6, 0)
+            });
+
+            var input = new TextBox { Name = "PART_QuickJumper", Width = 44, VerticalContentAlignment = VerticalAlignment.Center };
+            input.KeyDown += delegate(object sender, System.Windows.Input.KeyEventArgs e)
+            {
+                if (e.Key != System.Windows.Input.Key.Enter) return;
+
+                int page;
+                if (int.TryParse(input.Text, out page)) GoTo(page);
+
+                e.Handled = true;
+            };
+
+            input.LostFocus += delegate
+            {
+                int page;
+                if (int.TryParse(input.Text, out page)) GoTo(page);
+            };
+
+            panel.Children.Add(input);
+            panel.Children.Add(new TextBlock { Text = AntdLocale.Current.PageSuffix, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 0, 0) });
+
+            _host.Children.Add(panel);
+        }
+
         public override void OnApplyTemplate()
         {
             base.OnApplyTemplate();
@@ -143,6 +244,9 @@ namespace Antd.Wpf.Controls
             }
 
             _host.Children.Add(CreateButton("\u203A", current + 1, current >= pages, false));
+
+            if (ShowSizeChanger) AddSizeChanger();
+            if (ShowQuickJumper) AddQuickJumper();
         }
 
         private PaginationPageButton CreateButton(string text, int page, bool disabled, bool active)

@@ -144,6 +144,7 @@ namespace Antd.Wpf.SmokeTests
             CheckThemeScope();
             CheckMonthPicker();
             CheckTableEditAndPaging();
+            CheckPaginationExtras();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -4621,6 +4622,72 @@ namespace Antd.Wpf.SmokeTests
         private sealed class Row
         {
             public string Name { get; set; }
+        }
+
+        // ---------------------------------------------------------------- pagination extras
+
+        private static void CheckPaginationExtras()
+        {
+            var pager = new Antd.Wpf.Controls.Pagination
+            {
+                Total = 200,
+                PageSize = 10,
+                ShowSizeChanger = true,
+                ShowQuickJumper = true
+            };
+
+            var host = new Window
+            {
+                Width = 760, Height = 220, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new StackPanel { Children = { pager }, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+            Pump(150);
+
+            var sizeBox = FindByName<ComboBox>(pager, "PART_SizeChanger");
+            var jumpBox = FindByName<TextBox>(pager, "PART_QuickJumper");
+
+            Check("pager shows the size changer", sizeBox != null, sizeBox == null ? "missing" : "ok");
+            Check("pager shows the quick jumper", jumpBox != null, jumpBox == null ? "missing" : "ok");
+
+            if (sizeBox != null)
+            {
+                Check("size changer starts from the current page size", Equals(sizeBox.SelectedItem, 10),
+                    "" + sizeBox.SelectedItem);
+
+                sizeBox.SelectedItem = 50;
+                DoEvents();
+                Pump(150);
+
+                Check("changing the size updates the control", pager.PageSize == 50, pager.PageSize.ToString());
+                Check("changing the size goes back to page one", pager.Current == 1, pager.Current.ToString());
+                Check("page count follows the new size", pager.PageCount == 4, pager.PageCount.ToString());
+            }
+
+            if (jumpBox != null)
+            {
+                jumpBox.Text = "3";
+                Pump(50);
+                jumpBox.RaiseEvent(new RoutedEventArgs(UIElement.LostFocusEvent));
+                DoEvents();
+                Pump(150);
+
+                Check("quick jump moves to the typed page", pager.Current == 3, pager.Current.ToString());
+            }
+
+            host.Close();
+        }
+
+        private static T FindByName<T>(DependencyObject root, string name) where T : FrameworkElement
+        {
+            foreach (T child in FindVisualChildren<T>(root))
+            {
+                if (child.Name == name) return child;
+            }
+
+            return null;
         }
 
         private static void DoEvents()

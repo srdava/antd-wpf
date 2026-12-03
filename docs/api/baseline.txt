@@ -418,6 +418,8 @@ F:Antd.Wpf.Controls.OverlayBase.PlacementProperty : System.Windows.DependencyPro
 F:Antd.Wpf.Controls.OverlayBase.TriggerProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Pagination.CurrentProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Pagination.PageSizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Pagination.ShowQuickJumperProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Pagination.ShowSizeChangerProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Pagination.TotalProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.PaginationPageButton.IsActiveProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.PaginationPageButton.IsEllipsisProperty : System.Windows.DependencyProperty
@@ -917,11 +919,13 @@ P:Antd.Wpf.Controls.AntdStrings.Cancel : System.String [get;set]
 P:Antd.Wpf.Controls.AntdStrings.Close : System.String [get;set]
 P:Antd.Wpf.Controls.AntdStrings.Collapse : System.String [get;set]
 P:Antd.Wpf.Controls.AntdStrings.Expand : System.String [get;set]
+P:Antd.Wpf.Controls.AntdStrings.JumpTo : System.String [get;set]
 P:Antd.Wpf.Controls.AntdStrings.Last30Days : System.String [get;set]
 P:Antd.Wpf.Controls.AntdStrings.Last7Days : System.String [get;set]
 P:Antd.Wpf.Controls.AntdStrings.LoadMore : System.String [get;set]
 P:Antd.Wpf.Controls.AntdStrings.NoData : System.String [get;set]
 P:Antd.Wpf.Controls.AntdStrings.Ok : System.String [get;set]
+P:Antd.Wpf.Controls.AntdStrings.PageSuffix : System.String [get;set]
 P:Antd.Wpf.Controls.AntdStrings.Remove : System.String [get;set]
 P:Antd.Wpf.Controls.AntdStrings.RequiredField : System.String [get;set]
 P:Antd.Wpf.Controls.AntdStrings.Search : System.String [get;set]
@@ -1218,6 +1222,8 @@ P:Antd.Wpf.Controls.OverlayBase.Trigger : Antd.Wpf.Controls.AntdTrigger [get;set
 P:Antd.Wpf.Controls.Pagination.Current : System.Int32 [get;set]
 P:Antd.Wpf.Controls.Pagination.PageCount : System.Int32 [get]
 P:Antd.Wpf.Controls.Pagination.PageSize : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Pagination.ShowQuickJumper : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Pagination.ShowSizeChanger : System.Boolean [get;set]
 P:Antd.Wpf.Controls.Pagination.Total : System.Int32 [get;set]
 P:Antd.Wpf.Controls.PaginationPageButton.IsActive : System.Boolean [get;set]
 P:Antd.Wpf.Controls.PaginationPageButton.IsEllipsis : System.Boolean [get;set]
