@@ -143,6 +143,7 @@ namespace Antd.Wpf.SmokeTests
             CheckSelectListKeyboard();
             CheckThemeScope();
             CheckMonthPicker();
+            CheckTableEditAndPaging();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -4557,6 +4558,69 @@ namespace Antd.Wpf.SmokeTests
                 calendar == null ? "missing" : calendar.Visibility.ToString());
 
             host.Close();
+        }
+
+        // ---------------------------------------------------------------- table edit + paging
+
+        private static void CheckTableEditAndPaging()
+        {
+            var rows = new System.Collections.ObjectModel.ObservableCollection<Row>();
+            for (int i = 0; i < 25; i++) rows.Add(new Row { Name = "row" + i });
+
+            var table = new Antd.Wpf.Controls.Table { Width = 420, Height = 300, ItemsSource = rows };
+            table.Columns.Add(new DataGridTextColumn
+            {
+                Header = "Name",
+                Binding = new System.Windows.Data.Binding("Name")
+            });
+
+            var host = new Window
+            {
+                Width = 620, Height = 420, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new Grid { Children = { table } }
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+            Pump(150);
+
+            Check("table is read-only by default", table.IsReadOnly, table.IsReadOnly.ToString());
+
+            int commits = 0;
+            table.CellEditCommitted += delegate { commits++; };
+
+            table.IsEditable = true;
+            DoEvents();
+            Check("editable table allows edits", !table.IsReadOnly, table.IsReadOnly.ToString());
+
+            table.IsEditable = false;
+            DoEvents();
+            Check("turning editing off restores read-only", table.IsReadOnly, table.IsReadOnly.ToString());
+            Check("edit event is wired without firing", commits == 0, commits.ToString());
+
+            table.PageSize = 10;
+            DoEvents();
+            Pump(300);
+            DoEvents();
+            Check("first page holds ten rows", table.Items.Count == 10, table.Items.Count.ToString());
+
+            table.PageIndex = 3;
+            DoEvents();
+            Pump(100);
+            Check("last page holds the remainder", table.Items.Count == 5, table.Items.Count.ToString());
+
+            table.PageIndex = 1;
+            table.PageSize = 0;
+            DoEvents();
+            Pump(100);
+            Check("disabling paging restores every row", table.Items.Count == 25, table.Items.Count.ToString());
+
+            host.Close();
+        }
+
+        private sealed class Row
+        {
+            public string Name { get; set; }
         }
 
         private static void DoEvents()

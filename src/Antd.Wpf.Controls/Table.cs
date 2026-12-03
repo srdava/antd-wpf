@@ -57,6 +57,121 @@ namespace Antd.Wpf.Controls
             }
             _localizedEmpty = text;
         }
+        // ---------------------------------------------------------------- editing
+
+        // ---------------------------------------------------------------- paging
+
+        public static readonly DependencyProperty PageSizeProperty = DependencyProperty.Register(
+            "PageSize", typeof(int), typeof(Table),
+            new FrameworkPropertyMetadata(0, OnPagingChanged));
+
+        /// <summary>Rows per page; zero disables paging. Pair with the Pagination control.</summary>
+        public int PageSize
+        {
+            get { return (int)GetValue(PageSizeProperty); }
+            set { SetValue(PageSizeProperty, value); }
+        }
+
+        public static readonly DependencyProperty PageIndexProperty = DependencyProperty.Register(
+            "PageIndex", typeof(int), typeof(Table),
+            new FrameworkPropertyMetadata(1, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnPagingChanged));
+
+        /// <summary>One-based page currently shown.</summary>
+        public int PageIndex
+        {
+            get { return (int)GetValue(PageIndexProperty); }
+            set { SetValue(PageIndexProperty, value); }
+        }
+
+        private static void OnPagingChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            ((Table)d).ApplyPaging();
+        }
+
+        /// <summary>
+        /// Paging is a filter on the default view, so the host keeps one ItemsSource and just moves
+        /// <see cref="PageIndex"/>. Kept out of the template on purpose: a DataGrid has nowhere to
+        /// host a footer, and the Pagination control already exists.
+        /// </summary>
+        internal void ApplyPaging()
+        {
+            System.ComponentModel.ICollectionView view = ItemsSource == null
+                ? null
+                : System.Windows.Data.CollectionViewSource.GetDefaultView(ItemsSource);
+
+            if (view == null) return;
+
+            int size = PageSize;
+            if (size <= 0)
+            {
+                view.Filter = null;
+                view.Refresh();
+                return;
+            }
+
+            int page = PageIndex < 1 ? 1 : PageIndex;
+            int skip = (page - 1) * size;
+
+            // The predicate must be pure: a counter captured in a closure is called more than once
+            // per item by the view and silently shifted the window (page one came back empty).
+            var source = ItemsSource as System.Collections.IList;
+            if (source == null) return;
+
+            view.Filter = delegate(object item)
+            {
+                int index = source.IndexOf(item);
+                return index >= skip && index < skip + size;
+            };
+
+            view.Refresh();
+        }
+
+        public static readonly DependencyProperty IsEditableProperty = DependencyProperty.Register(
+            "IsEditable", typeof(bool), typeof(Table),
+            new FrameworkPropertyMetadata(false, OnIsEditableChanged));
+
+        /// <summary>
+        /// Turns cell editing on. The table stays read-only by default; when enabled, double click or
+        /// F2 starts an edit and <see cref="CellEditCommitted"/> reports the value to the host.
+        /// </summary>
+        public bool IsEditable
+        {
+            get { return (bool)GetValue(IsEditableProperty); }
+            set { SetValue(IsEditableProperty, value); }
+        }
+
+        private static void OnIsEditableChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            var table = (Table)d;
+            table.IsReadOnly = !(bool)e.NewValue;
+
+            if ((bool)e.NewValue) table.CellEditEnding += table.OnCellEditEndingInternal;
+            else table.CellEditEnding -= table.OnCellEditEndingInternal;
+        }
+
+        private void OnCellEditEndingInternal(object sender, DataGridCellEditEndingEventArgs e)
+        {
+            if (e.EditAction != DataGridEditAction.Commit) return;
+
+            object item = e.Row == null ? null : e.Row.Item;
+            object value = null;
+
+            var box = e.EditingElement as System.Windows.Controls.TextBox;
+            if (box != null) value = box.Text;
+
+            var element = e.EditingElement as FrameworkElement;
+            if (value == null && element != null) value = element.DataContext;
+
+            EventHandler<TableCellEditEventArgs> handler = CellEditCommitted;
+            if (handler != null)
+            {
+                handler(this, new TableCellEditEventArgs(item, e.Column, value));
+            }
+        }
+
+        /// <summary>Raised after a cell edit is committed, before the binding pushes the value.</summary>
+        public event EventHandler<TableCellEditEventArgs> CellEditCommitted;
+
         public static readonly DependencyProperty ShowRowDetailsProperty = DependencyProperty.Register(
             "ShowRowDetails", typeof(bool), typeof(Table),
             new FrameworkPropertyMetadata(false, OnShowRowDetailsChanged));

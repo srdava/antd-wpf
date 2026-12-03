@@ -15,6 +15,7 @@ E:Antd.Wpf.Controls.SelectBase.LoadMoreRequested
 E:Antd.Wpf.Controls.SelectBase.SearchTextChanged
 E:Antd.Wpf.Controls.SelectCore.SelectionChanged
 E:Antd.Wpf.Controls.SelectItemCollection.CollectionChanged
+E:Antd.Wpf.Controls.Table.CellEditCommitted
 E:Antd.Wpf.Controls.Tag.Closed
 E:Antd.Wpf.Controls.Tour.Finished
 E:Antd.Wpf.Controls.Transfer.Changed
@@ -566,6 +567,9 @@ F:Antd.Wpf.Controls.Switch.UncheckedTextProperty : System.Windows.DependencyProp
 F:Antd.Wpf.Controls.Table.BorderedProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Table.EmptyTextProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Table.HasRowsProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Table.IsEditableProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Table.PageIndexProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Table.PageSizeProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Table.ShowRowDetailsProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Table.TreeChildrenPathProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Table.TreeIndentProperty : System.Windows.DependencyProperty
@@ -1367,10 +1371,16 @@ P:Antd.Wpf.Controls.SystemTheme.IsDarkMode : System.Boolean [get]
 P:Antd.Wpf.Controls.Table.Bordered : System.Boolean [get;set]
 P:Antd.Wpf.Controls.Table.EmptyText : System.String [get;set]
 P:Antd.Wpf.Controls.Table.HasRows : System.Boolean [get]
+P:Antd.Wpf.Controls.Table.IsEditable : System.Boolean [get;set]
+P:Antd.Wpf.Controls.Table.PageIndex : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Table.PageSize : System.Int32 [get;set]
 P:Antd.Wpf.Controls.Table.ShowRowDetails : System.Boolean [get;set]
 P:Antd.Wpf.Controls.Table.TreeChildrenPath : System.String [get;set]
 P:Antd.Wpf.Controls.Table.TreeIndent : System.Double [get;set]
 P:Antd.Wpf.Controls.Table.TreeTextPath : System.String [get;set]
+P:Antd.Wpf.Controls.TableCellEditEventArgs.Column : System.Windows.Controls.DataGridColumn [get]
+P:Antd.Wpf.Controls.TableCellEditEventArgs.Item : System.Object [get]
+P:Antd.Wpf.Controls.TableCellEditEventArgs.Value : System.Object [get]
 P:Antd.Wpf.Controls.Tabs.ItemGutter : System.Double [get;set]
 P:Antd.Wpf.Controls.Tag.Bordered : System.Boolean [get;set]
 P:Antd.Wpf.Controls.Tag.Closable : System.Boolean [get;set]
@@ -2621,6 +2631,7 @@ T:Antd.Wpf.Controls.StepsStatus
 T:Antd.Wpf.Controls.Switch
 T:Antd.Wpf.Controls.SystemTheme
 T:Antd.Wpf.Controls.Table
+T:Antd.Wpf.Controls.TableCellEditEventArgs
 T:Antd.Wpf.Controls.Tabs
 T:Antd.Wpf.Controls.TabsItem
 T:Antd.Wpf.Controls.Tag

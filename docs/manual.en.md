@@ -1205,10 +1205,15 @@ DataGrid-derived grid: sorting, frozen columns, expandable rows and tree rows.
 | `Bordered` | Boolean | true |
 | `EmptyText` | String | null |
 | `HasRows` | Boolean | false |
+| `IsEditable` | Boolean | false |
+| `PageIndex` | Int32 | 1 |
+| `PageSize` | Int32 | 0 |
 | `ShowRowDetails` | Boolean | false |
 | `TreeChildrenPath` | String | null |
 | `TreeIndent` | Double | 16 |
 | `TreeTextPath` | String | null |
+
+Events: `CellEditCommitted`
 
 ### Tag `Tag`
 
