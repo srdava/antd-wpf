@@ -836,6 +836,10 @@ M:Antd.Wpf.Icons.AntdIcons.ByName(System.String) -> System.Windows.Media.Geometr
 M:Antd.Wpf.Theme.BrushSet.Contains(System.String) -> System.Boolean
 M:Antd.Wpf.Theme.ColorInterop.ToFrozenBrush(Antd.Wpf.Tokens.AntdColor) -> System.Windows.Media.SolidColorBrush
 M:Antd.Wpf.Theme.ColorInterop.ToMediaColor(Antd.Wpf.Tokens.AntdColor) -> System.Windows.Media.Color
+M:Antd.Wpf.Theme.HighContrastTheme.Apply(System.Windows.Application) -> System.Windows.ResourceDictionary
+M:Antd.Wpf.Theme.HighContrastTheme.Build() -> System.Windows.ResourceDictionary
+M:Antd.Wpf.Theme.HighContrastTheme.Map(System.String) -> System.Windows.Media.Brush
+M:Antd.Wpf.Theme.HighContrastTheme.Remove(System.Windows.Application, System.Windows.ResourceDictionary) -> System.Void
 M:Antd.Wpf.Theme.Markup.BrushExtension.ProvideValue(System.IServiceProvider) -> System.Object
 M:Antd.Wpf.Theme.Markup.CornerRadiusExtension.ProvideValue(System.IServiceProvider) -> System.Object
 M:Antd.Wpf.Theme.Markup.DoubleToCornerRadiusConverter.Convert(System.Object, System.Type, System.Object, System.Globalization.CultureInfo) -> System.Object
@@ -2349,6 +2353,7 @@ P:Antd.Wpf.Icons.AntdIcons.ZoomIn : System.Windows.Media.Geometry [get]
 P:Antd.Wpf.Icons.AntdIcons.ZoomOut : System.Windows.Media.Geometry [get]
 P:Antd.Wpf.Theme.BrushSet.Count : System.Int32 [get]
 P:Antd.Wpf.Theme.BrushSet.Item : System.Windows.Media.SolidColorBrush [get]
+P:Antd.Wpf.Theme.HighContrastTheme.IsActive : System.Boolean [get]
 P:Antd.Wpf.Theme.Markup.BrushExtension.Name : System.String [get;set]
 P:Antd.Wpf.Theme.Markup.CornerRadiusExtension.Token : System.String [get;set]
 P:Antd.Wpf.Theme.Markup.RatioConverter.Ratio : System.Double [get;set]
@@ -2683,6 +2688,7 @@ T:Antd.Wpf.Controls.Watermark
 T:Antd.Wpf.Icons.AntdIcons
 T:Antd.Wpf.Theme.BrushSet
 T:Antd.Wpf.Theme.ColorInterop
+T:Antd.Wpf.Theme.HighContrastTheme
 T:Antd.Wpf.Theme.Markup.BrushExtension
 T:Antd.Wpf.Theme.Markup.CornerRadiusExtension
 T:Antd.Wpf.Theme.Markup.DoubleToCornerRadiusConverter

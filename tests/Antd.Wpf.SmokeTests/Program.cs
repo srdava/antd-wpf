@@ -148,6 +148,7 @@ namespace Antd.Wpf.SmokeTests
             CheckTreeExpandEvent();
             CheckTreeLazyLoading();
             CheckClosableTabs();
+            CheckHighContrastMapping();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -4849,6 +4850,36 @@ namespace Antd.Wpf.SmokeTests
             }
 
             host.Close();
+        }
+
+        // ---------------------------------------------------------------- high contrast
+
+        private static void CheckHighContrastMapping()
+        {
+            Check("high contrast reads the system flag",
+                Antd.Wpf.Theme.HighContrastTheme.IsActive == System.Windows.SystemParameters.HighContrast,
+                Antd.Wpf.Theme.HighContrastTheme.IsActive.ToString());
+
+            Check("text maps to the system window text",
+                ReferenceEquals(Antd.Wpf.Theme.HighContrastTheme.Map("colorText"), System.Windows.SystemColors.WindowTextBrush),
+                "WindowText");
+
+            Check("primary maps to the system highlight",
+                ReferenceEquals(Antd.Wpf.Theme.HighContrastTheme.Map("colorPrimary"), System.Windows.SystemColors.HighlightBrush),
+                "Highlight");
+
+            Check("text on a solid fill maps to highlight text",
+                ReferenceEquals(Antd.Wpf.Theme.HighContrastTheme.Map("colorTextLightSolid"), System.Windows.SystemColors.HighlightTextBrush),
+                "HighlightText");
+
+            Check("unmapped tokens stay unmapped",
+                Antd.Wpf.Theme.HighContrastTheme.Map("colorNotAToken") == null, "null");
+
+            var dictionary = Antd.Wpf.Theme.HighContrastTheme.Build();
+            Check("dictionary publishes Antd.* keys",
+                dictionary.Contains("Antd.colorBgContainer") && dictionary.Contains("Antd.colorText"),
+                dictionary.Count.ToString());
+            Check("dictionary marks itself light", Equals(dictionary["Antd.IsDark"], false), "false");
         }
 
         private static void DoEvents()

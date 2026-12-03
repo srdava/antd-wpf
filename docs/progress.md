@@ -100,6 +100,12 @@ Table 的固定列与展开行、Form 的异步校验。下面是**仍然缺**�
 
 统计口径：**基础版本 69 / 71；完整能力的逐项校准尚未开始**，上表每关掉一行才加一。
 
+## 高对比度（v2）
+
+`HighContrastTheme.Map(tokenName)` 把控件实际使用的 token 映射到系统色（窗口底色/文字/高亮）。
+`HighContrastTheme.Apply(Application.Current)` 把映射字典并入应用资源；关闭高对比度时用 `Remove` 摘掉。
+映射表是显式列举的，不按名字猜——猜出来的配对经常不可读。
+
 ## 主题作用域（v2）
 
 `ThemeScope` 让子树使用另一套 token：`antd:ThemeScope Mode="Dark"`。
