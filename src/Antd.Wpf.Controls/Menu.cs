@@ -39,6 +39,37 @@ namespace Antd.Wpf.Controls
             UpdateVisualState();
         }
 
+        public static readonly DependencyProperty CollapsedProperty = DependencyProperty.Register(
+            "Collapsed", typeof(bool), typeof(Menu),
+            new FrameworkPropertyMetadata(false, OnCollapsedChanged));
+
+        /// <summary>Icon-only rail: labels and carets hide, nodes narrow to 64px.</summary>
+        public bool Collapsed
+        {
+            get { return (bool)GetValue(CollapsedProperty); }
+            set { SetValue(CollapsedProperty, value); }
+        }
+
+        private static void OnCollapsedChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            var menu = (Menu)d;
+            menu.ApplyCollapsed(menu.Items, (bool)e.NewValue);
+        }
+
+        private void ApplyCollapsed(System.Collections.IEnumerable nodes, bool collapsed)
+        {
+            if (nodes == null) return;
+
+            foreach (object candidate in nodes)
+            {
+                var node = candidate as MenuNode;
+                if (node == null) continue;
+
+                node.IsCollapsed = collapsed;
+                if (node.Items.Count > 0) ApplyCollapsed(node.Items, collapsed);
+            }
+        }
+
         public static readonly DependencyProperty ModeProperty = DependencyProperty.Register(
             "Mode", typeof(MenuMode), typeof(Menu),
             new FrameworkPropertyMetadata(MenuMode.Vertical, OnModeChanged));
@@ -77,6 +108,7 @@ namespace Antd.Wpf.Controls
         {
             base.OnItemsChanged(e);
             ApplyDepth();
+            if (Collapsed) ApplyCollapsed(Items, true);
         }
 
         public override void OnApplyTemplate()
@@ -151,6 +183,44 @@ namespace Antd.Wpf.Controls
         public void AddChild(MenuNode child)
         {
             Items.Add(child);
+        }
+
+        public static readonly DependencyProperty IconProperty = DependencyProperty.Register(
+            "Icon", typeof(object), typeof(MenuNode),
+            new FrameworkPropertyMetadata(null, OnIconChanged));
+
+        /// <summary>Glyph shown before the header; the only thing visible when collapsed.</summary>
+        public object Icon
+        {
+            get { return GetValue(IconProperty); }
+            set { SetValue(IconProperty, value); }
+        }
+
+        private static readonly DependencyPropertyKey HasIconKey = DependencyProperty.RegisterReadOnly(
+            "HasIcon", typeof(bool), typeof(MenuNode), new FrameworkPropertyMetadata(false));
+
+        public static readonly DependencyProperty HasIconProperty = HasIconKey.DependencyProperty;
+
+        public bool HasIcon
+        {
+            get { return (bool)GetValue(HasIconProperty); }
+            private set { SetValue(HasIconKey, value); }
+        }
+
+        private static void OnIconChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            var node = (MenuNode)d;
+            node.HasIcon = e.NewValue != null;
+        }
+
+        public static readonly DependencyProperty IsCollapsedProperty = DependencyProperty.Register(
+            "IsCollapsed", typeof(bool), typeof(MenuNode), new FrameworkPropertyMetadata(false));
+
+        /// <summary>Set by the owning <see cref="Menu"/>; hides the label and leaves the icon.</summary>
+        public bool IsCollapsed
+        {
+            get { return (bool)GetValue(IsCollapsedProperty); }
+            set { SetValue(IsCollapsedProperty, value); }
         }
 
         public static readonly DependencyProperty IsExpandedProperty = DependencyProperty.Register(

@@ -152,6 +152,7 @@ namespace Antd.Wpf.SmokeTests
             CheckAntdAppContext();
             CheckTableMultiSortPaging();
             CheckTablePageCoercion();
+            CheckMenuCollapse();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -5062,6 +5063,61 @@ namespace Antd.Wpf.SmokeTests
             Check("a single page forces page one", table.PageIndex == 1 && table.PageCount == 1,
                 table.PageIndex + "/" + table.PageCount);
             Check("all remaining rows are visible", table.Items.Count == 3, table.Items.Count.ToString());
+
+            host.Close();
+        }
+
+        // ---------------------------------------------------------------- collapsed menu
+
+        private static void CheckMenuCollapse()
+        {
+            var menu = new Antd.Wpf.Controls.Menu { Width = 200 };
+            var file = new Antd.Wpf.Controls.MenuNode { Header = "文件" };
+            file.Icon = new TextBlock { Text = "*" };
+            var edit = new Antd.Wpf.Controls.MenuNode { Header = "编辑" };
+            edit.Icon = new TextBlock { Text = "+" };
+
+            menu.Items.Add(file);
+            menu.Items.Add(edit);
+
+            var host = new Window
+            {
+                Width = 520, Height = 320, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new Grid { Children = { menu } }
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+            Pump(150);
+
+            Check("menu node reports an icon", file.HasIcon, file.HasIcon.ToString());
+            Check("menu starts expanded", !file.IsCollapsed, file.IsCollapsed.ToString());
+
+            menu.Collapsed = true;
+            DoEvents();
+            Pump(200);
+
+            Check("collapsing reaches every node", file.IsCollapsed && edit.IsCollapsed,
+                file.IsCollapsed + "/" + edit.IsCollapsed);
+
+            file.ApplyTemplate();
+            var label = file.Template.FindName("PART_Label", file) as FrameworkElement;
+            var icon = file.Template.FindName("PART_Icon", file) as FrameworkElement;
+
+            Check("collapsed node hides the label",
+                label != null && label.Visibility != Visibility.Visible,
+                label == null ? "missing" : label.Visibility.ToString());
+            Check("collapsed node still shows the icon",
+                icon != null && icon.Visibility == Visibility.Visible,
+                icon == null ? "missing" : icon.Visibility.ToString());
+
+            menu.Collapsed = false;
+            DoEvents();
+            Pump(200);
+
+            Check("expanding restores the label",
+                label != null && label.Visibility == Visibility.Visible,
+                label == null ? "missing" : label.Visibility.ToString());
 
             host.Close();
         }

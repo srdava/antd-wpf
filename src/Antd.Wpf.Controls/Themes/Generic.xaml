@@ -4130,11 +4130,19 @@
                                 Background="Transparent"
                                 Cursor="Hand">
                             <Grid>
-                                <ContentPresenter ContentSource="Header"
-                                                  VerticalAlignment="Center"
-                                                  TextElement.FontSize="{TemplateBinding FontSize}"
-                                                  TextElement.Foreground="{TemplateBinding Foreground}" />
-                                <Path Data="M0,0 L4,4 L0,8"
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <ContentPresenter x:Name="PART_Icon"
+                                                      Content="{TemplateBinding Icon}"
+                                                      VerticalAlignment="Center"
+                                                      Margin="0,0,8,0"
+                                                      Visibility="Collapsed" />
+                                    <ContentPresenter x:Name="PART_Label"
+                                                      ContentSource="Header"
+                                                      VerticalAlignment="Center"
+                                                      TextElement.FontSize="{TemplateBinding FontSize}"
+                                                      TextElement.Foreground="{TemplateBinding Foreground}" />
+                                </StackPanel>
+                                <Path x:Name="PART_Caret" Data="M0,0 L4,4 L0,8"
                                       Stretch="None"
                                       HorizontalAlignment="Right"
                                       VerticalAlignment="Center"
@@ -4167,6 +4175,15 @@
                         </Popup>
                     </Grid>
                     <ControlTemplate.Triggers>
+                        <Trigger Property="HasIcon" Value="True">
+                            <Setter TargetName="PART_Icon" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsCollapsed" Value="True">
+                            <Setter TargetName="PART_Label" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PART_Caret" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PART_Icon" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="Row" Property="Width" Value="64" />
+                        </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Row" Property="Background" Value="{DynamicResource Antd.colorFillTertiary}" />
                         </Trigger>
@@ -4194,10 +4211,18 @@
                                 Background="Transparent"
                                 Cursor="Hand">
                             <Grid>
-                                <ContentPresenter ContentSource="Header"
-                                                  VerticalAlignment="Center"
-                                                  TextElement.FontSize="{TemplateBinding FontSize}"
-                                                  TextElement.Foreground="{TemplateBinding Foreground}" />
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <ContentPresenter x:Name="PART_Icon"
+                                                      Content="{TemplateBinding Icon}"
+                                                      VerticalAlignment="Center"
+                                                      Margin="0,0,8,0"
+                                                      Visibility="Collapsed" />
+                                    <ContentPresenter x:Name="PART_Label"
+                                                      ContentSource="Header"
+                                                      VerticalAlignment="Center"
+                                                      TextElement.FontSize="{TemplateBinding FontSize}"
+                                                      TextElement.Foreground="{TemplateBinding Foreground}" />
+                                </StackPanel>
                                 <Path x:Name="Caret"
                                       Data="M0,0 L4,4 L0,8"
                                       Stretch="None"
@@ -4212,6 +4237,14 @@
                         <ItemsPresenter x:Name="Inline" />
                     </StackPanel>
                     <ControlTemplate.Triggers>
+                        <Trigger Property="HasIcon" Value="True">
+                            <Setter TargetName="PART_Icon" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsCollapsed" Value="True">
+                            <Setter TargetName="PART_Label" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PART_Icon" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="Row" Property="Width" Value="64" />
+                        </Trigger>
                         <Trigger Property="HasChildren" Value="True">
                             <Setter TargetName="Caret" Property="Visibility" Value="Visible" />
                         </Trigger>
