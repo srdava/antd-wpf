@@ -16,7 +16,7 @@ namespace Antd.Wpf.Icons
     /// Geometries are built on first access and cached: the full set is ~800 icons and
     /// parsing them all at type initialisation would cost startup time.
     /// </summary>
-    public static class AntdIcons
+    public static partial class AntdIcons
     {
         /// <summary>Side length of the normalised icon box.</summary>
         public const double BoxSize = 896;
@@ -1741,7 +1741,12 @@ namespace Antd.Wpf.Icons
             if (Cache.TryGetValue(name, out cached)) return cached;
 
             string data;
-            if (!Data.TryGetValue(name, out data)) return null;
+            if (!Data.TryGetValue(name, out data))
+            {
+                // Core pack does not carry it: ask the optional extended pack.
+                data = ExternalData(name);
+                if (string.IsNullOrEmpty(data)) return null;
+            }
 
             Geometry geometry = Create(data);
             Cache[name] = geometry;

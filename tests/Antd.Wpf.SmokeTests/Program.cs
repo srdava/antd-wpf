@@ -153,6 +153,7 @@ namespace Antd.Wpf.SmokeTests
             CheckTableMultiSortPaging();
             CheckTablePageCoercion();
             CheckMenuCollapse();
+            CheckIconPackSeam();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -5120,6 +5121,26 @@ namespace Antd.Wpf.SmokeTests
                 label == null ? "missing" : label.Visibility.ToString());
 
             host.Close();
+        }
+
+        // ---------------------------------------------------------------- icon pack seam
+
+        private static void CheckIconPackSeam()
+        {
+            var known = Antd.Wpf.Icons.AntdIcons.ByName("search");
+            Check("core pack still resolves built-in icons", known != null, known == null ? "missing" : "ok");
+
+            Check("unknown names return null before any pack registers",
+                Antd.Wpf.Icons.AntdIcons.ByName("no-such-icon") == null, "null");
+
+            Antd.Wpf.Icons.AntdIcons.RegisterExternal("demo-pack-icon", "M0,0 L10,0 L10,10 Z");
+            var external = Antd.Wpf.Icons.AntdIcons.ByName("demo-pack-icon");
+
+            Check("registered external icons resolve by name", external != null, external == null ? "missing" : "ok");
+            Check("external registration is visible", Antd.Wpf.Icons.AntdIcons.HasExternalPack,
+                Antd.Wpf.Icons.AntdIcons.HasExternalPack.ToString());
+            Check("built-in lookup is unaffected",
+                Antd.Wpf.Icons.AntdIcons.ByName("search") != null, "ok");
         }
 
         private static void DoEvents()
