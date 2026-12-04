@@ -81,3 +81,20 @@ dotnet run --project tools/docs-gen                # 文档站 + 中英手册
 dotnet run --project tools/api-baseline -- --check # 公开 API 基线
 dotnet run --project tools/changelog               # 更新 CHANGELOG.md
 ```
+
+## 跨控件只观察属性，不订阅事件
+
+需要"跟着另一个控件的某个状态变"时，用 `DpObserver.Watch`，不要订阅子控件的 `Changed` 事件。
+
+```csharp
+// 好：属性变化，模板换了也还在
+var watch = DpObserver.Watch(child, RangeBase.ValueProperty, UpdateThumb);
+
+// 差：事件订阅会随模板替换失效，还容易漏 unsubscribe
+child.ValueChanged += OnValueChanged;
+```
+
+原因有两条：事件订阅绑定在具体实例上，模板重建后会指向已丢弃的元素；而属性观察在值变化时触发，
+与视觉树无关。`DpObserver.Dispose()` 一定要调，通常在 `OnApplyTemplate` 开头释放上一次的订阅。
+
+适用于：宿主与模板子元素之间、控件与其数据对象之间。控件内部的自身状态变化仍用 `UpdateVisualState()`。

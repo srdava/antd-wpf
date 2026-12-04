@@ -135,3 +135,26 @@ var visible = select.VisibleCount;   // Items.Count 是源条数
 `Pagination.ShowSizeChanger/ShowQuickJumper`、`ThemeScope`、`HighContrastTheme`、`AntdApp`。
 
 完整说明见 `docs/release-notes-2.0.0.md`。
+## 附：Select 逐 API 对照表
+
+| 1.2.x | 2.0 | 备注 |
+|---|---|---|
+| `select.SelectionBoxItem` | `select.DisplayItem` | 只读，选中变化时更新；多选时为 null |
+| `select.SelectionBoxItemTemplate` | `select.DisplayTemplate` | |
+| `select.Items.Filter = p` | `select.Items.SetFilter(p)` | 过滤作用在视图上 |
+| `select.Items.Count`（期望过滤后变小） | `select.VisibleCount` | `Items.Count` 始终是源条数 |
+| `select.ItemsPanel` | — | 下拉由内部 `ListBox` 渲染，面板不可替换 |
+| `(ComboBox)select` | — | 不再继承 `ComboBox`，请直接使用 `Select` |
+| `ItemContainerStyle` 目标 `ComboBoxItem` | 目标 `ListBoxItem`（`Antd.Select.ListItem`） | 否则运行时抛异常 |
+| `select.IsDropDownOpen` | 同名保留 | 语义不变 |
+| `select.SelectedItem` / `SelectedIndex` | 同名保留 | `SelectedIndex` 现在按可见项解析 |
+| `select.SelectedValue` / `SelectedValuePath` | 同名保留 | |
+| `select.TextSearch.TextPath` | `select.DisplayMemberPath` | |
+
+### Table 分页对照
+
+| 1.2.x | 2.0 |
+|---|---|
+| 无分页 | `PageSize` / `PageIndex` / `PageCount` / `TotalCount`，配 `Pagination` 使用 |
+| 排序后页码与内容错位 | 已修复：分页窗口按排序结果计算 |
+| 删除行后表格空白 | 已修复：`PageIndex` 越界自动夹回 |

@@ -154,6 +154,7 @@ namespace Antd.Wpf.SmokeTests
             CheckTablePageCoercion();
             CheckMenuCollapse();
             CheckIconPackSeam();
+            CheckDpObserver();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -5141,6 +5142,39 @@ namespace Antd.Wpf.SmokeTests
                 Antd.Wpf.Icons.AntdIcons.HasExternalPack.ToString());
             Check("built-in lookup is unaffected",
                 Antd.Wpf.Icons.AntdIcons.ByName("search") != null, "ok");
+        }
+
+        // ---------------------------------------------------------------- dp observer
+
+        private static void CheckDpObserver()
+        {
+            var button = new Antd.Wpf.Controls.Button { Content = "ok" };
+            int fired = 0;
+
+            var subscription = Antd.Wpf.Controls.DpObserver.Watch(button, System.Windows.Controls.ContentControl.ContentProperty, delegate { fired++; });
+
+            button.SetCurrentValue(System.Windows.Controls.ContentControl.ContentProperty, "changed");
+            DoEvents();
+            Check("observing a property fires the callback", fired == 1, fired.ToString());
+
+            subscription.Dispose();
+            button.SetCurrentValue(System.Windows.Controls.ContentControl.ContentProperty, "again");
+            DoEvents();
+            Check("disposing stops the observation", fired == 1, fired.ToString());
+
+            // A property the type does not declare must not throw.
+            bool threw = false;
+            try
+            {
+                var foreign = Antd.Wpf.Controls.DpObserver.Watch(button, FrameworkElement.MarginProperty, delegate { });
+                foreign.Dispose();
+            }
+            catch (Exception)
+            {
+                threw = true;
+            }
+
+            Check("watching an inherited property is allowed", !threw, threw.ToString());
         }
 
         private static void DoEvents()
