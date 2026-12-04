@@ -719,6 +719,7 @@ M:Antd.Wpf.Controls.DialogBase.OnApplyTemplate() -> System.Void
 M:Antd.Wpf.Controls.DialogBase.Open() -> System.Void
 M:Antd.Wpf.Controls.DialogBase.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Divider.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.DpObserver.Watch(System.Windows.DependencyObject, System.Windows.DependencyProperty, System.Action) -> System.IDisposable
 M:Antd.Wpf.Controls.Dropdown.OnApplyTemplate() -> System.Void
 M:Antd.Wpf.Controls.Empty.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.FloatButton.UpdateVisualState() -> System.Void
@@ -839,6 +840,7 @@ M:Antd.Wpf.Controls.Upload.OnApplyTemplate() -> System.Void
 M:Antd.Wpf.Controls.Upload.RemoveFile(Antd.Wpf.Controls.UploadFile) -> System.Void
 M:Antd.Wpf.Controls.Upload.StartUpload() -> System.Threading.Tasks.Task
 M:Antd.Wpf.Icons.AntdIcons.ByName(System.String) -> System.Windows.Media.Geometry
+M:Antd.Wpf.Icons.AntdIcons.RegisterExternal(System.String, System.String) -> System.Void
 M:Antd.Wpf.Theme.BrushSet.Contains(System.String) -> System.Boolean
 M:Antd.Wpf.Theme.ColorInterop.ToFrozenBrush(Antd.Wpf.Tokens.AntdColor) -> System.Windows.Media.SolidColorBrush
 M:Antd.Wpf.Theme.ColorInterop.ToMediaColor(Antd.Wpf.Tokens.AntdColor) -> System.Windows.Media.Color
@@ -1792,6 +1794,7 @@ P:Antd.Wpf.Icons.AntdIcons.Experiment : System.Windows.Media.Geometry [get]
 P:Antd.Wpf.Icons.AntdIcons.ExperimentFilled : System.Windows.Media.Geometry [get]
 P:Antd.Wpf.Icons.AntdIcons.ExperimentTwoTone : System.Windows.Media.Geometry [get]
 P:Antd.Wpf.Icons.AntdIcons.Export : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.ExternalNames : System.Collections.Generic.IEnumerable<System.String> [get]
 P:Antd.Wpf.Icons.AntdIcons.Eye : System.Windows.Media.Geometry [get]
 P:Antd.Wpf.Icons.AntdIcons.EyeFilled : System.Windows.Media.Geometry [get]
 P:Antd.Wpf.Icons.AntdIcons.EyeInvisible : System.Windows.Media.Geometry [get]
@@ -1915,6 +1918,7 @@ P:Antd.Wpf.Icons.AntdIcons.GooglePlusSquareFilled : System.Windows.Media.Geometr
 P:Antd.Wpf.Icons.AntdIcons.GoogleSquareFilled : System.Windows.Media.Geometry [get]
 P:Antd.Wpf.Icons.AntdIcons.Group : System.Windows.Media.Geometry [get]
 P:Antd.Wpf.Icons.AntdIcons.HarmonyOS : System.Windows.Media.Geometry [get]
+P:Antd.Wpf.Icons.AntdIcons.HasExternalPack : System.Boolean [get]
 P:Antd.Wpf.Icons.AntdIcons.Hdd : System.Windows.Media.Geometry [get]
 P:Antd.Wpf.Icons.AntdIcons.HddFilled : System.Windows.Media.Geometry [get]
 P:Antd.Wpf.Icons.AntdIcons.HddTwoTone : System.Windows.Media.Geometry [get]
@@ -2603,6 +2607,7 @@ T:Antd.Wpf.Controls.DescriptionsPanel
 T:Antd.Wpf.Controls.DialogBase
 T:Antd.Wpf.Controls.Divider
 T:Antd.Wpf.Controls.DividerOrientation
+T:Antd.Wpf.Controls.DpObserver
 T:Antd.Wpf.Controls.Drawer
 T:Antd.Wpf.Controls.Dropdown
 T:Antd.Wpf.Controls.Empty
