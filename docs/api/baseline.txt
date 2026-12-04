@@ -721,6 +721,8 @@ M:Antd.Wpf.Controls.DialogBase.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Divider.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.DpObserver.Watch(System.Windows.DependencyObject, System.Windows.DependencyProperty, System.Action) -> System.IDisposable
 M:Antd.Wpf.Controls.Dropdown.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.DropdownOverlay.Attach(System.Windows.Controls.Primitives.Popup, System.Double) -> System.Void
+M:Antd.Wpf.Controls.DropdownOverlay.SyncPlacement(System.Windows.Controls.Primitives.Popup, System.Windows.FrameworkElement, Antd.Wpf.Controls.AntdPlacement, System.Double) -> Antd.Wpf.Controls.AntdPlacement
 M:Antd.Wpf.Controls.Empty.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.FloatButton.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Form.ResetErrors() -> System.Void
@@ -2610,6 +2612,7 @@ T:Antd.Wpf.Controls.DividerOrientation
 T:Antd.Wpf.Controls.DpObserver
 T:Antd.Wpf.Controls.Drawer
 T:Antd.Wpf.Controls.Dropdown
+T:Antd.Wpf.Controls.DropdownOverlay
 T:Antd.Wpf.Controls.Empty
 T:Antd.Wpf.Controls.Flex
 T:Antd.Wpf.Controls.FlexAlign

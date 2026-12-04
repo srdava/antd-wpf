@@ -155,6 +155,7 @@ namespace Antd.Wpf.SmokeTests
             CheckMenuCollapse();
             CheckIconPackSeam();
             CheckDpObserver();
+            CheckDropdownOverlay();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -5175,6 +5176,50 @@ namespace Antd.Wpf.SmokeTests
             }
 
             Check("watching an inherited property is allowed", !threw, threw.ToString());
+        }
+
+        // ---------------------------------------------------------------- dropdown overlay
+
+        private static void CheckDropdownOverlay()
+        {
+            var anchor = new Border { Width = 120, Height = 32, Background = System.Windows.Media.Brushes.Gray };
+            var panel = new Border { Width = 160, Height = 300 };
+
+            var host = new Window
+            {
+                Width = 420, Height = 240, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Left = 80, Top = 80,
+                Content = new Canvas { Children = { anchor } }
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+            Pump(120);
+
+            var popup = new System.Windows.Controls.Primitives.Popup { Child = panel, PlacementTarget = anchor };
+            Antd.Wpf.Controls.DropdownOverlay.Attach(popup, 256);
+
+            Check("attach makes the popup light-dismiss", !popup.StaysOpen, popup.StaysOpen.ToString());
+            Check("attach clamps the panel height", Math.Abs(panel.MaxHeight - 256) < 0.1,
+                panel.MaxHeight.ToString());
+
+            var applied = Antd.Wpf.Controls.DropdownOverlay.SyncPlacement(
+                popup, anchor, Antd.Wpf.Controls.AntdPlacement.Bottom, 300);
+            Check("plenty of room below keeps the panel underneath",
+                applied == Antd.Wpf.Controls.AntdPlacement.Bottom, applied.ToString());
+
+            // Move the anchor to the bottom of the work area: the panel must flip up.
+            host.Top = System.Windows.SystemParameters.WorkArea.Bottom - 200;
+            DoEvents();
+            Pump(120);
+
+            var flipped = Antd.Wpf.Controls.DropdownOverlay.SyncPlacement(
+                popup, anchor, Antd.Wpf.Controls.AntdPlacement.Bottom, 400);
+            Check("no room below flips the panel above",
+                flipped == Antd.Wpf.Controls.AntdPlacement.Top, flipped.ToString());
+
+            popup.IsOpen = false;
+            host.Close();
         }
 
         private static void DoEvents()
