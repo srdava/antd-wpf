@@ -4615,6 +4615,37 @@ namespace Antd.Wpf.SmokeTests
             Pump(100);
             Check("last page holds the remainder", table.Items.Count == 5, table.Items.Count.ToString());
 
+            // Sorting must move the page window, not just reorder within it.
+            var tableView = System.Windows.Data.CollectionViewSource.GetDefaultView(rows);
+            tableView.SortDescriptions.Clear();
+            tableView.SortDescriptions.Add(new System.ComponentModel.SortDescription("Name", System.ComponentModel.ListSortDirection.Descending));
+            table.PageIndex = 1;
+            DoEvents();
+            Pump(200);
+
+            var firstPage = new System.Collections.Generic.List<string>();
+            foreach (object item in table.Items) firstPage.Add(((Row)item).Name);
+
+            Check("page one starts at the top of the sorted order",
+                firstPage.Count == 10 && firstPage[0] == "row9",
+                firstPage.Count == 0 ? "empty" : firstPage[0] + "/" + firstPage.Count);
+
+            table.PageIndex = 2;
+            DoEvents();
+            Pump(200);
+
+            // The real failure mode was overlap: the same rows showing on two pages.
+            int repeated = 0;
+            foreach (object item in table.Items)
+            {
+                if (firstPage.Contains(((Row)item).Name)) repeated++;
+            }
+
+            Check("page two does not repeat page one", repeated == 0 && table.Items.Count == 10,
+                repeated + "/" + table.Items.Count);
+
+            tableView.SortDescriptions.Clear();
+            tableView.Refresh();
             table.PageIndex = 1;
             table.PageSize = 0;
             DoEvents();

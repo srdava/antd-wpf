@@ -2712,3 +2712,4 @@ T:Antd.Wpf.Tokens.PaletteGenerator
 T:Antd.Wpf.Tokens.SeedToken
 T:Antd.Wpf.Tokens.ThemeAlgorithm
 T:Antd.Wpf.Tokens.TokenBuilder
+T:XamlGeneratedNamespace.GeneratedInternalTypeHelper

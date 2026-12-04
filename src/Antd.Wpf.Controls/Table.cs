@@ -37,6 +37,7 @@ namespace Antd.Wpf.Controls
             SelectionUnit = DataGridSelectionUnit.FullRow;
             RowHeaderWidth = 0;
             IsReadOnly = true;
+            Sorting += delegate { Dispatcher.BeginInvoke(new System.Action(ApplyPaging), System.Windows.Threading.DispatcherPriority.Background); };
 
             ApplyLocale();
             LocaleLink.Attach(this, ApplyLocale);
@@ -95,7 +96,7 @@ namespace Antd.Wpf.Controls
         /// </summary>
         internal void ApplyPaging()
         {
-            System.ComponentModel.ICollectionView view = ItemsSource == null
+            var view = ItemsSource == null
                 ? null
                 : System.Windows.Data.CollectionViewSource.GetDefaultView(ItemsSource);
 
@@ -109,21 +110,56 @@ namespace Antd.Wpf.Controls
                 return;
             }
 
-            int page = PageIndex < 1 ? 1 : PageIndex;
-            int skip = (page - 1) * size;
-
-            // The predicate must be pure: a counter captured in a closure is called more than once
-            // per item by the view and silently shifted the window (page one came back empty).
+            // Paging follows the sorted order, not the source order: source indices put unrelated
+            // rows on page two once a sort is applied. Order first, then filter by a precomputed
+            // window so the predicate stays pure.
             var source = ItemsSource as System.Collections.IList;
             if (source == null) return;
 
-            view.Filter = delegate(object item)
-            {
-                int index = source.IndexOf(item);
-                return index >= skip && index < skip + size;
-            };
+            var ordered = new System.Collections.Generic.List<object>(source.Count);
+            foreach (object item in source) ordered.Add(item);
 
+            if (view.SortDescriptions.Count > 0)
+            {
+                var sorts = new System.ComponentModel.SortDescription[view.SortDescriptions.Count];
+                view.SortDescriptions.CopyTo(sorts, 0);
+                ordered.Sort(delegate(object left, object right) { return Compare(left, right, sorts); });
+            }
+
+            int page = PageIndex < 1 ? 1 : PageIndex;
+            int skip = (page - 1) * size;
+
+            var window = new System.Collections.Generic.HashSet<object>();
+            for (int i = skip; i < ordered.Count && i < skip + size; i++) window.Add(ordered[i]);
+
+            view.Filter = delegate(object item) { return window.Contains(item); };
             view.Refresh();
+        }
+
+        /// <summary>Orders two rows by the view's sort descriptions.</summary>
+        private static int Compare(object left, object right, System.ComponentModel.SortDescription[] sorts)
+        {
+            foreach (System.ComponentModel.SortDescription sort in sorts)
+            {
+                object a = Read(left, sort.PropertyName);
+                object b = Read(right, sort.PropertyName);
+
+                var comparable = a as System.IComparable;
+                int result = comparable != null ? comparable.CompareTo(b) : 0;
+                if (result == 0) continue;
+
+                return sort.Direction == System.ComponentModel.ListSortDirection.Descending ? -result : result;
+            }
+
+            return 0;
+        }
+
+        private static object Read(object item, string path)
+        {
+            if (item == null || string.IsNullOrEmpty(path)) return null;
+
+            var property = item.GetType().GetProperty(path);
+            return property == null ? null : property.GetValue(item, null);
         }
 
         public static readonly DependencyProperty IsEditableProperty = DependencyProperty.Register(
