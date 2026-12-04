@@ -125,7 +125,7 @@ Table 的固定列与展开行、Form 的异步校验。下面是**仍然缺**�
 | 组件 | 现状 | antd 完整能力 |
 |---|---|---|
 | Select | 单选/多选、标签折叠、本地/远程搜索、搜索节流、下拉分页、分组；**已脱离 ComboBox**：自有 `SelectCore` 基类（选中/列表/弹层/视图）+ 自有 ListBox 渲染 + 自有键盘导航 + ExpandCollapse Peer | 远程按需加载后的竞态、超大列表性能待实测 |
-| Table | DataGrid 适配：虚拟化、排序、选择、列宽、固定列、展开行、树形行、**单元格编辑（`IsEditable` + `CellEditCommitted`）**、**分页（`PageSize`/`PageIndex`，跟随排序，配 `Pagination` 使用）** | 内置页脚、行内批量编辑 |
+| Table | DataGrid 适配：虚拟化、排序、选择、列宽、固定列、展开行、树形行、**单元格编辑（`IsEditable` + `CellEditCommitted`）**、**分页（`PageSize`/`PageIndex`，跟随排序，页数缩小时自动夹回，配 `Pagination` 使用）** | 内置页脚、行内批量编辑 |
 | DatePicker | 单日期、区间（双月）、禁用日期、Min/Max、快捷项、**月选择**（`Mode="Month"`） | 周/季/年视图（需先抽 PickerBase） |
 | Slider | 单值 | 双值、刻度、竖向、带输入框 |
 | Form | 同步 + 异步校验 | 依赖联动、INotifyDataErrorInfo |

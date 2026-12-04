@@ -151,6 +151,7 @@ namespace Antd.Wpf.SmokeTests
             CheckHighContrastMapping();
             CheckAntdAppContext();
             CheckTableMultiSortPaging();
+            CheckTablePageCoercion();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -5016,6 +5017,52 @@ namespace Antd.Wpf.SmokeTests
 
             view.SortDescriptions.Clear();
             view.Refresh();
+            host.Close();
+        }
+
+        // ---------------------------------------------------------------- page coercion
+
+        private static void CheckTablePageCoercion()
+        {
+            var rows = new System.Collections.ObjectModel.ObservableCollection<Row>();
+            for (int i = 0; i < 25; i++) rows.Add(new Row { Name = "row" + i });
+
+            var table = new Antd.Wpf.Controls.Table { Width = 420, Height = 260, ItemsSource = rows, PageSize = 10 };
+            table.Columns.Add(new DataGridTextColumn { Header = "Name", Binding = new System.Windows.Data.Binding("Name") });
+
+            var host = new Window
+            {
+                Width = 620, Height = 400, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new Grid { Children = { table } }
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+            Pump(150);
+
+            table.PageIndex = 3;
+            DoEvents();
+            Pump(120);
+            Check("page three is valid with three pages", table.PageIndex == 3 && table.PageCount == 3,
+                table.PageIndex + "/" + table.PageCount);
+
+            // Shrink the source below the current page: 12 rows leaves two pages.
+            while (rows.Count > 12) rows.RemoveAt(rows.Count - 1);
+            DoEvents();
+            Pump(200);
+
+            Check("shrinking the source lowers the page count", table.PageCount == 2, table.PageCount.ToString());
+            Check("page index is pulled back into range", table.PageIndex == 2, table.PageIndex.ToString());
+            Check("the visible page is not empty", table.Items.Count == 2, table.Items.Count.ToString());
+
+            while (rows.Count > 3) rows.RemoveAt(rows.Count - 1);
+            DoEvents();
+            Pump(200);
+
+            Check("a single page forces page one", table.PageIndex == 1 && table.PageCount == 1,
+                table.PageIndex + "/" + table.PageCount);
+            Check("all remaining rows are visible", table.Items.Count == 3, table.Items.Count.ToString());
+
             host.Close();
         }
 

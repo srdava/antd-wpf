@@ -23,6 +23,10 @@ namespace Antd.Wpf.Controls
         static Table()
         {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(Table), new FrameworkPropertyMetadata(typeof(Table)));
+
+            // ItemsSourceChanged is not an event on DataGrid: hook the DP metadata instead.
+            ItemsControl.ItemsSourceProperty.OverrideMetadata(typeof(Table),
+                new FrameworkPropertyMetadata(null, OnSourceReplaced));
         }
 
         public Table()
@@ -75,13 +79,48 @@ namespace Antd.Wpf.Controls
 
         public static readonly DependencyProperty PageIndexProperty = DependencyProperty.Register(
             "PageIndex", typeof(int), typeof(Table),
-            new FrameworkPropertyMetadata(1, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnPagingChanged));
+            new FrameworkPropertyMetadata(1, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault,
+                OnPagingChanged, CoercePageIndex));
 
         /// <summary>One-based page currently shown.</summary>
         public int PageIndex
         {
             get { return (int)GetValue(PageIndexProperty); }
             set { SetValue(PageIndexProperty, value); }
+        }
+
+        /// <summary>Pages the current source can fill at <see cref="PageSize"/>; one when paging is off.</summary>
+        public int PageCount
+        {
+            get
+            {
+                int size = PageSize;
+                if (size <= 0) return 1;
+
+                int total = TotalCount;
+                return Math.Max(1, (total + size - 1) / size);
+            }
+        }
+
+        /// <summary>Rows in the source, regardless of which page is shown.</summary>
+        public int TotalCount
+        {
+            get
+            {
+                var collection = ItemsSource as System.Collections.ICollection;
+                return collection == null ? 0 : collection.Count;
+            }
+        }
+
+        /// <summary>
+        /// Keeps the page inside the available range. Without this, filtering the source down to
+        /// fewer pages leaves PageIndex pointing past the end and the table renders empty.
+        /// </summary>
+        private static object CoercePageIndex(DependencyObject d, object value)
+        {
+            var table = (Table)d;
+            int page = (int)value;
+            return Math.Min(table.PageCount, Math.Max(1, page));
         }
 
         private static void OnPagingChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -94,6 +133,31 @@ namespace Antd.Wpf.Controls
         /// <see cref="PageIndex"/>. Kept out of the template on purpose: a DataGrid has nowhere to
         /// host a footer, and the Pagination control already exists.
         /// </summary>
+        private static void OnSourceReplaced(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            var table = (Table)d;
+            table.ObserveSource(e.NewValue as System.Collections.Specialized.INotifyCollectionChanged);
+            table.CoerceValue(PageIndexProperty);
+            table.ApplyPaging();
+        }
+
+        private System.Collections.Specialized.INotifyCollectionChanged _observedSource;
+
+        private void ObserveSource(System.Collections.Specialized.INotifyCollectionChanged source)
+        {
+            if (ReferenceEquals(_observedSource, source)) return;
+
+            if (_observedSource != null) _observedSource.CollectionChanged -= OnSourceCollectionChanged;
+            _observedSource = source;
+            if (_observedSource != null) _observedSource.CollectionChanged += OnSourceCollectionChanged;
+        }
+
+        private void OnSourceCollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            CoerceValue(PageIndexProperty);
+            ApplyPaging();
+        }
+
         internal void ApplyPaging()
         {
             var view = ItemsSource == null
