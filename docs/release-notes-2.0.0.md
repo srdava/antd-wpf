@@ -1,0 +1,67 @@
+# Antd.Wpf 2.0.0
+
+2.0 的主题是**把关键控件从 WPF 内置控件上解耦**，代价是少量破坏性变更。
+
+## 破坏性变更
+
+### 1. `Select` 不再继承 `ComboBox`
+
+`SelectBase` 现在继承 `SelectCore : Control`。影响面：
+
+| 之前可以写 | 现在 |
+|---|---|
+| `(ComboBox)select` | 不可用，请直接用 `Select` |
+| `select.SelectionBoxItem` | 改用 `select.DisplayItem` |
+| `select.ItemsPanel` | 不可用；下拉由内部 `ListBox` 渲染 |
+| `select.Items.Filter` | 改用 `select.Items.SetFilter(predicate)` |
+| `select.Items.Count`（过滤后期望变少） | `Items.Count` 永远是源条数，可见条数用 `select.VisibleCount` |
+| `ItemContainerStyle` 目标类型 `ComboBoxItem` | 下拉列表用 `Antd.Select.ListItem`（`ListBoxItem`） |
+
+**不变**：`SelectedItem` / `SelectedIndex` / `SelectedValue` 用法、`Items.Add`、`IsDropDownOpen`、`DisplayMemberPath`、`ItemTemplate` 全部保留同名 API。
+
+`SelectedIndex` 现在按**当前可见项**解析（与 ComboBox 在过滤状态下的行为一致）。
+
+### 2. `Table` 分页语义
+
+`PageSize > 0` 时通过视图过滤器切页，并且：
+
+- 分页**跟随排序**（2.0 修复：此前排序后页码与内容错位）；
+- 源集合变少时 `PageIndex` 会自动夹回有效范围；
+- `Table` 不渲染页脚，请用 `Pagination` 双向绑定 `PageIndex`。
+
+### 3. `DatePicker.Mode` 新增 `Month`
+
+新增能力，但注意：月模式下 `SelectedDate` 落在当月 **1 号**。
+
+## 新增能力
+
+| 组件 / 模块 | 内容 |
+|---|---|
+| `Select` | 自有选中模型、自有键盘导航（↑↓/Home/End/Enter/Esc/首字母）、`ExpandCollapse` 无障碍模式 |
+| `Table` | `IsEditable` + `CellEditCommitted`、`PageSize` / `PageIndex`、`PageCount` / `TotalCount` |
+| `Tree` | 异步加载：`LoadChildren` + `HasUnloadedChildren`，占位节点保持展开器可见 |
+| `Tabs` | 可关闭：`Closable`、`TabClosing`（可取消）、`TabClosed` |
+| `Pagination` | `ShowSizeChanger`、`ShowQuickJumper` |
+| `Menu` | 折叠态：`Collapsed` + `MenuNode.Icon`，收起为 64px 图标栏 |
+| `ThemeScope` | 子树主题：`Mode="Dark"` / `"Light"` / `"System"` |
+| `SystemTheme` | 读取 Windows 应用深浅色 |
+| `HighContrastTheme` | token → 系统色显式映射，`Apply(Application)` 并入资源 |
+| `AntdApp` | 提示落点上下文：`Owner` / `Use(window)`，解析顺序为 显式 → 激活窗口 → MainWindow |
+
+## 已知限制（请在选型时确认）
+
+1. **ThemeScope 只影响 XAML 的 `{DynamicResource Antd.*}`**。控件里用 C# 计算的状态色（按钮 hover、标签态）读全局快照，不跟随子树主题。
+2. **高对比度需宿主手动启用**：`HighContrastTheme.Apply` 不自动监听系统切换。
+3. **Table 分页是过滤而非按页取数**：十万行以上建议由宿主分页查询后赋值 `ItemsSource`。
+4. **Table 排序比较器使用反射**，大表排序有开销，尚未缓存 `PropertyInfo`。
+5. **DatePicker 仅支持日 / 月**，周 / 季 / 年视图未实现。
+6. **Select 远程加载与搜索的竞态未做压测**。
+
+## 验证基线
+
+```
+SmokeTests     539 断言 · net48 + net8 双通过
+FeedbackTests   76 断言
+UiTests          8 项真实点击
+TokenParity    536 token × 8 组配置逐值相等
+```

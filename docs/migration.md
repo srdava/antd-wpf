@@ -106,3 +106,32 @@ XAML 里统一用 `{DynamicResource Antd.colorPrimary}` 这类 token 名，**不
 - [ ] 需要减动效：`AntdMotion.UseSystemDefault()`（默认行为）
 - [ ] 检查 `docs/progress.md` 的能力边界是否覆盖你的场景
 - [ ] 跑一遍 `tests/Antd.Wpf.SmokeTests`（或对照自己的 UI 走查）
+
+## 1.2.x → 2.0.0
+
+### Select 换成自有基类
+
+```csharp
+// 1.2.x
+var item = ((ComboBox)select).SelectionBoxItem;
+select.Items.Filter = o => o.ToString().Contains("a");
+
+// 2.0
+var item = select.DisplayItem;
+select.Items.SetFilter(o => o.ToString().Contains("a"));
+var visible = select.VisibleCount;   // Items.Count 是源条数
+```
+
+下拉的项容器样式从 `ComboBoxItem` 改为 `ListBoxItem`（`Antd.Select.ListItem`）。
+
+### Table 分页
+
+`PageSize > 0` 时页脚需宿主自备：`<antd:Pagination Total="{Binding TotalCount}" Current="{Binding PageIndex, Mode=TwoWay}" ... />`。
+分页现在跟随排序，且 `PageIndex` 越界会自动夹回。
+
+### 新增可选能力（无需迁移）
+
+`DatePicker.Mode="Month"`、`Tree.LoadChildren`、`TabsItem.Closable`、`Menu.Collapsed`、
+`Pagination.ShowSizeChanger/ShowQuickJumper`、`ThemeScope`、`HighContrastTheme`、`AntdApp`。
+
+完整说明见 `docs/release-notes-2.0.0.md`。
