@@ -150,6 +150,7 @@ namespace Antd.Wpf.SmokeTests
             CheckClosableTabs();
             CheckHighContrastMapping();
             CheckAntdAppContext();
+            CheckTableMultiSortPaging();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -4658,6 +4659,8 @@ namespace Antd.Wpf.SmokeTests
         private sealed class Row
         {
             public string Name { get; set; }
+
+            public string Group { get; set; }
         }
 
         // ---------------------------------------------------------------- pagination extras
@@ -4943,6 +4946,77 @@ namespace Antd.Wpf.SmokeTests
             Antd.Wpf.Controls.AntdApp.Current.Owner = null;
             first.Close();
             second.Close();
+        }
+
+        // ---------------------------------------------------------------- multi-column sort + paging
+
+        private static void CheckTableMultiSortPaging()
+        {
+            var rows = new System.Collections.ObjectModel.ObservableCollection<Row>();
+            rows.Add(new Row { Group = "A", Name = "b" });
+            rows.Add(new Row { Group = "A", Name = "a" });
+            rows.Add(new Row { Group = "B", Name = "b" });
+            rows.Add(new Row { Group = "B", Name = "a" });
+            rows.Add(new Row { Group = "A", Name = "c" });
+            rows.Add(new Row { Group = "B", Name = "c" });
+
+            var table = new Antd.Wpf.Controls.Table { Width = 420, Height = 260, ItemsSource = rows };
+            table.Columns.Add(new DataGridTextColumn { Header = "Group", Binding = new System.Windows.Data.Binding("Group") });
+            table.Columns.Add(new DataGridTextColumn { Header = "Name", Binding = new System.Windows.Data.Binding("Name") });
+
+            var host = new Window
+            {
+                Width = 620, Height = 400, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new Grid { Children = { table } }
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+            Pump(150);
+
+            var view = System.Windows.Data.CollectionViewSource.GetDefaultView(rows);
+            view.SortDescriptions.Clear();
+            view.SortDescriptions.Add(new System.ComponentModel.SortDescription("Group", System.ComponentModel.ListSortDirection.Ascending));
+            view.SortDescriptions.Add(new System.ComponentModel.SortDescription("Name", System.ComponentModel.ListSortDirection.Descending));
+            view.Refresh();
+
+            // Re-arm paging so the window is computed from the new sort.
+            table.PageSize = 3;
+            table.PageIndex = 2;
+            DoEvents();
+            Pump(150);
+            table.PageIndex = 1;
+            DoEvents();
+            Pump(200);
+
+            Check("multi-sort page one holds the first group", table.Items.Count == 3, table.Items.Count.ToString());
+
+            if (table.Items.Count == 3)
+            {
+                var names = new System.Collections.Generic.List<string>();
+                var groups = new System.Collections.Generic.List<string>();
+                foreach (object item in table.Items)
+                {
+                    names.Add(((Row)item).Name);
+                    groups.Add(((Row)item).Group);
+                }
+
+                Check("secondary sort orders the names descending",
+                    string.Join(",", names.ToArray()) == "c,b,a", string.Join(",", names.ToArray()));
+                Check("both sort keys agree on the page", groups[0] == "A" && groups[2] == "A", groups[0] + "-" + groups[2]);
+            }
+
+            table.PageIndex = 2;
+            DoEvents();
+            Pump(200);
+
+            Check("page two holds the second group",
+                table.Items.Count == 3 && Equals(((Row)table.Items[0]).Group, "B"),
+                table.Items.Count == 0 ? "empty" : ((Row)table.Items[0]).Group);
+
+            view.SortDescriptions.Clear();
+            view.Refresh();
+            host.Close();
         }
 
         private static void DoEvents()
