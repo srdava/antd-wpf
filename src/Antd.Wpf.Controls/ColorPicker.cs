@@ -233,10 +233,25 @@ namespace Antd.Wpf.Controls
             if (IsDropDownOpen) SetCurrentValue(IsDropDownOpenProperty, false);
         }
 
+        /// <summary>Flips the panel above the field when the work area ends.</summary>
+        private void ApplyEdgePlacement()
+        {
+            var popup = GetTemplateChild("PART_Popup") as System.Windows.Controls.Primitives.Popup;
+            if (popup == null) return;
+
+            var panel = popup.Child as FrameworkElement;
+            double height = panel == null || panel.ActualHeight <= 0 ? 320 : panel.ActualHeight;
+
+            DropdownOverlay.SyncPlacement(popup, this, AntdPlacement.Bottom, height);
+        }
+
         private static void OnDropDownChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             var picker = (ColorPicker)d;
             var popup = picker.GetTemplateChild("PART_Popup") as System.Windows.Controls.Primitives.Popup;
+
+            if (picker.IsDropDownOpen) picker.ApplyEdgePlacement();
+
             if (popup != null) popup.IsOpen = picker.IsDropDownOpen;
             picker.UpdateVisualState();
         }

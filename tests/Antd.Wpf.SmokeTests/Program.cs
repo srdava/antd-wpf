@@ -158,6 +158,7 @@ namespace Antd.Wpf.SmokeTests
             CheckDropdownOverlay();
             CheckSelectEdgePlacement();
             CheckDatePickerEdgePlacement();
+            CheckPickerEdgePlacement();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -5318,6 +5319,54 @@ namespace Antd.Wpf.SmokeTests
                 popup == null ? "missing" : popup.Placement.ToString());
 
             picker.IsDropDownOpen = false;
+            host.Close();
+        }
+
+        // ---------------------------------------------------------------- picker edge placement
+
+        private static void CheckPickerEdgePlacement()
+        {
+            var time = new Antd.Wpf.Controls.TimePicker { Width = 180 };
+            var color = new Antd.Wpf.Controls.ColorPicker { Width = 180 };
+
+            var host = new Window
+            {
+                Width = 480, Height = 220, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Left = 80,
+                Top = System.Windows.SystemParameters.WorkArea.Bottom - 240,
+                Content = new StackPanel { Children = { time, color, new Border { Height = 120 } } }
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+            Pump(150);
+
+            time.IsDropDownOpen = true;
+            DoEvents();
+            Pump(250);
+
+            var timePopup = time.Template.FindName("PART_Popup", time) as System.Windows.Controls.Primitives.Popup;
+            Check("time picker flips above at the screen edge",
+                timePopup != null && timePopup.Placement == System.Windows.Controls.Primitives.PlacementMode.Top,
+                timePopup == null ? "missing" : timePopup.Placement.ToString());
+
+            time.IsDropDownOpen = false;
+            DoEvents();
+            Pump(120);
+
+            color.IsDropDownOpen = true;
+            DoEvents();
+            Pump(250);
+
+            var colorPopup = color.Template.FindName("PART_Popup", color) as System.Windows.Controls.Primitives.Popup;
+            Check("color picker flips above at the screen edge",
+                colorPopup != null && colorPopup.Placement == System.Windows.Controls.Primitives.PlacementMode.Top,
+                colorPopup == null ? "missing" : colorPopup.Placement.ToString());
+
+            color.IsDropDownOpen = false;
+            DoEvents();
+            Pump(100);
+
             host.Close();
         }
 
