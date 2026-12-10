@@ -58,6 +58,7 @@ Image/Anchor/Tour 的语义各不相同（预览遮罩 / 锚点跳转 / 引导�
 且承担焦点陷阱与滚动锁定。与下拉族共用一套只会互相污染。
 
 ## 4. 执行顺序（A 档）
+进度：DropdownOverlay ✅ · Select ✅ · DatePicker ✅ · 其余 6 个待迁移
 
 ```
 1. DropdownOverlay（纯辅助，无模板改动）  → 断言：挂载后 Popup 的限高/偏移正确

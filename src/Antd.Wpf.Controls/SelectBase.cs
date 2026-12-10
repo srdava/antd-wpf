@@ -280,6 +280,7 @@ namespace Antd.Wpf.Controls
         protected override void OnDropDownOpened(System.EventArgs e)
         {
             base.OnDropDownOpened(e);
+            ApplyEdgePlacement();
             UpdateVisualState();
 
             if (!Filterable || _searchBox == null) return;
@@ -358,6 +359,17 @@ namespace Antd.Wpf.Controls
         /// so the panel ends up shifted. Instead of guessing the correction, the first open
         /// measures the real offset and folds it back into the popup offsets.
         /// </summary>
+        /// <summary>Flips the panel above the field when there is no room below it.</summary>
+        private void ApplyEdgePlacement()
+        {
+            if (_popup == null) return;
+
+            var panel = _popup.Child as FrameworkElement;
+            double height = panel == null || panel.ActualHeight <= 0 ? MaxDropDownHeight : panel.ActualHeight;
+
+            DropdownOverlay.SyncPlacement(_popup, this, AntdPlacement.Bottom, height);
+        }
+
         private void AlignPopupToField()
         {
             if (_popup == null || _popup.Child == null) return;

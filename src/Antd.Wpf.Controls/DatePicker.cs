@@ -544,9 +544,24 @@ namespace Antd.Wpf.Controls
             if (IsDropDownOpen) SetCurrentValue(IsDropDownOpenProperty, false);
         }
 
+        /// <summary>Flips the calendar above the field when the work area ends.</summary>
+        private void ApplyEdgePlacement()
+        {
+            if (_popup == null) return;
+
+            var panel = _popup.Child as FrameworkElement;
+            double height = panel == null || panel.ActualHeight <= 0 ? 320 : panel.ActualHeight;
+
+            DropdownOverlay.SyncPlacement(_popup, this, AntdPlacement.Bottom, height);
+        }
+
         private static void OnDropDownChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             var picker = (DatePicker)d;
+
+            // Same edge flip as the dropdown family: without it the calendar runs off the screen.
+            if (picker.IsDropDownOpen) picker.ApplyEdgePlacement();
+
             if (picker._popup != null) picker._popup.IsOpen = picker.IsDropDownOpen;
             picker.UpdateVisualState();
         }

@@ -156,6 +156,8 @@ namespace Antd.Wpf.SmokeTests
             CheckIconPackSeam();
             CheckDpObserver();
             CheckDropdownOverlay();
+            CheckSelectEdgePlacement();
+            CheckDatePickerEdgePlacement();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -5219,6 +5221,103 @@ namespace Antd.Wpf.SmokeTests
                 flipped == Antd.Wpf.Controls.AntdPlacement.Top, flipped.ToString());
 
             popup.IsOpen = false;
+            host.Close();
+        }
+
+        // ---------------------------------------------------------------- select edge placement
+
+        private static void CheckSelectEdgePlacement()
+        {
+            var select = new Antd.Wpf.Controls.Select { Width = 200 };
+            select.Items.Add("a");
+            select.Items.Add("b");
+
+            var host = new Window
+            {
+                Width = 420, Height = 200, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Left = 80,
+                Top = System.Windows.SystemParameters.WorkArea.Bottom - 220,
+                Content = new StackPanel { Children = { select, new Border { Height = 120 } } }
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+            Pump(150);
+
+            select.IsDropDownOpen = true;
+            DoEvents();
+            Pump(300);
+
+            var popup = select.Template.FindName("PART_Popup", select) as System.Windows.Controls.Primitives.Popup;
+            Check("select popup flipped above when the screen ends",
+                popup != null && popup.Placement == System.Windows.Controls.Primitives.PlacementMode.Top,
+                popup == null ? "missing" : popup.Placement.ToString());
+
+            select.IsDropDownOpen = false;
+            DoEvents();
+            Pump(120);
+
+            // A field with room below must stay underneath.
+            host.Top = 80;
+            DoEvents();
+            Pump(150);
+
+            select.IsDropDownOpen = true;
+            DoEvents();
+            Pump(300);
+
+            Check("select keeps the panel below when there is room",
+                popup != null && popup.Placement == System.Windows.Controls.Primitives.PlacementMode.Bottom,
+                popup == null ? "missing" : popup.Placement.ToString());
+
+            select.IsDropDownOpen = false;
+            host.Close();
+        }
+
+        // ---------------------------------------------------------------- date picker edge placement
+
+        private static void CheckDatePickerEdgePlacement()
+        {
+            var picker = new Antd.Wpf.Controls.DatePicker { Width = 200 };
+
+            var host = new Window
+            {
+                Width = 460, Height = 200, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Left = 80,
+                Top = System.Windows.SystemParameters.WorkArea.Bottom - 220,
+                Content = new StackPanel { Children = { picker, new Border { Height = 120 } } }
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+            Pump(150);
+
+            picker.IsDropDownOpen = true;
+            DoEvents();
+            Pump(300);
+
+            var popup = picker.Template.FindName("PART_Popup", picker) as System.Windows.Controls.Primitives.Popup;
+            Check("calendar flips above when the screen ends",
+                popup != null && popup.Placement == System.Windows.Controls.Primitives.PlacementMode.Top,
+                popup == null ? "missing" : popup.Placement.ToString());
+
+            picker.IsDropDownOpen = false;
+            DoEvents();
+            Pump(120);
+
+            host.Top = 80;
+            DoEvents();
+            Pump(150);
+
+            picker.IsDropDownOpen = true;
+            DoEvents();
+            Pump(300);
+
+            Check("calendar stays below when there is room",
+                popup != null && popup.Placement == System.Windows.Controls.Primitives.PlacementMode.Bottom,
+                popup == null ? "missing" : popup.Placement.ToString());
+
+            picker.IsDropDownOpen = false;
             host.Close();
         }
 
