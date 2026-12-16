@@ -1,0 +1,898 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:antd="clr-namespace:Antd.Wpf.Controls"
+    xmlns:icons="clr-namespace:Antd.Wpf.Icons;assembly=Antd.Wpf.Icons"
+    xmlns:theme="clr-namespace:Antd.Wpf.Theme.Markup;assembly=Antd.Wpf.Theme">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Shared.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+<!-- Generated region from the original Generic.xaml; kept in source order. -->
+    <!-- ============================================================ Select -->
+
+    <!-- Same visual as Antd.Select.Item, but for the ListBox that renders the dropdown. -->
+    <Style x:Key="Antd.Select.ListItem" TargetType="{x:Type ListBoxItem}">
+        <Setter Property="FontFamily" Value="{DynamicResource Antd.FontFamily}" />
+        <Setter Property="Foreground" Value="{DynamicResource Antd.colorText}" />
+        <Setter Property="Padding" Value="12,5" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                    <Border x:Name="ItemRoot" Background="Transparent" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter TextElement.Foreground="{TemplateBinding Foreground}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="ItemRoot" Property="Background" Value="{DynamicResource Antd.controlItemBgHover}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="ItemRoot" Property="Background" Value="{DynamicResource Antd.controlItemBgActive}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{DynamicResource Antd.colorTextDisabled}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Antd.Select.Item" TargetType="{x:Type ComboBoxItem}">
+        <Setter Property="FontFamily" Value="{DynamicResource Antd.FontFamily}" />
+        <Setter Property="Foreground" Value="{DynamicResource Antd.colorText}" />
+        <Setter Property="Padding" Value="12,5" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ComboBoxItem}">
+                    <Border x:Name="ItemRoot" Background="Transparent" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter TextElement.Foreground="{TemplateBinding Foreground}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="ItemRoot" Property="Background" Value="{DynamicResource Antd.controlItemBgHover}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="ItemRoot" Property="Background" Value="{DynamicResource Antd.controlItemBgActive}" />
+                            <Setter Property="Foreground" Value="{DynamicResource Antd.colorText}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{DynamicResource Antd.colorTextDisabled}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type antd:Select}">
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="UseLayoutRounding" Value="True" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Antd.FocusVisual}" />
+        <Setter Property="FontFamily" Value="{DynamicResource Antd.FontFamily}" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource Antd.Select.Item}" />
+        <Setter Property="MaxDropDownHeight" Value="256" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type antd:Select}">
+                    <Grid>
+                        <Border x:Name="SelectRoot"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                Padding="{TemplateBinding Padding}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <!-- ComboBox opens from a ToggleButton in WPF's default template; a custom
+                                     template has to provide one or clicking the field does nothing. -->
+                                <ToggleButton x:Name="PART_Toggle" Grid.ColumnSpan="3"
+                                              Focusable="False" ClickMode="Release"
+                                              IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ToggleButton.Template>
+                                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                            <Border Background="Transparent" />
+                                        </ControlTemplate>
+                                    </ToggleButton.Template>
+                                </ToggleButton>
+
+                                <ContentPresenter x:Name="SelectionHost" Grid.Column="0"
+                                                  IsHitTestVisible="False"
+                                                  Content="{TemplateBinding DisplayItem}"
+                                                  ContentTemplate="{TemplateBinding DisplayTemplate}"
+                                                  
+                                                  VerticalAlignment="Center" />
+
+                                <StackPanel x:Name="PART_TagHost" Grid.Column="0" Orientation="Horizontal"
+                                            Visibility="Collapsed" Margin="0,3,0,3" />
+
+                                <TextBlock x:Name="PlaceholderHost" Grid.Column="0"
+                                           IsHitTestVisible="False"
+                                           Text="{TemplateBinding Placeholder}"
+                                           Foreground="{TemplateBinding PlaceholderBrush}"
+                                           VerticalAlignment="Center" Visibility="Collapsed" />
+
+                                <Button x:Name="PART_ClearButton" Grid.Column="1"
+                                        Style="{StaticResource Antd.Input.ClearButton}"
+                                        Margin="0,0,4,0" Visibility="Collapsed" />
+
+                                <Path Grid.Column="2" Data="M0,0 L4,4 L8,0" Stretch="None"
+                                      Stroke="{TemplateBinding ArrowBrush}" StrokeThickness="1.2"
+                                      Margin="0,1,10,0" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+
+                        <!-- 16px shadow gutter: the offset gives the 4px gap back, so the panel still
+                             sits 4px under the field. -->
+                        <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}"
+                               Placement="Bottom" AllowsTransparency="True" PopupAnimation="Fade"
+                               Focusable="False" StaysOpen="False"
+                               VerticalOffset="4">
+                            <!-- The 16px margin reserves room for the shadow; the transform cancels it so the
+                                 panel still lines up with the field instead of drifting right and down. -->
+                            <Border Margin="16"
+                                    RenderTransformOrigin="0,0"
+                                    MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                    Background="{DynamicResource Antd.colorBgElevated}"
+                                    BorderBrush="{DynamicResource Antd.colorBorderSecondary}"
+                                    BorderThickness="1" CornerRadius="{theme:CornerRadius borderRadiusLG}"
+                                    Padding="4"
+                                    Effect="{StaticResource Antd.Effect.Popup}">
+                                <Border.RenderTransform>
+                                    <TranslateTransform X="-16" Y="-16" />
+                                </Border.RenderTransform>
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <Grid x:Name="SearchHost" Grid.Row="0" Visibility="Collapsed" Margin="2,2,2,4">
+                                        <TextBox x:Name="PART_SearchBox"
+                                                 BorderThickness="0"
+                                                 Background="Transparent"
+                                                 VerticalContentAlignment="Center" />
+                                        <TextBlock x:Name="PART_SearchWatermark"
+                                                   IsHitTestVisible="False"
+                                                   VerticalAlignment="Center"
+                                                   Margin="6,0,0,0"
+                                                   Visibility="Collapsed"
+                                                   Foreground="{DynamicResource Antd.colorTextPlaceholder}" />
+                                    </Grid>
+
+                                    <ListBox x:Name="PART_ItemsView" Grid.Row="1"
+                                             ItemContainerStyle="{StaticResource Antd.Select.ListItem}"
+                                             MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                             Background="Transparent" BorderThickness="0"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                             ScrollViewer.CanContentScroll="True"
+                                             VirtualizingPanel.IsVirtualizing="True"
+                                             VirtualizingPanel.VirtualizationMode="Recycling" />
+
+                                    <Border x:Name="PART_LoadMoreHost" Grid.Row="2" Visibility="Collapsed"
+                                            BorderBrush="{DynamicResource Antd.colorSplit}" BorderThickness="0,1,0,0"
+                                            Margin="0,4,0,0" Padding="0,2,0,0">
+                                        <antd:Button x:Name="PART_LoadMore" Variant="Link" Size="Small"
+                                                HorizontalAlignment="Center" />
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Filterable" Value="True">
+                            <Setter TargetName="SearchHost" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="PART_SearchWatermark" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="HasSelection" Value="False">
+                            <Setter TargetName="PlaceholderHost" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="SelectionHost" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="HasSelection" Value="True">
+                            <Setter TargetName="PlaceholderHost" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="SelectionHost" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <!-- Declared after HasSelection so it wins: tags replace the single-value presenter. -->
+                        <Trigger Property="IsMultiple" Value="True">
+                            <Setter TargetName="SelectionHost" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PART_TagHost" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="CanClearSelection" Value="True">
+                            <Setter TargetName="PART_ClearButton" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="CanClearSelection" Value="False">
+                            <Setter TargetName="PART_ClearButton" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="SelectRoot" Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ============================================================ Calendar -->
+
+    <Style x:Key="Antd.Calendar.Nav" TargetType="{x:Type Button}">
+        <Setter Property="Width" Value="24" />
+        <Setter Property="Height" Value="24" />
+        <Setter Property="Margin" Value="4,0,0,0" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="NavRoot" Background="Transparent" CornerRadius="4">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="NavRoot" Property="Background" Value="{DynamicResource Antd.colorFillTertiary}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Antd.Calendar.Day" TargetType="{x:Type ListBoxItem}">
+        <Setter Property="FontFamily" Value="{DynamicResource Antd.FontFamily}" />
+        <Setter Property="Foreground" Value="{DynamicResource Antd.colorText}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                    <Border x:Name="DayRoot" Background="Transparent" CornerRadius="4" Margin="2">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                          TextElement.Foreground="{TemplateBinding Foreground}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="DayRoot" Property="Background" Value="{DynamicResource Antd.colorFillTertiary}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="DayRoot" Property="Background" Value="{DynamicResource Antd.colorPrimary}" />
+                            <Setter Property="Foreground" Value="{DynamicResource Antd.colorTextLightSolid}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsOutsideMonth}" Value="True">
+                <Setter Property="Foreground" Value="{DynamicResource Antd.colorTextDisabled}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsDisabled}" Value="True">
+                <Setter Property="Foreground" Value="{DynamicResource Antd.colorTextDisabled}" />
+                <Setter Property="IsEnabled" Value="False" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsToday}" Value="True">
+                <Setter Property="Foreground" Value="{DynamicResource Antd.colorPrimary}" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+            </DataTrigger>
+            <!-- Last so it beats the today/outside colours: white on the primary fill. -->
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Foreground" Value="{DynamicResource Antd.colorTextLightSolid}" />
+                <Setter Property="FontWeight" Value="Normal" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="{x:Type antd:Calendar}">
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Background" Value="{DynamicResource Antd.colorBgContainer}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Antd.colorBorderSecondary}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="UseLayoutRounding" Value="True" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Antd.FocusVisual}" />
+        <Setter Property="FontFamily" Value="{DynamicResource Antd.FontFamily}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type antd:Calendar}">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}">
+                        <StackPanel Margin="{TemplateBinding Padding}">
+                            <Grid Margin="0,0,0,8">
+                                <TextBlock Text="{TemplateBinding MonthLabel}"
+                                           FontSize="{DynamicResource Antd.fontSizeLG}"
+                                           FontWeight="Medium"
+                                           Foreground="{DynamicResource Antd.colorTextHeading}"
+                                           VerticalAlignment="Center" />
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button x:Name="PART_PreviousMonth" Style="{StaticResource Antd.Calendar.Nav}">
+                                        <Path Data="M6,0 L1,5 L6,10" Stretch="None" StrokeThickness="1.4"
+                                              Stroke="{DynamicResource Antd.colorTextSecondary}"
+                                              HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Button>
+                                    <Button x:Name="PART_NextMonth" Style="{StaticResource Antd.Calendar.Nav}">
+                                        <Path Data="M1,0 L6,5 L1,10" Stretch="None" StrokeThickness="1.4"
+                                              Stroke="{DynamicResource Antd.colorTextSecondary}"
+                                              HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+
+                            <ItemsControl ItemsSource="{TemplateBinding WeekDays}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Columns="7" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding}"
+                                                   HorizontalAlignment="Center"
+                                                   Margin="0,0,0,6"
+                                                   FontSize="{DynamicResource Antd.fontSizeSM}"
+                                                   Foreground="{DynamicResource Antd.colorTextSecondary}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <ListBox x:Name="PART_DayGrid"
+                                     Height="196"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     ItemsSource="{TemplateBinding Days}"
+                                     ItemContainerStyle="{StaticResource Antd.Calendar.Day}"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                     ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                                <ListBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Columns="7" Rows="6" />
+                                    </ItemsPanelTemplate>
+                                </ListBox.ItemsPanel>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Day}"
+                                                   FontSize="{DynamicResource Antd.fontSize}"
+                                                   FontWeight="{Binding FontWeight, RelativeSource={RelativeSource AncestorType=ListBoxItem}}"
+                                                   Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </StackPanel>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ============================================================ DatePicker -->
+
+    <Style TargetType="{x:Type antd:DatePicker}">
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="UseLayoutRounding" Value="True" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Antd.FocusVisual}" />
+        <Setter Property="FontFamily" Value="{DynamicResource Antd.FontFamily}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type antd:DatePicker}">
+                    <Grid>
+                        <Border x:Name="PART_Field"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                Padding="{TemplateBinding Padding}"
+                                MinHeight="{TemplateBinding MinHeight}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock x:Name="ValueText"
+                                           Grid.Column="0"
+                                           Text="{TemplateBinding DisplayText}"
+                                           Foreground="{TemplateBinding Foreground}"
+                                           FontSize="{TemplateBinding FontSize}"
+                                           VerticalAlignment="Center"
+                                           TextTrimming="CharacterEllipsis" />
+
+                                <TextBlock x:Name="PlaceholderText"
+                                           Grid.Column="0"
+                                           Text="{TemplateBinding Placeholder}"
+                                           Foreground="{DynamicResource Antd.colorTextPlaceholder}"
+                                           FontSize="{TemplateBinding FontSize}"
+                                           VerticalAlignment="Center" />
+
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="PART_ClearButton"
+                                            Style="{StaticResource Antd.Input.ClearButton}"
+                                            Margin="0,0,6,0"
+                                            Visibility="Collapsed" />
+                                    <Path Data="M0,1.5 L10,1.5 M3,0 L3,3 M7,0 L7,3 M0.5,1.5 L0.5,9.5 L9.5,9.5 L9.5,1.5 Z"
+                                          Stretch="None"
+                                          Stroke="{DynamicResource Antd.colorTextTertiary}"
+                                          StrokeThickness="1"
+                                          StrokeLineJoin="Round"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Popup x:Name="PART_Popup"
+                               IsOpen="{TemplateBinding IsDropDownOpen}"
+                               Placement="Bottom"
+                               AllowsTransparency="True"
+                               PopupAnimation="Fade"
+                               Focusable="False"
+                               StaysOpen="False"
+                               VerticalOffset="4">
+                            <Border Background="{DynamicResource Antd.colorBgElevated}"
+                                    BorderBrush="{DynamicResource Antd.colorBorderSecondary}"
+                                    BorderThickness="1"
+                                    CornerRadius="{theme:CornerRadius borderRadiusLG}"
+                                                                        Padding="8">
+                                <DockPanel>
+                                    <StackPanel x:Name="PART_Shortcuts" DockPanel.Dock="Left"
+                                                Orientation="Vertical" Visibility="Collapsed"
+                                                Margin="0,6,10,0" MinWidth="88" />
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <antd:Calendar x:Name="PART_Calendar"
+                                                       Background="Transparent"
+                                                       BorderThickness="0"
+                                                       Padding="8"
+                                                       Width="264" />
+                                        <antd:Calendar x:Name="PART_EndCalendar"
+                                                       Background="Transparent"
+                                                       BorderThickness="0"
+                                                       Padding="8"
+                                                       Width="264"
+                                                       Margin="8,0,0,0"
+                                                       Visibility="Collapsed" />
+                                    </StackPanel>
+                                    <StackPanel x:Name="PART_MonthHost" Orientation="Vertical" Visibility="Collapsed" Margin="4,2,0,0">
+                                        <TextBlock x:Name="PART_MonthYear" FontSize="14" HorizontalAlignment="Center"
+                                                   Margin="0,4,0,8" Foreground="{DynamicResource Antd.colorTextHeading}" />
+                                        <ListBox x:Name="PART_MonthGrid" Width="248" Height="196"
+                                                 Background="Transparent" BorderThickness="0"
+                                                 ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                                            <ListBox.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <UniformGrid Columns="3" Rows="4" />
+                                                </ItemsPanelTemplate>
+                                            </ListBox.ItemsPanel>
+                                            <ListBox.ItemContainerStyle>
+                                                <Style TargetType="ListBoxItem">
+                                                    <Setter Property="HorizontalContentAlignment" Value="Center" />
+                                                    <Setter Property="VerticalContentAlignment" Value="Center" />
+                                                    <Setter Property="Margin" Value="2" />
+                                                    <Setter Property="Padding" Value="0,8" />
+                                                    <Setter Property="Template">
+                                                        <Setter.Value>
+                                                            <ControlTemplate TargetType="ListBoxItem">
+                                                                <Border x:Name="Cell" Background="Transparent" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                                </Border>
+                                                                <ControlTemplate.Triggers>
+                                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                                        <Setter TargetName="Cell" Property="Background" Value="{DynamicResource Antd.controlItemBgHover}" />
+                                                                    </Trigger>
+                                                                    <Trigger Property="IsSelected" Value="True">
+                                                                        <Setter TargetName="Cell" Property="Background" Value="{DynamicResource Antd.colorPrimaryBg}" />
+                                                                    </Trigger>
+                                                                </ControlTemplate.Triggers>
+                                                            </ControlTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </Style>
+                                            </ListBox.ItemContainerStyle>
+                                        </ListBox>
+                                    </StackPanel>
+                                    <Border BorderBrush="{DynamicResource Antd.colorSplit}"
+                                            BorderThickness="0,1,0,0"
+                                            Margin="0,8,0,0"
+                                            Padding="0,4,0,0">
+                                        <antd:Button x:Name="PART_Today"
+                                                     Content=""
+                                                     HorizontalAlignment="Right"
+                                                     Variant="Link"
+                                                     Size="Small" />
+                                    </Border>
+                                </StackPanel>
+                                </DockPanel>
+                            </Border>
+                        </Popup>
+                    </Grid>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="ShowPlaceholder" Value="True">
+                            <Setter TargetName="PlaceholderText" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="ValueText" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="ShowPlaceholder" Value="False">
+                            <Setter TargetName="PlaceholderText" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="ValueText" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="CanClear" Value="False">
+                            <Setter TargetName="PART_ClearButton" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="CanClear" Value="True" />
+                                <Condition Property="IsMouseOver" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="PART_ClearButton" Property="Visibility" Value="Visible" />
+                        </MultiTrigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="PART_Field" Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ============================================================ TimePicker -->
+
+    <Style x:Key="Antd.TimePicker.Column" TargetType="{x:Type ListBox}">
+        <Setter Property="Width" Value="56" />
+        <Setter Property="Height" Value="196" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="ItemContainerStyle">
+            <Setter.Value>
+                <Style TargetType="{x:Type ListBoxItem}">
+                    <Setter Property="Height" Value="28" />
+                    <Setter Property="HorizontalContentAlignment" Value="Center" />
+                    <Setter Property="Foreground" Value="{DynamicResource Antd.colorText}" />
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                <Border x:Name="Cell" Background="Transparent" CornerRadius="4" Margin="2,1">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                      TextElement.Foreground="{TemplateBinding Foreground}" />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Cell" Property="Background" Value="{DynamicResource Antd.colorFillTertiary}" />
+                                    </Trigger>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter TargetName="Cell" Property="Background" Value="{DynamicResource Antd.colorPrimaryBg}" />
+                                        <Setter Property="Foreground" Value="{DynamicResource Antd.colorPrimary}" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type antd:TimePicker}">
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="UseLayoutRounding" Value="True" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Antd.FocusVisual}" />
+        <Setter Property="FontFamily" Value="{DynamicResource Antd.FontFamily}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type antd:TimePicker}">
+                    <Grid>
+                        <Border x:Name="PART_Field"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                Padding="{TemplateBinding Padding}"
+                                MinHeight="{TemplateBinding MinHeight}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock x:Name="ValueText" Grid.Column="0"
+                                           Text="{TemplateBinding DisplayText}"
+                                           Foreground="{TemplateBinding Foreground}"
+                                           FontSize="{TemplateBinding FontSize}"
+                                           VerticalAlignment="Center" />
+
+                                <TextBlock x:Name="PlaceholderText" Grid.Column="0"
+                                           Text="{TemplateBinding Placeholder}"
+                                           Foreground="{DynamicResource Antd.colorTextPlaceholder}"
+                                           FontSize="{TemplateBinding FontSize}"
+                                           VerticalAlignment="Center" />
+
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="PART_ClearButton"
+                                            Style="{StaticResource Antd.Input.ClearButton}"
+                                            Margin="0,0,6,0"
+                                            Visibility="Collapsed" />
+                                    <Path Data="M7,0 A7,7 0 1 1 6.99,0 M7,3.5 L7,7.5 L9.6,9.2"
+                                          Stretch="None"
+                                          Stroke="{DynamicResource Antd.colorTextTertiary}"
+                                          StrokeThickness="1"
+                                          StrokeStartLineCap="Round"
+                                          StrokeEndLineCap="Round"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Popup x:Name="PART_Popup"
+                               IsOpen="{TemplateBinding IsDropDownOpen}"
+                               Placement="Bottom"
+                               AllowsTransparency="True"
+                               PopupAnimation="Fade"
+                               Focusable="False"
+                               StaysOpen="False"
+                               VerticalOffset="4">
+                            <Border Background="{DynamicResource Antd.colorBgElevated}"
+                                    BorderBrush="{DynamicResource Antd.colorBorderSecondary}"
+                                    BorderThickness="1"
+                                    CornerRadius="{theme:CornerRadius borderRadiusLG}"
+                                                                        Padding="8">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <ListBox x:Name="PART_Hours"
+                                                 Style="{StaticResource Antd.TimePicker.Column}"
+                                                 ItemsSource="{TemplateBinding Hours}" />
+                                        <TextBlock Text=":" VerticalAlignment="Center" Margin="2,0"
+                                                   Foreground="{DynamicResource Antd.colorTextTertiary}" />
+                                        <ListBox x:Name="PART_Minutes"
+                                                 Style="{StaticResource Antd.TimePicker.Column}"
+                                                 ItemsSource="{TemplateBinding Sixty}" />
+                                        <TextBlock x:Name="SecondsSeparator" Text=":" VerticalAlignment="Center" Margin="2,0"
+                                                   Foreground="{DynamicResource Antd.colorTextTertiary}" />
+                                        <ListBox x:Name="PART_Seconds"
+                                                 Style="{StaticResource Antd.TimePicker.Column}"
+                                                 ItemsSource="{TemplateBinding Sixty}" />
+                                    </StackPanel>
+
+                                    <Border BorderBrush="{DynamicResource Antd.colorSplit}"
+                                            BorderThickness="0,1,0,0"
+                                            Margin="0,8,0,0"
+                                            Padding="0,4,0,0">
+                                        <antd:Button x:Name="PART_Now"
+                                                     Content="Now"
+                                                     HorizontalAlignment="Right"
+                                                     Variant="Link"
+                                                     Size="Small" />
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+                        </Popup>
+                    </Grid>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="ShowPlaceholder" Value="True">
+                            <Setter TargetName="PlaceholderText" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="ValueText" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="ShowPlaceholder" Value="False">
+                            <Setter TargetName="PlaceholderText" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="ValueText" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="CanClear" Value="False">
+                            <Setter TargetName="PART_ClearButton" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="CanClear" Value="True" />
+                                <Condition Property="IsMouseOver" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="PART_ClearButton" Property="Visibility" Value="Visible" />
+                        </MultiTrigger>
+                        <Trigger Property="ShowSeconds" Value="False">
+                            <Setter TargetName="SecondsSeparator" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PART_Seconds" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ============================================================ ColorPicker -->
+
+    <theme:RatioConverter x:Key="Antd.SquareX" Ratio="180" />
+    <theme:RatioConverter x:Key="Antd.SquareY" Ratio="150" />
+    <theme:RatioConverter x:Key="Antd.HueY" Ratio="150" />
+
+    <Style TargetType="{x:Type antd:ColorPresetButton}">
+        <Setter Property="Width" Value="20" />
+        <Setter Property="Height" Value="20" />
+        <Setter Property="Margin" Value="0,0,6,0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type antd:ColorPresetButton}">
+                    <Border Background="{TemplateBinding Swatch}"
+                            CornerRadius="3"
+                            BorderBrush="{DynamicResource Antd.colorBorderSecondary}"
+                            BorderThickness="1" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type antd:ColorPicker}">
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Antd.FocusVisual}" />
+        <Setter Property="FontFamily" Value="{DynamicResource Antd.FontFamily}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type antd:ColorPicker}">
+                    <Grid>
+                        <Border x:Name="PART_Field"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                Padding="{TemplateBinding Padding}"
+                                MinHeight="{TemplateBinding MinHeight}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0"
+                                        Width="16" Height="16"
+                                        CornerRadius="2"
+                                        Margin="0,0,8,0"
+                                        VerticalAlignment="Center"
+                                        Background="{TemplateBinding SwatchBrush}"
+                                        BorderBrush="{DynamicResource Antd.colorBorderSecondary}"
+                                        BorderThickness="1" />
+
+                                <TextBlock Grid.Column="1"
+                                           Text="{TemplateBinding HexText}"
+                                           Foreground="{TemplateBinding Foreground}"
+                                           FontSize="{TemplateBinding FontSize}"
+                                           VerticalAlignment="Center" />
+
+                                <Button x:Name="PART_ClearButton"
+                                        Grid.Column="2"
+                                        Style="{StaticResource Antd.Input.ClearButton}"
+                                        Visibility="Collapsed" />
+                            </Grid>
+                        </Border>
+
+                        <Popup x:Name="PART_Popup"
+                               IsOpen="{TemplateBinding IsDropDownOpen}"
+                               Placement="Bottom"
+                               AllowsTransparency="True"
+                               PopupAnimation="Fade"
+                               Focusable="False"
+                               StaysOpen="False"
+                               VerticalOffset="4">
+                            <Border Background="{DynamicResource Antd.colorBgElevated}"
+                                    BorderBrush="{DynamicResource Antd.colorBorderSecondary}"
+                                    BorderThickness="1"
+                                    CornerRadius="{theme:CornerRadius borderRadiusLG}"
+                                                                        Padding="12">
+                                <StackPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Saturation runs left to right, value bottom to top. -->
+                                        <Grid x:Name="PART_Saturation"
+                                              Grid.Column="0"
+                                              Width="180" Height="150"
+                                              ClipToBounds="True">
+                                            <Rectangle Fill="{TemplateBinding HueBrush}" />
+                                            <Rectangle>
+                                                <Rectangle.Fill>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                        <GradientStop Color="#FFFFFFFF" Offset="0" />
+                                                        <GradientStop Color="#00FFFFFF" Offset="1" />
+                                                    </LinearGradientBrush>
+                                                </Rectangle.Fill>
+                                            </Rectangle>
+                                            <Rectangle>
+                                                <Rectangle.Fill>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                        <GradientStop Color="#00000000" Offset="0" />
+                                                        <GradientStop Color="#FF000000" Offset="1" />
+                                                    </LinearGradientBrush>
+                                                </Rectangle.Fill>
+                                            </Rectangle>
+
+                                            <Ellipse Width="10" Height="10"
+                                                     Fill="Transparent"
+                                                     Stroke="White"
+                                                     StrokeThickness="2"
+                                                     HorizontalAlignment="Left"
+                                                     VerticalAlignment="Top"
+                                                     Margin="-5,-5,0,0"
+                                                     IsHitTestVisible="False">
+                                                <Ellipse.RenderTransform>
+                                                    <TranslateTransform
+                                                        X="{Binding MarkerX, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Antd.SquareX}}"
+                                                        Y="{Binding MarkerY, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Antd.SquareY}}" />
+                                                </Ellipse.RenderTransform>
+                                            </Ellipse>
+                                        </Grid>
+
+                                        <Grid x:Name="PART_Hue"
+                                              Grid.Column="1"
+                                              Width="12" Height="150"
+                                              Margin="12,0,0,0"
+                                              ClipToBounds="True">
+                                            <Rectangle>
+                                                <Rectangle.Fill>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                        <GradientStop Color="#FFFF0000" Offset="0" />
+                                                        <GradientStop Color="#FFFFFF00" Offset="0.17" />
+                                                        <GradientStop Color="#FF00FF00" Offset="0.33" />
+                                                        <GradientStop Color="#FF00FFFF" Offset="0.5" />
+                                                        <GradientStop Color="#FF0000FF" Offset="0.67" />
+                                                        <GradientStop Color="#FFFF00FF" Offset="0.83" />
+                                                        <GradientStop Color="#FFFF0000" Offset="1" />
+                                                    </LinearGradientBrush>
+                                                </Rectangle.Fill>
+                                            </Rectangle>
+
+                                            <Border Height="3"
+                                                    Background="White"
+                                                    BorderBrush="{DynamicResource Antd.colorBorder}"
+                                                    BorderThickness="1"
+                                                    HorizontalAlignment="Stretch"
+                                                    VerticalAlignment="Top"
+                                                    Margin="0,-1,0,0"
+                                                    IsHitTestVisible="False">
+                                                <Border.RenderTransform>
+                                                    <TranslateTransform
+                                                        X="0"
+                                                        Y="{Binding HueOffset, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Antd.HueY}}" />
+                                                </Border.RenderTransform>
+                                            </Border>
+                                        </Grid>
+                                    </Grid>
+
+                                    <ItemsControl ItemsSource="{TemplateBinding Presets}" Margin="0,12,0,0">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <antd:ColorPresetButton Swatch="{Binding}" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </Popup>
+                    </Grid>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="CanClear" Value="False">
+                            <Setter TargetName="PART_ClearButton" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="CanClear" Value="True">
+                            <Setter TargetName="PART_ClearButton" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>
