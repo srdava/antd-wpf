@@ -119,7 +119,7 @@ namespace Antd.Wpf.Controls
             get
             {
                 return double.IsNaN(ItemSpacing)
-                    ? ThemeManager.Current.Snapshot.Tokens.SizeLG
+                    ? ThemeScope.ResolveSnapshot(this).Tokens.SizeLG
                     : ItemSpacing;
             }
         }
@@ -532,7 +532,7 @@ namespace Antd.Wpf.Controls
 
         public void UpdateVisualState()
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             AliasToken t = snapshot.Tokens;
 
             SetValue(LabelBrushKey, snapshot.Brush("colorText"));

@@ -110,7 +110,7 @@ namespace Antd.Wpf.Controls
 
         public void UpdateVisualState()
         {
-            AliasToken t = ThemeManager.Current.Snapshot.Tokens;
+            AliasToken t = ThemeScope.ResolveSnapshot(this).Tokens;
             SetCurrentValue(FontSizeProperty, t.FontSize);
             SetCurrentValue(BackgroundProperty, Brushes.Transparent);
             SetCurrentValue(PaddingProperty, new Thickness(0));
@@ -229,7 +229,7 @@ namespace Antd.Wpf.Controls
 
         public void UpdateVisualState()
         {
-            AliasToken t = ThemeManager.Current.Snapshot.Tokens;
+            AliasToken t = ThemeScope.ResolveSnapshot(this).Tokens;
             SetCurrentValue(FontSizeProperty, t.FontSize);
             SetCurrentValue(PaddingProperty, new Thickness(0));
         }

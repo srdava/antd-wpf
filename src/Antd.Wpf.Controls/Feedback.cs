@@ -249,7 +249,7 @@ namespace Antd.Wpf.Controls
 
         public void UpdateVisualState()
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             AliasToken t = snapshot.Tokens;
 
             bool described = !string.IsNullOrEmpty(Description) && !Banner;
@@ -517,7 +517,7 @@ namespace Antd.Wpf.Controls
 
         public void UpdateVisualState()
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             AliasToken t = snapshot.Tokens;
 
             bool numeral = Status == ResultStatus.NotFound || Status == ResultStatus.ServerError;

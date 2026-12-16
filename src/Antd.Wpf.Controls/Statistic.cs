@@ -125,7 +125,7 @@ namespace Antd.Wpf.Controls
 
         public void UpdateVisualState()
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
 
             string text = Precision >= 0
                 ? Value.ToString("N" + Precision.ToString(CultureInfo.InvariantCulture), CultureInfo.CurrentCulture)

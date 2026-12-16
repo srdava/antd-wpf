@@ -71,11 +71,11 @@ namespace Antd.Wpf.Controls
 
         private void ResolveSpacing()
         {
-            double value = ThemeManager.Current.Snapshot.Tokens.Size;
+            double value = ThemeScope.ResolveSnapshot(this).Tokens.Size;
             switch (Size)
             {
-                case AntdSize.Small: value = ThemeManager.Current.Snapshot.Tokens.SizeXS; break;
-                case AntdSize.Large: value = ThemeManager.Current.Snapshot.Tokens.SizeLG; break;
+                case AntdSize.Small: value = ThemeScope.ResolveSnapshot(this).Tokens.SizeXS; break;
+                case AntdSize.Large: value = ThemeScope.ResolveSnapshot(this).Tokens.SizeLG; break;
             }
 
             _resolved = value;

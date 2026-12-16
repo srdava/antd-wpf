@@ -174,7 +174,7 @@ namespace Antd.Wpf.Controls
 
         protected override void OnRender(DrawingContext dc)
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             Brush filled = snapshot.Brush(IsEnabled ? "gold" : "colorTextDisabled");
             Brush empty = snapshot.Brush("colorFill");
 

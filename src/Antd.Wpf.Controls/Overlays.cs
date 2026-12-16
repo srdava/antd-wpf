@@ -455,7 +455,7 @@ namespace Antd.Wpf.Controls
         }
         public virtual void UpdateVisualState()
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             AliasToken t = snapshot.Tokens;
 
             SetCurrentValue(FontSizeProperty, t.FontSize);
@@ -832,7 +832,7 @@ namespace Antd.Wpf.Controls
         {
             base.UpdateVisualState();
 
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             SetValue(DescriptionVisibilityKey,
                 Description != null ? Visibility.Visible : Visibility.Collapsed);
             SetValue(IconVisibilityKey, ShowIcon ? Visibility.Visible : Visibility.Collapsed);

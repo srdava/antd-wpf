@@ -115,7 +115,7 @@ namespace Antd.Wpf.Controls
             double height = ActualHeight;
             if (width <= 0 || height <= 0) return;
 
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             BaseBrush = snapshot.Brush("colorBorderSecondary");
 
             double inset = BeamThickness / 2;

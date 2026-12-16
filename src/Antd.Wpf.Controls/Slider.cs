@@ -62,7 +62,7 @@ namespace Antd.Wpf.Controls
 
         public void UpdateVisualState()
         {
-            AliasToken t = ThemeManager.Current.Snapshot.Tokens;
+            AliasToken t = ThemeScope.ResolveSnapshot(this).Tokens;
             SetValue(TrackThicknessKey, Size == AntdSize.Small ? 2.0 : 4.0);
             SetValue(ThumbSizeKey, Size == AntdSize.Small ? 10.0 : 14.0);
             SetCurrentValue(MinHeightProperty, ThumbSize + t.SizeXS);

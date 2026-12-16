@@ -148,7 +148,7 @@ namespace Antd.Wpf.Controls
 
         public void UpdateVisualState()
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             SetCurrentValue(BackgroundProperty, snapshot.Brush("colorBgContainer"));
             SetCurrentValue(ModuleBrushProperty, snapshot.Brush("colorText"));
         }

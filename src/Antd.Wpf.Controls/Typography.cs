@@ -98,7 +98,7 @@ namespace Antd.Wpf.Controls
 
         public void UpdateVisualState()
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             AliasToken t = snapshot.Tokens;
 
             string colorKey;
@@ -152,7 +152,7 @@ namespace Antd.Wpf.Controls
 
         public void UpdateVisualState()
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             AliasToken t = snapshot.Tokens;
 
             int level = Level < 1 ? 1 : (Level > 5 ? 5 : Level);
@@ -204,7 +204,7 @@ namespace Antd.Wpf.Controls
 
         public void UpdateVisualState()
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             AliasToken t = snapshot.Tokens;
 
             string colorKey;
@@ -277,7 +277,7 @@ namespace Antd.Wpf.Controls
 
         public void UpdateVisualState()
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
 
             string key = Disabled ? "colorTextDisabled" : (IsMouseOver ? "colorLinkHover" : "colorLink");
             SetCurrentValue(ForegroundProperty, snapshot.Brush(key));

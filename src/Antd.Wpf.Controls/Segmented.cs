@@ -67,7 +67,7 @@ namespace Antd.Wpf.Controls
 
         public void UpdateVisualState()
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             SetValue(TrackCornerRadiusKey, new CornerRadius(snapshot.Tokens.BorderRadius));
             SetValue(ItemCornerRadiusKey, new CornerRadius(snapshot.Tokens.BorderRadiusSM));
             SetValue(ItemFontSizeKey, snapshot.Tokens.FontSize);

@@ -142,6 +142,7 @@ namespace Antd.Wpf.SmokeTests
             CheckSelectListTakeover();
             CheckSelectListKeyboard();
             CheckThemeScope();
+            CheckThemeScopeStateColors();
             CheckMonthPicker();
             CheckTableEditAndPaging();
             CheckPaginationExtras();
@@ -5480,6 +5481,97 @@ namespace Antd.Wpf.SmokeTests
             }
 
             open.SetValue(field, false, null);
+            DoEvents();
+            Pump(120);
+            host.Close();
+        }
+
+        // ---------------------------------------------------------------- theme scope state colours
+
+        private static void CheckThemeScopeStateColors()
+        {
+            var button = new AntdButton { Content = "primary", Variant = ButtonVariant.Primary };
+            var tag = new Tag { Content = "tag", Color = AntdTagColor.Processing };
+            var select = new Select { Width = 160 };
+            select.Items.Add("a");
+            select.Items.Add("b");
+
+            var scope = new ThemeScope
+            {
+                Mode = ThemeScopeMode.Dark,
+                Content = new StackPanel { Children = { button, tag, select } }
+            };
+            var host = new Window
+            {
+                Width = 480, Height = 320, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = scope
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+            Pump(250);
+
+            ThemeSnapshot scoped = ThemeScope.GetSnapshot(button);
+            ThemeSnapshot ambient = ThemeManager.Current.Snapshot;
+
+            Check("scope snapshot is inherited by descendants",
+                scoped != null && scoped.IsDark, scoped == null ? "missing" : scoped.IsDark.ToString());
+            Check("scope snapshot differs from the ambient theme",
+                scoped != null && !ReferenceEquals(scoped, ambient) && scoped.IsDark != ambient.IsDark,
+                scoped == null ? "missing" : "different");
+
+            var darkPrimary = scoped.Brush("colorPrimary") as SolidColorBrush;
+            var ambientPrimary = ambient.Brush("colorPrimary") as SolidColorBrush;
+            var buttonBg = button.Background as SolidColorBrush;
+            Check("button state colour resolves from the scope",
+                buttonBg != null && darkPrimary != null && buttonBg.Color == darkPrimary.Color
+                    && ambientPrimary != null && buttonBg.Color != ambientPrimary.Color,
+                buttonBg == null ? "no brush" : buttonBg.Color.ToString());
+
+            var darkTagBg = scoped.Brush("colorPrimaryBg") as SolidColorBrush;
+            var tagBg = tag.TagBackground as SolidColorBrush;
+            Check("tag state colour resolves from the scope",
+                tagBg != null && darkTagBg != null && tagBg.Color == darkTagBg.Color,
+                tagBg == null ? "no brush" : tagBg.Color.ToString());
+
+            scope.Mode = ThemeScopeMode.Light;
+            DoEvents();
+            Pump(200);
+
+            ThemeSnapshot lightScoped = ThemeScope.GetSnapshot(button);
+            var lightPrimary = lightScoped == null ? null : lightScoped.Brush("colorPrimary") as SolidColorBrush;
+            var lightButtonBg = button.Background as SolidColorBrush;
+            Check("switching the scope refreshes computed colours",
+                lightScoped != null && !lightScoped.IsDark && lightButtonBg != null
+                    && lightPrimary != null && lightButtonBg.Color == lightPrimary.Color,
+                lightButtonBg == null ? "no brush" : lightButtonBg.Color.ToString());
+
+            scope.Mode = ThemeScopeMode.Inherit;
+            DoEvents();
+            Pump(200);
+
+            Check("inherit clears the scope snapshot for descendants",
+                ThemeScope.GetSnapshot(button) == null && ReferenceEquals(ThemeScope.ResolveSnapshot(button), ambient),
+                ThemeScope.GetSnapshot(button) == null ? "cleared" : "still set");
+
+            scope.Mode = ThemeScopeMode.Dark;
+            DoEvents();
+            Pump(200);
+
+            select.IsDropDownOpen = true;
+            DoEvents();
+            Pump(350);
+
+            var popup = ((Control)select).Template.FindName("PART_Popup", select) as System.Windows.Controls.Primitives.Popup;
+            var panel = popup == null ? null : popup.Child as FrameworkElement;
+            var popupRes = panel == null ? null : panel.TryFindResource("Antd.colorBgContainer") as SolidColorBrush;
+            ThemeSnapshot selectScope = ThemeScope.GetSnapshot(select);
+            var darkBg = selectScope == null ? null : selectScope.Brush("colorBgContainer") as SolidColorBrush;
+            Check("popup content resolves the scoped token",
+                popupRes != null && darkBg != null && popupRes.Color == darkBg.Color,
+                popupRes == null ? "missing" : popupRes.Color.ToString());
+
+            select.IsDropDownOpen = false;
             DoEvents();
             Pump(120);
             host.Close();

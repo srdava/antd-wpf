@@ -138,7 +138,7 @@ namespace Antd.Wpf.Controls
 
         public void UpdateVisualState()
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
 
             bool visible = Dot || (Count > 0 || (ShowZero && Count == 0));
             SetValue(IsBadgeVisibleKey, visible);

@@ -109,7 +109,7 @@ namespace Antd.Wpf.Controls
 
         private void OnThemeChanged()
         {
-            _resolvedGap = ThemeManager.Current.Snapshot.Tokens.Size;
+            _resolvedGap = ThemeScope.ResolveSnapshot(this).Tokens.Size;
             InvalidateMeasure();
         }
 

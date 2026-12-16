@@ -22,6 +22,7 @@ namespace Antd.Wpf.Controls
             if (changed == null) throw new ArgumentNullException("changed");
 
             var descriptor = DependencyPropertyDescriptor.FromProperty(property, target.GetType());
+            descriptor = DependencyPropertyDescriptor.FromProperty(property, property.OwnerType);
             if (descriptor == null) return new Subscription(null, null, null);
 
             EventHandler handler = delegate { changed(); };

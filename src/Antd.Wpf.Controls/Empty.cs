@@ -90,7 +90,7 @@ namespace Antd.Wpf.Controls
 
         public void UpdateVisualState()
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             SetValue(DescriptionBrushKey, snapshot.Brush("colorTextTertiary"));
             SetValue(ImageBrushKey, snapshot.Brush("colorTextQuaternary"));
         }

@@ -129,7 +129,7 @@ namespace Antd.Wpf.Controls
 
         public void UpdateVisualState()
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             SetValue(LineBrushKey, snapshot.Brush("colorSplit"));
             SetValue(TextBrushKey, snapshot.Brush(PlainText ? "colorText" : "colorTextHeading"));
             // antd: .ant-divider-inner-text uses fontSizeLG (16) and weight 500; plain text

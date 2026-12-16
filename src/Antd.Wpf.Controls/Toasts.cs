@@ -389,7 +389,7 @@ namespace Antd.Wpf.Controls
                 }
             }
 
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(_window);
             TextBlock text;
             FrameworkElement item = BuildMessage(content, type, snapshot, out text);
 
@@ -408,7 +408,7 @@ namespace Antd.Wpf.Controls
 
         public ToastHandle AddNotification(NotificationConfig config)
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(_window);
 
             ToastEntry entry = null;
             FrameworkElement item = BuildNotification(config, snapshot, delegate { RemoveEntry(entry); });

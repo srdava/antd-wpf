@@ -163,7 +163,7 @@ namespace Antd.Wpf.Controls
 
         public virtual void UpdateVisualState()
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             AliasToken t = snapshot.Tokens;
 
             SetCurrentValue(MaskBrushProperty, snapshot.Brush("colorBgMask"));

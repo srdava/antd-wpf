@@ -123,7 +123,7 @@ namespace Antd.Wpf.Controls
 
         public void UpdateVisualState()
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             double size = Size <= 0 ? 32 : Size;
 
             SetValue(AvatarBackgroundKey, snapshot.Brush("colorTextQuaternary"));

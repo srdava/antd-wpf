@@ -315,7 +315,7 @@ namespace Antd.Wpf.Controls
         /// <summary>Recomputes every visual value from the active theme snapshot.</summary>
         public void UpdateVisualState()
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             AliasToken t = snapshot.Tokens;
 
             bool focused = IsKeyboardFocusWithin;

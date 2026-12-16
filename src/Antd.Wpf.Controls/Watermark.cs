@@ -99,7 +99,7 @@ namespace Antd.Wpf.Controls
                 return;
             }
 
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             double fontSize = double.IsNaN(WatermarkFontSize) ? snapshot.Tokens.FontSize : WatermarkFontSize;
             double gap = Gap <= 0 ? 80 : Gap;
 

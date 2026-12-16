@@ -337,7 +337,7 @@ namespace Antd.Wpf.Controls
         {
             if (_tagHost == null) return;
 
-            var snapshot = ThemeManager.Current.Snapshot;
+            var snapshot = ThemeScope.ResolveSnapshot(this);
             string signature = SelectedItems.Count + "|" + MaxTagCount + "|" + IsMultiple + "|"
                                + snapshot.GetHashCode() + "|" + Metrics.FontSize(snapshot.Tokens, Size);
 
@@ -469,7 +469,7 @@ namespace Antd.Wpf.Controls
             header.SetValue(TextBlock.FontSizeProperty, 12.0);
             header.SetValue(TextBlock.FontWeightProperty, FontWeights.SemiBold);
             header.SetValue(TextBlock.MarginProperty, new Thickness(4, 6, 4, 2));
-            header.SetValue(TextBlock.ForegroundProperty, ThemeManager.Current.Snapshot.Brush("colorTextTertiary"));
+            header.SetValue(TextBlock.ForegroundProperty, ThemeScope.ResolveSnapshot(this).Brush("colorTextTertiary"));
 
             var style = new GroupStyle { HeaderTemplate = new DataTemplate { VisualTree = header } };
                         GroupStyle.Clear();
@@ -1044,7 +1044,7 @@ namespace Antd.Wpf.Controls
 
         public void UpdateVisualState()
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             AliasToken t = snapshot.Tokens;
 
             bool focused = IsKeyboardFocusWithin || IsDropDownOpen;

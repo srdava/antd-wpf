@@ -69,7 +69,7 @@ namespace Antd.Wpf.Controls
 
         private void UpdateVisualState()
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             bool active = IsMouseOver || IsDragging;
 
             BarBrush = snapshot.Brush(active ? "colorPrimary" : "colorSplit");

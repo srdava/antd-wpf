@@ -295,7 +295,7 @@ private static void OnDropDownChanged(DependencyObject d, DependencyPropertyChan
 
         private void UpdateVisualState()
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             AliasToken t = snapshot.Tokens;
 
             string borderKey = !IsEnabled ? "colorBorderDisabled"

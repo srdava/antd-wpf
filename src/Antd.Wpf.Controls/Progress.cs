@@ -111,7 +111,7 @@ namespace Antd.Wpf.Controls
         {
             // FontSize is layout state: changing it from OnRender would invalidate layout while
             // painting and could re-arrange this control wider than its parent.
-            SetCurrentValue(FontSizeProperty, ThemeManager.Current.Snapshot.Tokens.FontSize);
+            SetCurrentValue(FontSizeProperty, ThemeScope.ResolveSnapshot(this).Tokens.FontSize);
             InvalidateMeasure();
             InvalidateVisual();
         }
@@ -134,7 +134,7 @@ namespace Antd.Wpf.Controls
 
         protected override Size MeasureOverride(Size availableSize)
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             double fontSize = snapshot.Tokens.FontSize;
 
             if (Type == AntdProgressType.Circle)
@@ -149,7 +149,7 @@ namespace Antd.Wpf.Controls
 
         protected override void OnRender(DrawingContext drawingContext)
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             double percent = Math.Max(0, Math.Min(100, Percent)) / 100.0;
 
             Brush fill = ResolveFillBrush(snapshot);

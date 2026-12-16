@@ -126,7 +126,7 @@ namespace Antd.Wpf.Controls
 
         protected override void OnRender(DrawingContext dc)
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             Brush brush = snapshot.Brush("colorFillTertiary");
             double radius = snapshot.Tokens.BorderRadiusSM;
 

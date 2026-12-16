@@ -80,7 +80,7 @@ namespace Antd.Wpf.Controls.Internal
                 return;
             }
 
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             int level = table.GetTreeLevel(item);
             bool hasChildren = table.TreeHasChildren(item);
             bool expanded = table.IsTreeNodeExpanded(item);

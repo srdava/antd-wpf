@@ -333,7 +333,7 @@ private static void OnDropDownChanged(DependencyObject d, DependencyPropertyChan
 
         private void UpdateVisualState()
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             AliasToken t = snapshot.Tokens;
 
             bool focused = _editor != null && _editor.IsKeyboardFocusWithin;

@@ -54,7 +54,7 @@ namespace Antd.Wpf.Controls
 
         private void ApplyBackground()
         {
-            SetCurrentValue(BackgroundProperty, ThemeManager.Current.Snapshot.Brush("colorBgLayout"));
+            SetCurrentValue(BackgroundProperty, ThemeScope.ResolveSnapshot(this).Brush("colorBgLayout"));
         }
 
         protected override Size MeasureOverride(Size availableSize)
@@ -213,7 +213,7 @@ namespace Antd.Wpf.Controls
 
         private void ApplyTheme()
         {
-            SetCurrentValue(BackgroundProperty, ThemeManager.Current.Snapshot.Brush("colorBgContainer"));
+            SetCurrentValue(BackgroundProperty, ThemeScope.ResolveSnapshot(this).Brush("colorBgContainer"));
         }
     }
 
@@ -238,10 +238,10 @@ namespace Antd.Wpf.Controls
 
         private void ApplyTheme()
         {
-            AliasToken t = ThemeManager.Current.Snapshot.Tokens;
+            AliasToken t = ThemeScope.ResolveSnapshot(this).Tokens;
             SetCurrentValue(MinHeightProperty, 64.0);
             SetCurrentValue(PaddingProperty, new Thickness(t.PaddingLG, 0, t.PaddingLG, 0));
-            SetCurrentValue(BackgroundProperty, ThemeManager.Current.Snapshot.Brush("colorBgContainer"));
+            SetCurrentValue(BackgroundProperty, ThemeScope.ResolveSnapshot(this).Brush("colorBgContainer"));
         }
     }
 
@@ -266,9 +266,9 @@ namespace Antd.Wpf.Controls
 
         private void ApplyTheme()
         {
-            AliasToken t = ThemeManager.Current.Snapshot.Tokens;
+            AliasToken t = ThemeScope.ResolveSnapshot(this).Tokens;
             SetCurrentValue(PaddingProperty, new Thickness(t.PaddingLG));
-            SetCurrentValue(BackgroundProperty, ThemeManager.Current.Snapshot.Brush("colorBgLayout"));
+            SetCurrentValue(BackgroundProperty, ThemeScope.ResolveSnapshot(this).Brush("colorBgLayout"));
         }
     }
 
@@ -293,7 +293,7 @@ namespace Antd.Wpf.Controls
 
         private void ApplyTheme()
         {
-            SetCurrentValue(PaddingProperty, new Thickness(ThemeManager.Current.Snapshot.Tokens.PaddingLG));
+            SetCurrentValue(PaddingProperty, new Thickness(ThemeScope.ResolveSnapshot(this).Tokens.PaddingLG));
         }
     }
 }

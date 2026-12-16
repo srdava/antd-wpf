@@ -117,8 +117,7 @@ Table 的固定列与展开行、Form 的异步校验。下面是**仍然缺**�
 `ThemeScope` 让子树使用另一套 token：`antd:ThemeScope Mode="Dark"`。
 `SystemTheme.IsDarkMode` / `SystemTheme.Config()` 读取 Windows 应用模式。
 
-**已知限制**：控件里用 C# 计算的状态色（按钮 hover、标签态等）读的是全局快照，
-不跟随作用域；只有 XAML 的 `{DynamicResource Antd.*}` 会跟随。
+**双通道已打通**：`ThemeScope` 同时发布可继承的 `Snapshot` 附加属性，控件里的 C# 状态色通过 `ThemeScope.ResolveSnapshot(this)` 解析，与 XAML 的 `{DynamicResource Antd.*}` 取同一份快照；作用域切换 Dark → Light → Inherit 时两路同步刷新。
 
 ## 能力边界（做了但与 antd 有差距）
 

@@ -50,7 +50,7 @@
 
 ## 已知限制（请在选型时确认）
 
-1. **ThemeScope 只影响 XAML 的 `{DynamicResource Antd.*}`**。控件里用 C# 计算的状态色（按钮 hover、标签态）读全局快照，不跟随子树主题。
+1. **ThemeScope 已打通双通道**：XAML 的 `{DynamicResource Antd.*}` 与控件 C# 状态色（`ThemeScope.ResolveSnapshot(this)`）共用同一份作用域快照，子作用域可嵌套。
 2. **高对比度需宿主手动启用**：`HighContrastTheme.Apply` 不自动监听系统切换。
 3. **Table 分页是过滤而非按页取数**：十万行以上建议由宿主分页查询后赋值 `ItemsSource`。
 4. **Table 排序比较器使用反射**，大表排序有开销，尚未缓存 `PropertyInfo`。

@@ -11,22 +11,22 @@ namespace Antd.Wpf.Controls
     {
         /// <summary>Inherit from the ambient theme (no local dictionary).</summary>
         Inherit = 0,
-
         Light = 1,
-
         Dark = 2,
-
         /// <summary>Follow the Windows "app mode" setting.</summary>
         System = 3
     }
 
     /// <summary>
-    /// Applies a theme to a subtree by publishing the token dictionary on this element: every
-    /// <c>{DynamicResource Antd.*}</c> below it resolves locally, so a dark panel can live inside a
-    /// light window.
+    /// Applies a theme to a subtree.
     ///
-    /// Known limit: colours computed in C# (button hover, tag states) still read the global
-    /// <see cref="ThemeManager.Current"/> snapshot, so they do <b>not</b> follow a scope yet.
+    /// Two channels must agree, or a dark panel inside a light window only half-works:
+    ///  - XAML reads <c>{DynamicResource Antd.*}</c>, which resolves through this element's
+    ///    Resources dictionary;
+    ///  - C# state colours (button hover, tag states) call
+    ///    <see cref="ResolveSnapshot"/>, which reads the inherited <see cref="SnapshotProperty"/>.
+    ///
+    /// The snapshot and the resource dictionary are built once from the same token pass.
     /// </summary>
     public class ThemeScope : ContentControl
     {
@@ -45,6 +45,36 @@ namespace Antd.Wpf.Controls
             set { SetValue(ModeProperty, value); }
         }
 
+        /// <summary>
+        /// Inherited snapshot for code-driven colour lookup. Element property inheritance carries
+        /// it through the tree, so a control deep inside the scope (and every child in a popup
+        /// attached below it) resolves the scoped tokens instead of the window's.
+        /// </summary>
+        public static readonly DependencyProperty SnapshotProperty = DependencyProperty.RegisterAttached(
+            "Snapshot", typeof(ThemeSnapshot), typeof(ThemeScope),
+            new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.Inherits));
+
+        /// <summary>Reads the ambient snapshot attached by the nearest enclosing scope.</summary>
+        public static ThemeSnapshot GetSnapshot(DependencyObject element)
+        {
+            return element == null ? null : (ThemeSnapshot)element.GetValue(SnapshotProperty);
+        }
+
+        /// <summary>Sets the ambient snapshot; prefer driving it through <see cref="Mode"/>.</summary>
+        public static void SetSnapshot(DependencyObject element, ThemeSnapshot value)
+        {
+            if (element == null) throw new ArgumentNullException("element");
+
+            element.SetValue(SnapshotProperty, value);
+        }
+
+        /// <summary>The snapshot colours should resolve against for this element.</summary>
+        public static ThemeSnapshot ResolveSnapshot(DependencyObject element)
+        {
+            ThemeSnapshot scoped = GetSnapshot(element);
+            return scoped ?? ThemeManager.Current.Snapshot;
+        }
+
         private static void OnModeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             ((ThemeScope)d).Rebuild();
@@ -61,6 +91,7 @@ namespace Antd.Wpf.Controls
 
             if (mode == ThemeScopeMode.Inherit)
             {
+                ClearValue(SnapshotProperty);
                 Resources = null;
                 return;
             }
@@ -69,7 +100,10 @@ namespace Antd.Wpf.Controls
                 ? ThemeConfig.CreateDark()
                 : ThemeConfig.CreateDefault();
 
-            Resources = ThemeManager.ResourcesFor(config);
+            // One token pass feeds both channels: the C# snapshot and the XAML dictionary.
+            ThemeSnapshot snapshot = ThemeManager.CreateSnapshot(config);
+            SetValue(SnapshotProperty, snapshot);
+            Resources = ThemeManager.BuildResources(snapshot);
         }
 
         private static ThemeScopeMode Resolve(ThemeScopeMode mode)
@@ -78,7 +112,7 @@ namespace Antd.Wpf.Controls
             return SystemTheme.IsDarkMode ? ThemeScopeMode.Dark : ThemeScopeMode.Light;
         }
 
-        /// <summary>Re-reads the system setting; call after the user switches app mode.</summary>
+        /// <summary>Re-reads the system setting; call after the user switches an app mode.</summary>
         public void RefreshSystemMode()
         {
             if (Mode == ThemeScopeMode.System) Rebuild();

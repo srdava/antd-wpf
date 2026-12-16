@@ -274,7 +274,7 @@ namespace Antd.Wpf.Controls
 
         private void UpdateVisualState()
         {
-            ThemeSnapshot snapshot = ThemeManager.Current.Snapshot;
+            ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             AliasToken t = snapshot.Tokens;
 
             SetCurrentValue(FontSizeProperty, t.FontSize);
