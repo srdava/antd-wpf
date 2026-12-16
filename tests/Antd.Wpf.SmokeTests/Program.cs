@@ -143,6 +143,7 @@ namespace Antd.Wpf.SmokeTests
             CheckSelectListKeyboard();
             CheckThemeScope();
             CheckThemeScopeStateColors();
+            CheckTableSortHardening();
             CheckMonthPicker();
             CheckTableEditAndPaging();
             CheckPaginationExtras();
@@ -5575,6 +5576,174 @@ namespace Antd.Wpf.SmokeTests
             DoEvents();
             Pump(120);
             host.Close();
+        }
+
+        // ---------------------------------------------------------------- table sort hardening
+
+        private static void CheckTableSortHardening()
+        {
+            // 1) nulls: total order, no exception, paging stays distinct
+            var nulls = new System.Collections.ObjectModel.ObservableCollection<SortRow>();
+            nulls.Add(new SortRow { Name = "b" });
+            nulls.Add(new SortRow { Name = null });
+            nulls.Add(new SortRow { Name = "a" });
+            nulls.Add(new SortRow { Name = null });
+            nulls.Add(new SortRow { Name = "c" });
+
+            var table = new Antd.Wpf.Controls.Table { Width = 420, Height = 260, ItemsSource = nulls, PageSize = 2, PageIndex = 1 };
+            table.Columns.Add(new DataGridTextColumn { Header = "Name", Binding = new System.Windows.Data.Binding("Name") });
+
+            var host = new Window
+            {
+                Width = 620, Height = 400, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new Grid { Children = { table } }
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+            Pump(120);
+
+            var view = System.Windows.Data.CollectionViewSource.GetDefaultView(nulls);
+            view.SortDescriptions.Clear();
+            view.SortDescriptions.Add(new System.ComponentModel.SortDescription("Name", System.ComponentModel.ListSortDirection.Ascending));
+            table.ApplyPaging();
+            DoEvents();
+            Pump(150);
+
+            Check("nulls sort without throwing (page 1 has two rows)", table.Items.Count == 2, table.Items.Count.ToString());
+            bool pageOk = table.Items.Count == 2
+                && table.Items.Cast<SortRow>().All(r => r.Name == null);
+            Check("nulls lead the ascending page", pageOk,
+                table.Items.Cast<SortRow>().Select(r => r.Name ?? "<null>").Aggregate("", (acc, n) => acc + n + ","));
+
+            table.PageIndex = 2;
+            DoEvents();
+            Pump(150);
+            Check("page 2 continues past the nulls",
+                table.Items.Count == 2 && table.Items.Cast<SortRow>().All(r => r.Name == "a" || r.Name == "b")
+                || table.Items.Cast<SortRow>().All(r => r.Name != null),
+                table.Items.Cast<SortRow>().Select(r => r.Name ?? "<null>").Aggregate("", (acc, n) => acc + n + ","));
+
+            view.SortDescriptions.Clear();
+            view.Refresh();
+            host.Close();
+
+            // 2) nested property path
+            var nested = new System.Collections.ObjectModel.ObservableCollection<NestedSortRow>();
+            nested.Add(new NestedSortRow { Group = new SortGroup { Name = "b" }, Name = "b-row" });
+            nested.Add(new NestedSortRow { Group = new SortGroup { Name = "a" }, Name = "a-row" });
+            nested.Add(new NestedSortRow { Group = new SortGroup { Name = "d" }, Name = "d-row" });
+            nested.Add(new NestedSortRow { Group = new SortGroup { Name = "c" }, Name = "c-row" });
+
+            var nestedTable = new Antd.Wpf.Controls.Table { Width = 420, Height = 260, ItemsSource = nested, PageSize = 2, PageIndex = 1 };
+            nestedTable.Columns.Add(new DataGridTextColumn { Header = "Name", Binding = new System.Windows.Data.Binding("Name") });
+
+            var host2 = new Window
+            {
+                Width = 620, Height = 400, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new Grid { Children = { nestedTable } }
+            };
+            host2.Show();
+            DoEvents();
+            host2.UpdateLayout();
+            Pump(120);
+
+            var nestedView = System.Windows.Data.CollectionViewSource.GetDefaultView(nested);
+            nestedView.SortDescriptions.Clear();
+            nestedView.SortDescriptions.Add(new System.ComponentModel.SortDescription("Group.Name", System.ComponentModel.ListSortDirection.Ascending));
+            nestedTable.ApplyPaging();
+            DoEvents();
+            Pump(150);
+
+            var firstPageNested = nestedTable.Items.Cast<NestedSortRow>().Select(r => r.Group.Name).ToList();
+            Check("nested property path sorts the paging window",
+                firstPageNested.Count == 2 && firstPageNested.Contains("a") && firstPageNested.Contains("b"),
+                string.Join(",", firstPageNested.ToArray()));
+
+            nestedView.SortDescriptions.Clear();
+            nestedView.Refresh();
+            host2.Close();
+
+            // 3) IEnumerable (not IList) source and RowFilter compose with paging
+            var seq = Enumerable.Range(0, 25).Select(i => new SortRow { Id = i, Name = "n" + i.ToString("00") }).ToList();
+            var seqView = new Antd.Wpf.Controls.Table { Width = 420, Height = 260, ItemsSource = seq.AsEnumerable(), PageSize = 10, PageIndex = 1 };
+            seqView.Columns.Add(new DataGridTextColumn { Header = "Name", Binding = new System.Windows.Data.Binding("Name") });
+
+            var host3 = new Window
+            {
+                Width = 620, Height = 400, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new Grid { Children = { seqView } }
+            };
+            host3.Show();
+            DoEvents();
+            host3.UpdateLayout();
+            Pump(120);
+
+            Check("IEnumerable source pages on page 1", seqView.Items.Count == 10, seqView.Items.Count.ToString());
+
+            seqView.PageIndex = 3;
+            DoEvents();
+            Pump(150);
+            Check("IEnumerable source keeps the remainder page", seqView.Items.Count == 5, seqView.Items.Count.ToString());
+
+            seqView.PageIndex = 1;
+            seqView.RowFilter = delegate(object item) { return ((SortRow)item).Id % 2 == 0; };
+            DoEvents();
+            Pump(150);
+
+            Check("row filter composes with the paging window",
+                seqView.Items.Count == 10 && seqView.Items.Cast<SortRow>().All(r => r.Id % 2 == 0),
+                seqView.Items.Count.ToString());
+
+            seqView.PageIndex = 2;
+            DoEvents();
+            Pump(150);
+            Check("row filter shrinks the last page",
+                seqView.Items.Count == 3 && seqView.Items.Cast<SortRow>().All(r => r.Id % 2 == 0),
+                seqView.Items.Count.ToString());
+
+            seqView.RowFilter = null;
+            host3.Close();
+
+            // 4) 10,000 rows: sort + page timing (recorded, loose guard against pathological slowness)
+            var big = new List<SortRow>();
+            var random = new Random(7);
+            for (int i = 0; i < 10000; i++) big.Add(new SortRow { Id = i, Name = "row" + random.Next(10000).ToString("0000") });
+            var bigTable = new Antd.Wpf.Controls.Table { Width = 420, Height = 260, ItemsSource = big, PageSize = 20, PageIndex = 1 };
+            bigTable.Columns.Add(new DataGridTextColumn { Header = "Name", Binding = new System.Windows.Data.Binding("Name") });
+            var bigView = System.Windows.Data.CollectionViewSource.GetDefaultView(big);
+            bigView.SortDescriptions.Clear();
+            bigView.SortDescriptions.Add(new System.ComponentModel.SortDescription("Name", System.ComponentModel.ListSortDirection.Ascending));
+
+            bigTable.ApplyPaging(); // warm-up: JIT + accessor cache
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            bigTable.ApplyPaging();
+            bigTable.PageIndex = 2;
+            bigTable.ApplyPaging();
+            watch.Stop();
+
+            Console.WriteLine("sort+page 10000 rows: " + watch.ElapsedMilliseconds + " ms");
+            Check("10,000 rows sort + page stays under the guard", watch.ElapsedMilliseconds < 500,
+                watch.ElapsedMilliseconds + " ms");
+
+            bigView.SortDescriptions.Clear();
+        }
+
+        private sealed class SortRow
+        {
+            public int Id { get; set; }
+            public string Name { get; set; }
+        }
+
+        private sealed class SortGroup
+        {
+            public string Name { get; set; }
+        }
+
+        private sealed class NestedSortRow
+        {
+            public SortGroup Group { get; set; }
+            public string Name { get; set; }
         }
 
         private static void DoEvents()

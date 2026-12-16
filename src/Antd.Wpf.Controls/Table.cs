@@ -77,6 +77,20 @@ namespace Antd.Wpf.Controls
             set { SetValue(PageSizeProperty, value); }
         }
 
+        public static readonly DependencyProperty RowFilterProperty = DependencyProperty.Register(
+            "RowFilter", typeof(Predicate<object>), typeof(Table),
+            new FrameworkPropertyMetadata(null, OnPagingChanged));
+
+        /// <summary>
+        /// Extra row predicate (search / filter) that composes with the paging window instead of
+        /// overwriting it: rows failing it are skipped before the page is cut.
+        /// </summary>
+        public Predicate<object> RowFilter
+        {
+            get { return (Predicate<object>)GetValue(RowFilterProperty); }
+            set { SetValue(RowFilterProperty, value); }
+        }
+
         public static readonly DependencyProperty PageIndexProperty = DependencyProperty.Register(
             "PageIndex", typeof(int), typeof(Table),
             new FrameworkPropertyMetadata(1, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault,
@@ -167,9 +181,11 @@ namespace Antd.Wpf.Controls
             if (view == null) return;
 
             int size = PageSize;
+            Predicate<object> rowFilter = RowFilter;
+
             if (size <= 0)
             {
-                view.Filter = null;
+                view.Filter = rowFilter;
                 view.Refresh();
                 return;
             }
@@ -177,23 +193,30 @@ namespace Antd.Wpf.Controls
             // Paging follows the sorted order, not the source order: source indices put unrelated
             // rows on page two once a sort is applied. Order first, then filter by a precomputed
             // window so the predicate stays pure.
-            var source = ItemsSource as System.Collections.IList;
+            var source = ItemsSource as IEnumerable;
             if (source == null) return;
 
-            var ordered = new System.Collections.Generic.List<object>(source.Count);
-            foreach (object item in source) ordered.Add(item);
+            var ordered = new List<object>();
+            var collection = source as ICollection;
+            if (collection != null) ordered.Capacity = collection.Count;
+
+            foreach (object item in source)
+            {
+                if (rowFilter != null && !rowFilter(item)) continue;
+                ordered.Add(item);
+            }
 
             if (view.SortDescriptions.Count > 0)
             {
-                var sorts = new System.ComponentModel.SortDescription[view.SortDescriptions.Count];
+                var sorts = new SortDescription[view.SortDescriptions.Count];
                 view.SortDescriptions.CopyTo(sorts, 0);
-                ordered.Sort(delegate(object left, object right) { return Compare(left, right, sorts); });
+                ordered = SortByDescriptions(ordered, sorts);
             }
 
             int page = PageIndex < 1 ? 1 : PageIndex;
             int skip = (page - 1) * size;
 
-            var window = new System.Collections.Generic.HashSet<object>();
+            var window = new HashSet<object>(new RowKeyComparer());
             for (int i = skip; i < ordered.Count && i < skip + size; i++) window.Add(ordered[i]);
 
             view.Filter = delegate(object item) { return window.Contains(item); };
@@ -201,29 +224,145 @@ namespace Antd.Wpf.Controls
         }
 
         /// <summary>Orders two rows by the view's sort descriptions.</summary>
-        private static int Compare(object left, object right, System.ComponentModel.SortDescription[] sorts)
+        private static List<object> SortByDescriptions(List<object> rows, SortDescription[] sorts)
         {
-            foreach (System.ComponentModel.SortDescription sort in sorts)
+            int count = rows.Count;
+            if (count < 2) return rows;
+
+            // Read each sort key once per row instead of twice per comparison: 10,000 rows drop
+            // from ~260k reflection lookups to 10k, which is what made big-table sorting slow.
+            var keys = new object[count][];
+            for (int i = 0; i < count; i++)
             {
-                object a = Read(left, sort.PropertyName);
-                object b = Read(right, sort.PropertyName);
-
-                var comparable = a as System.IComparable;
-                int result = comparable != null ? comparable.CompareTo(b) : 0;
-                if (result == 0) continue;
-
-                return sort.Direction == System.ComponentModel.ListSortDirection.Descending ? -result : result;
+                object item = rows[i];
+                var rowKeys = new object[sorts.Length];
+                for (int k = 0; k < sorts.Length; k++)
+                {
+                    rowKeys[k] = Read(item, sorts[k].PropertyName);
+                }
+                keys[i] = rowKeys;
             }
 
-            return 0;
+            var order = new int[count];
+            for (int i = 0; i < count; i++) order[i] = i;
+
+            Array.Sort(order, delegate(int x, int y)
+            {
+                object[] left = keys[x];
+                object[] right = keys[y];
+
+                for (int k = 0; k < sorts.Length; k++)
+                {
+                    int result = CompareValues(left[k], right[k]);
+                    if (result == 0) continue;
+
+                    return sorts[k].Direction == ListSortDirection.Descending ? -result : result;
+                }
+
+                return 0;
+            });
+
+            var sorted = new List<object>(count);
+            for (int i = 0; i < count; i++) sorted.Add(rows[order[i]]);
+            return sorted;
+        }
+
+        private static readonly Dictionary<string, PropertyInfo[]> AccessorCache = new Dictionary<string, PropertyInfo[]>(StringComparer.Ordinal);
+        private static readonly object AccessorLock = new object();
+
+        /// <summary>
+        /// Total order over possibly-null values. The old version returned 0 whenever the left
+        /// value was null, which broke anti-symmetry and made List.Sort throw or scramble rows on
+        /// data containing nulls.
+        /// </summary>
+        private static int CompareValues(object a, object b)
+        {
+            if (ReferenceEquals(a, b)) return 0;
+            if (a == null) return -1;
+            if (b == null) return 1;
+
+            var comparable = a as IComparable;
+            if (comparable != null)
+            {
+                try
+                {
+                    return comparable.CompareTo(b);
+                }
+                catch (ArgumentException)
+                {
+                    // Different types (string vs int): fall back to text so the order stays total.
+                }
+            }
+
+            return StringComparer.Ordinal.Compare(a.ToString(), b.ToString());
         }
 
         private static object Read(object item, string path)
         {
             if (item == null || string.IsNullOrEmpty(path)) return null;
 
-            var property = item.GetType().GetProperty(path);
-            return property == null ? null : property.GetValue(item, null);
+            PropertyInfo[] chain = GetAccessors(item.GetType(), path);
+            if (chain == null) return null;
+
+            object value = item;
+            for (int i = 0; i < chain.Length; i++)
+            {
+                if (value == null) return null;
+                value = chain[i].GetValue(value, null);
+            }
+
+            return value;
+        }
+
+        /// <summary>Cached property chain for a path such as "Owner.Name".</summary>
+        private static PropertyInfo[] GetAccessors(Type type, string path)
+        {
+            string key = type.FullName + "|" + path;
+
+            lock (AccessorLock)
+            {
+                PropertyInfo[] cached;
+                if (AccessorCache.TryGetValue(key, out cached)) return cached;
+
+                string[] parts = path.Split('.');
+                var chain = new PropertyInfo[parts.Length];
+                Type current = type;
+
+                for (int i = 0; i < parts.Length; i++)
+                {
+                    if (current == null) { chain = null; break; }
+
+                    PropertyInfo property = current.GetProperty(parts[i], BindingFlags.Public | BindingFlags.Instance);
+                    if (property == null) { chain = null; break; }
+
+                    chain[i] = property;
+                    current = property.PropertyType;
+                }
+
+                AccessorCache[key] = chain;
+                return chain;
+            }
+        }
+
+        /// <summary>Reference identity for objects, value equality for boxed structs.</summary>
+        private sealed class RowKeyComparer : IEqualityComparer<object>
+        {
+            public new bool Equals(object x, object y)
+            {
+                if (ReferenceEquals(x, y)) return true;
+                if (x == null || y == null) return false;
+
+                return x.GetType().IsValueType && x.Equals(y);
+            }
+
+            public int GetHashCode(object obj)
+            {
+                if (obj == null) return 0;
+
+                return obj.GetType().IsValueType
+                    ? obj.GetHashCode()
+                    : System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(obj);
+            }
         }
 
         public static readonly DependencyProperty IsEditableProperty = DependencyProperty.Register(
