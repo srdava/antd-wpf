@@ -185,7 +185,7 @@ Table 的固定列与展开行、Form 的异步校验。下面是**仍然缺**�
 ## 测试
 
 - `tests/Antd.Wpf.TokenParity`：536 token × 10 配置 × 双 TFM 逐值对拍。
-- `tests/Antd.Wpf.SmokeTests`：588 项断言（双 TFM）（控件行为 + 视觉规格 + 架构边界），双 TFM 通过，
+- `tests/Antd.Wpf.SmokeTests`：598 项断言（双 TFM）（控件行为 + 视觉规格 + 架构边界），双 TFM 通过，
   附带渲染截图与 `--metrics` 尺寸导出。
 - `tests/Antd.Wpf.FeedbackTests`：72 项断言（M4 反馈层：配色、尺寸、弹层锚定、焦点陷阱、
   Esc/遮罩关闭、toast 队列与自动关闭），双 TFM 通过，`--shot` 输出 `m4-*.png`。

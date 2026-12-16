@@ -64,6 +64,7 @@ namespace Antd.Wpf.UiTests
 
                     CheckSelectClicks(window, automation);
                     CheckModalConfirm(window, automation);
+                    CheckTableSortAndPaging(window, automation);
                 }
             }
             finally
@@ -164,6 +165,39 @@ namespace Antd.Wpf.UiTests
             Check("confirm callback runs after a real click", text == "ok", text);
         }
 
+
+        private static void CheckTableSortAndPaging(Window window, UIA3Automation automation)
+        {
+            AutomationElement table = window.FindFirstDescendant(cf => cf.ByAutomationId("DemoTable"));
+            Check("host exposes the table", table != null, table == null ? "missing" : "ok");
+            if (table == null) return;
+
+            AutomationElement header = table.FindFirstDescendant(cf => cf.ByControlType(ControlType.HeaderItem).And(cf.ByName("Name")));
+            Check("table header is addressable", header != null, header == null ? "missing" : "ok");
+            if (header == null) return;
+
+            header.Click();
+            Thread.Sleep(400);
+
+            AutomationElement sortInfo = window.FindFirstDescendant(cf => cf.ByAutomationId("SortInfo"));
+            string sortText = sortInfo == null ? "<missing>" : sortInfo.Name;
+            Check("clicking the header sorts the column", sortText.StartsWith("sort:Name"), sortText);
+
+            AutomationElement pager = window.FindFirstDescendant(cf => cf.ByAutomationId("DemoPager"));
+            Check("host exposes the pager", pager != null, pager == null ? "missing" : "ok");
+            if (pager == null) return;
+
+            AutomationElement page2 = pager.FindFirstDescendant(cf => cf.ByName("2"));
+            Check("pager exposes page 2", page2 != null, page2 == null ? "missing" : "ok");
+            if (page2 == null) return;
+
+            page2.Click();
+            Thread.Sleep(400);
+
+            AutomationElement rowInfo = window.FindFirstDescendant(cf => cf.ByAutomationId("RowInfo"));
+            string rowText = rowInfo == null ? "<missing>" : rowInfo.Name;
+            Check("paging shows the second page", rowText == "page:2:2", rowText);
+        }
         private static bool WaitFor(Func<bool> condition, int timeoutMs)
         {
             int waited = 0;

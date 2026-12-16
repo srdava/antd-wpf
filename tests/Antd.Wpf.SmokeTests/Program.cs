@@ -161,6 +161,7 @@ namespace Antd.Wpf.SmokeTests
             Run("CheckTreeLazyLoading", CheckTreeLazyLoading);
             Run("CheckClosableTabs", CheckClosableTabs);
             Run("CheckHighContrastMapping", CheckHighContrastMapping);
+            Run("CheckThemeWatchers", CheckThemeWatchers);
             Run("CheckAntdAppContext", CheckAntdAppContext);
             Run("CheckTableMultiSortPaging", CheckTableMultiSortPaging);
             Run("CheckTablePageCoercion", CheckTablePageCoercion);

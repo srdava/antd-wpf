@@ -790,6 +790,7 @@ M:Antd.Wpf.Controls.Row.BreakpointFor(System.Double) -> Antd.Wpf.Controls.Breakp
 M:Antd.Wpf.Controls.Segmented.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.SelectBase.CompleteLoadMore() -> System.Void
 M:Antd.Wpf.Controls.SelectBase.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.SelectBase.TryApplyRemoteResults(System.Int32, System.Collections.IEnumerable) -> System.Boolean
 M:Antd.Wpf.Controls.SelectBase.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.SelectItemCollection.Add(System.Object) -> System.Int32
 M:Antd.Wpf.Controls.SelectItemCollection.Clear() -> System.Void
@@ -809,6 +810,7 @@ M:Antd.Wpf.Controls.Steps.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.StepsItem.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Switch.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.SystemTheme.Config() -> Antd.Wpf.Theme.ThemeConfig
+M:Antd.Wpf.Controls.SystemTheme.WatchAppMode(System.Action<System.Boolean>) -> System.IDisposable
 M:Antd.Wpf.Controls.Table.CollapseAllNodes() -> System.Void
 M:Antd.Wpf.Controls.Table.ExpandAllNodes() -> System.Void
 M:Antd.Wpf.Controls.Table.ToggleNode(System.Object) -> System.Void
@@ -853,6 +855,7 @@ M:Antd.Wpf.Theme.ColorInterop.ToFrozenBrush(Antd.Wpf.Tokens.AntdColor) -> System
 M:Antd.Wpf.Theme.ColorInterop.ToMediaColor(Antd.Wpf.Tokens.AntdColor) -> System.Windows.Media.Color
 M:Antd.Wpf.Theme.HighContrastTheme.Apply(System.Windows.Application) -> System.Windows.ResourceDictionary
 M:Antd.Wpf.Theme.HighContrastTheme.Build() -> System.Windows.ResourceDictionary
+M:Antd.Wpf.Theme.HighContrastTheme.EnableAutoSync(System.Windows.Application) -> System.IDisposable
 M:Antd.Wpf.Theme.HighContrastTheme.Map(System.String) -> System.Windows.Media.Brush
 M:Antd.Wpf.Theme.HighContrastTheme.Remove(System.Windows.Application, System.Windows.ResourceDictionary) -> System.Void
 M:Antd.Wpf.Theme.Markup.BrushExtension.ProvideValue(System.IServiceProvider) -> System.Object
@@ -1332,6 +1335,7 @@ P:Antd.Wpf.Controls.SelectBase.MaxTagCount : System.Int32 [get;set]
 P:Antd.Wpf.Controls.SelectBase.Placeholder : System.String [get;set]
 P:Antd.Wpf.Controls.SelectBase.PlaceholderBrush : System.Windows.Media.Brush [get]
 P:Antd.Wpf.Controls.SelectBase.SearchDelay : System.Int32 [get;set]
+P:Antd.Wpf.Controls.SelectBase.SearchVersion : System.Int32 [get]
 P:Antd.Wpf.Controls.SelectBase.SelectedItems : System.Collections.ObjectModel.ObservableCollection<System.Object> [get]
 P:Antd.Wpf.Controls.SelectBase.ShowLoadMore : System.Boolean [get;set]
 P:Antd.Wpf.Controls.SelectBase.Size : Antd.Wpf.Controls.AntdSize [get;set]

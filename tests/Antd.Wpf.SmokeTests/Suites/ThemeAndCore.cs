@@ -615,5 +615,41 @@ namespace Antd.Wpf.SmokeTests
             DoEvents();
         }
 
+        // ---------------------------------------------------------------- opt-in theme watchers
+
+        private static void CheckThemeWatchers()
+        {
+            bool threwOnNull = false;
+            try { Antd.Wpf.Controls.SystemTheme.WatchAppMode(null); }
+            catch (ArgumentNullException) { threwOnNull = true; }
+            Check("system theme watcher rejects a null callback", threwOnNull, threwOnNull.ToString());
+
+            int calls = 0;
+            var modeWatch = Antd.Wpf.Controls.SystemTheme.WatchAppMode(delegate { calls++; });
+            bool watchOk = modeWatch != null;
+            modeWatch.Dispose();
+            Check("system theme watcher returns a disposable handle", watchOk, watchOk.ToString());
+
+            bool nullAppThrew = false;
+            try { Antd.Wpf.Theme.HighContrastTheme.EnableAutoSync(null); }
+            catch (ArgumentNullException) { nullAppThrew = true; }
+            Check("high contrast auto sync rejects a null application", nullAppThrew, nullAppThrew.ToString());
+
+            Application app = Application.Current;
+            int before = app == null ? 0 : app.Resources.MergedDictionaries.Count;
+            var sync = app == null ? null : Antd.Wpf.Theme.HighContrastTheme.EnableAutoSync(app);
+            int during = app == null ? 0 : app.Resources.MergedDictionaries.Count;
+            if (sync != null) sync.Dispose();
+            int after = app == null ? 0 : app.Resources.MergedDictionaries.Count;
+
+            Check("high contrast sync only applies while high contrast is on",
+                during == before || System.Windows.SystemParameters.HighContrast,
+                before + "->" + during);
+            Check("disposing the high contrast sync removes its dictionary", after == before,
+                after + " vs " + before);
+            Check("theme watchers did not fire spuriously", calls == 0, calls.ToString());
+        }
+
+
     }
 }

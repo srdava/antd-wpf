@@ -101,6 +101,66 @@ namespace Antd.Wpf.Theme
             return dictionary;
         }
 
+        /// <summary>
+        /// Opt-in: watches SystemParameters.HighContrast and applies / removes the mapping while
+        /// the returned handle lives. WPF exposes high contrast only as a static property-changed
+        /// event, so subscribing without a way to release it would leak; the caller disposes.
+        /// </summary>
+        public static IDisposable EnableAutoSync(Application app)
+        {
+            if (app == null) throw new ArgumentNullException("app");
+
+            return new HighContrastSync(app);
+        }
+
+        private sealed class HighContrastSync : IDisposable
+        {
+            private readonly Application _app;
+            private ResourceDictionary _active;
+            private bool _disposed;
+
+            public HighContrastSync(Application app)
+            {
+                _app = app;
+                SystemParameters.StaticPropertyChanged += OnSystemPropertyChanged;
+                Sync();
+            }
+
+            private void OnSystemPropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+            {
+                if (e.PropertyName != "HighContrast") return;
+                Sync();
+            }
+
+            private void Sync()
+            {
+                if (_disposed) return;
+
+                if (SystemParameters.HighContrast)
+                {
+                    if (_active == null) _active = Apply(_app);
+                }
+                else if (_active != null)
+                {
+                    Remove(_app, _active);
+                    _active = null;
+                }
+            }
+
+            public void Dispose()
+            {
+                if (_disposed) return;
+
+                _disposed = true;
+                SystemParameters.StaticPropertyChanged -= OnSystemPropertyChanged;
+                if (_active != null)
+                {
+                    Remove(_app, _active);
+                    _active = null;
+                }
+            }
+        }
+
         /// <summary>Removes a dictionary previously returned by <see cref="Apply"/>.</summary>
         public static void Remove(Application application, ResourceDictionary dictionary)
         {

@@ -146,6 +146,51 @@ namespace Antd.Wpf.Controls
             }
         }
 
+        /// <summary>
+        /// Opt-in: calls <paramref name="onChanged"/> with the new dark flag whenever the
+        /// Windows app mode changes. The event is static, so the subscription is released by
+        /// disposing the returned handle — call it from window Closed to avoid leaks.
+        /// </summary>
+        public static IDisposable WatchAppMode(Action<bool> onChanged)
+        {
+            if (onChanged == null) throw new ArgumentNullException("onChanged");
+
+            return new AppModeWatch(onChanged);
+        }
+
+        private sealed class AppModeWatch : IDisposable
+        {
+            private readonly Action<bool> _changed;
+            private bool _disposed;
+            private bool _lastDark;
+
+            public AppModeWatch(Action<bool> changed)
+            {
+                _changed = changed;
+                _lastDark = SystemTheme.IsDarkMode;
+                Microsoft.Win32.SystemEvents.UserPreferenceChanged += OnPreferenceChanged;
+            }
+
+            private void OnPreferenceChanged(object sender, Microsoft.Win32.UserPreferenceChangedEventArgs e)
+            {
+                if (e.Category != Microsoft.Win32.UserPreferenceCategory.General
+                    && e.Category != Microsoft.Win32.UserPreferenceCategory.Color) return;
+
+                bool dark = SystemTheme.IsDarkMode;
+                if (dark == _lastDark) return;
+
+                _lastDark = dark;
+                _changed(dark);
+            }
+
+            public void Dispose()
+            {
+                if (_disposed) return;
+
+                _disposed = true;
+                Microsoft.Win32.SystemEvents.UserPreferenceChanged -= OnPreferenceChanged;
+            }
+        }
         /// <summary>The config matching the current Windows app mode.</summary>
         public static ThemeConfig Config()
         {

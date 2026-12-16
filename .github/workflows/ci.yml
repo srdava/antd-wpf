@@ -34,7 +34,7 @@ jobs:
       # Removed or re-signed public API fails here; additions print a diff so they can be accepted
       # by re-running the tool locally.
       - name: Public API baseline
-        run: dotnet run --project tools/api-baseline -c Release -- --check
+        run: dotnet run --project tools/api-baseline -c Release -- --check --config Release
       # The handbooks and the component site are generated from the assembly; if a dependency
       # property changed without re-running the generator, this fails and shows the diff.
       - name: Documentation is in sync
@@ -47,5 +47,16 @@ jobs:
       #   dotnet run --project tests/Antd.Wpf.SmokeTests -f net8.0-windows -- --shot artifacts
       #   dotnet run --project tests/Antd.Wpf.FeedbackTests -f net8.0-windows
       #   dotnet run --project demo/Antd.Wpf.Integration -f net8.0-windows -- --selftest
+      # Packages are produced from the same commit and restored by a consumer project, so a
+      # missing template, icon or dependency fails CI instead of reaching nuget.org.
+      - name: Pack libraries
+        run: |
+          dotnet pack src/Antd.Wpf.Tokens -c Release -o artifacts/packages --nologo
+          dotnet pack src/Antd.Wpf.Theme -c Release -o artifacts/packages --nologo
+          dotnet pack src/Antd.Wpf.Icons -c Release -o artifacts/packages --nologo
+          dotnet pack src/Antd.Wpf.Controls -c Release -o artifacts/packages --nologo
+
+      - name: Consumer package check
+        run: dotnet run --project tools/package-check -c Release -f net8.0-windows
       - name: Note on UI suites
         run: echo "UI assertion suites are skipped on hosted runners (no interactive desktop). See the comment in ci.yml."

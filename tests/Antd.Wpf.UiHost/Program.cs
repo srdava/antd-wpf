@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Data;
 using Antd.Wpf.Controls;
 using Button = Antd.Wpf.Controls.Button;
 using Select = Antd.Wpf.Controls.Select;
@@ -43,7 +45,7 @@ namespace Antd.Wpf.UiHost
         {
             Title = "Antd Ui Host";
             Width = 720;
-            Height = 520;
+            Height = 720;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
 
             var status = new Select { Width = 240, Placeholder = "请选择状态" };
@@ -77,7 +79,43 @@ namespace Antd.Wpf.UiHost
             stack.Children.Add(new Border { Height = 16 });
             stack.Children.Add(_result);
 
+            var rows = new List<DemoRow>();
+            for (int i = 0; i < 5; i++) rows.Add(new DemoRow { Name = "row" + i });
+
+            var table = new Antd.Wpf.Controls.Table
+            {
+                Width = 420, Height = 130, ItemsSource = rows, IsEditable = true, PageSize = 2, PageIndex = 1
+            };
+            table.Columns.Add(new DataGridTextColumn { Header = "Name", Binding = new Binding("Name") });
+            AutomationProperties.SetAutomationId(table, "DemoTable");
+
+            var sortInfo = new TextBlock { Text = "sort:none" };
+            AutomationProperties.SetAutomationId(sortInfo, "SortInfo");
+            table.Sorting += delegate(object s, DataGridSortingEventArgs e) { sortInfo.Text = "sort:" + e.Column.Header; };
+
+            var rowInfo = new TextBlock { Text = "page:1:2" };
+            AutomationProperties.SetAutomationId(rowInfo, "RowInfo");
+
+            var pager = new Antd.Wpf.Controls.Pagination { Total = 5, PageSize = 2, Current = 1 };
+            AutomationProperties.SetAutomationId(pager, "DemoPager");
+            pager.PageChanged += delegate
+            {
+                table.PageIndex = pager.Current;
+                rowInfo.Text = "page:" + pager.Current + ":" + table.Items.Count;
+            };
+
+            stack.Children.Add(new Border { Height = 12 });
+            stack.Children.Add(table);
+            stack.Children.Add(sortInfo);
+            stack.Children.Add(rowInfo);
+            stack.Children.Add(pager);
+
             Content = stack;
         }
+    }
+
+    internal sealed class DemoRow
+    {
+        public string Name { get; set; }
     }
 }
