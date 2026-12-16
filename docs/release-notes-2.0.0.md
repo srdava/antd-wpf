@@ -58,7 +58,7 @@
 3. **Table 分页是过滤而非按页取数**：十万行以上建议由宿主分页查询后赋值 `ItemsSource`。
 4. **Table 排序比较器**已缓存属性访问链并预取排序键（10,000 行排序+切页约 30–45ms）；仍非零分配。
 5. **DatePicker 仅支持日 / 月**，周 / 季 / 年视图未实现。
-6. **Select 远程加载与搜索的竞态未做压测**。
+6. **Select 远程搜索竞态**：提供 `SearchVersion` + `TryApplyRemoteResults(version, items)`，宿主异步回填结果时据此丢弃过期响应（未使用该 API 的宿主不受保护）。
 
 ## 验证基线
 

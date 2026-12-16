@@ -128,6 +128,7 @@ namespace Antd.Wpf.SmokeTests
             Run("CheckFormAsync", CheckFormAsync);
             Run("CheckTableRowDetails", CheckTableRowDetails);
             Run("CheckRemoteSearch", CheckRemoteSearch);
+            Run("CheckRemoteSearchRace", CheckRemoteSearchRace);
             Run("CheckImperativeModal", CheckImperativeModal);
             Run("CheckDisabledDates", CheckDisabledDates);
             Run("CheckTreeTable", CheckTreeTable);

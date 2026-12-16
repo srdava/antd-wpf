@@ -45,6 +45,7 @@ namespace Antd.Wpf.Controls
 
         private void ResetSearch()
         {
+            _searchVersion++;
             if (_searchBox != null && _searchBox.Text.Length > 0) _searchBox.Text = string.Empty;
             ApplyFilter(string.Empty);
         }
@@ -214,6 +215,31 @@ namespace Antd.Wpf.Controls
 
         /// <summary>Raised on every keystroke in the search box (remote search hook).</summary>
         public event EventHandler<string> SearchTextChanged;
+
+        private int _searchVersion;
+
+        /// <summary>
+        /// Incremented every time the query changes. A host that answers
+        /// <see cref="SearchTextChanged"/> asynchronously captures this before awaiting, then
+        /// hands the results to <see cref="TryApplyRemoteResults"/>: a slower earlier response
+        /// that arrives after a newer query is dropped instead of overwriting fresher results.
+        /// </summary>
+        public int SearchVersion
+        {
+            get { return _searchVersion; }
+        }
+
+        /// <summary>
+        /// Installs remote results only if no newer search was issued since
+        /// <paramref name="version"/>. Returns false when the results are stale.
+        /// </summary>
+        public bool TryApplyRemoteResults(int version, System.Collections.IEnumerable items)
+        {
+            if (version != _searchVersion) return false;
+
+            SetCurrentValue(ItemsSourceProperty, items);
+            return true;
+        }
         private System.Windows.Controls.TextBox _searchBox;
         private FrameworkElement _searchHost;
         private System.Windows.Controls.TextBlock _searchWatermark;
@@ -843,6 +869,7 @@ namespace Antd.Wpf.Controls
 
         private void ScheduleFilter(string text)
         {
+            _searchVersion++;
             int delay = SearchDelay;
             if (delay <= 0)
             {

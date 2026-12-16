@@ -273,5 +273,74 @@ namespace Antd.Wpf.SmokeTests
             Pump(120);
             host.Close();
         }
+        // ---------------------------------------------------------------- remote search race guard
+
+        private static void CheckRemoteSearchRace()
+        {
+            var select = new Select { Filterable = true, FilterLocally = false, Width = 240 };
+            select.Items.Add("initial");
+
+            var host = new Window
+            {
+                Width = 380, Height = 260, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = select
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+
+            select.IsDropDownOpen = true;
+            DoEvents();
+            Pump(80);
+
+            var search = ((Control)select).Template.FindName("PART_SearchBox", select) as TextBox;
+            if (search == null)
+            {
+                host.Close();
+                return;
+            }
+
+            int slowVersion = -1;
+            int fastVersion = -1;
+            int calls = 0;
+            select.SearchTextChanged += delegate
+            {
+                calls++;
+                if (calls == 1) slowVersion = select.SearchVersion;
+                if (calls == 2) fastVersion = select.SearchVersion;
+            };
+
+            search.Text = "a";
+            DoEvents();
+            search.Text = "ab";
+            DoEvents();
+
+            Check("search version advances per query",
+                slowVersion >= 0 && fastVersion > slowVersion, slowVersion + "/" + fastVersion);
+
+            var fresh = new[] { "ab-1", "ab-2" };
+            bool appliedFresh = select.TryApplyRemoteResults(fastVersion, fresh);
+
+            var stale = new[] { "a-1" };
+            bool appliedStale = select.TryApplyRemoteResults(slowVersion, stale);
+            DoEvents();
+
+            Check("latest remote response is applied",
+                appliedFresh && ReferenceEquals(select.ItemsSource, fresh), appliedFresh.ToString());
+            Check("late stale remote response is dropped",
+                !appliedStale && ReferenceEquals(select.ItemsSource, fresh), appliedStale.ToString());
+
+            search.Text = string.Empty;
+            DoEvents();
+
+            bool appliedAfterReset = select.TryApplyRemoteResults(fastVersion, stale);
+            Check("response arriving after the query changed is dropped", !appliedAfterReset, appliedAfterReset.ToString());
+
+            select.IsDropDownOpen = false;
+            DoEvents();
+            host.Close();
+        }
+
+
     }
 }
