@@ -378,16 +378,23 @@ namespace Antd.Wpf.Controls
             if (panel == null || ActualHeight <= 0) return;
 
             const double targetGap = 4;
-            Point fieldOrigin = PointToScreen(new Point(0, 0));
-            Point panelOrigin = panel.PointToScreen(new Point(0, 0));
+            bool above = _popup.Placement == System.Windows.Controls.Primitives.PlacementMode.Top;
+
+            // Both sides are read in DIP: PointToScreen answers in physical pixels and would be
+            // off by the display scale against ActualHeight and the popup offsets.
+            Point fieldOrigin = ScreenMetrics.ToDipScreen(this, new Point(0, 0));
+            Point panelOrigin = ScreenMetrics.ToDipScreen(panel, new Point(0, 0));
 
             double dx = panelOrigin.X - fieldOrigin.X;
-            double dy = panelOrigin.Y - (fieldOrigin.Y + ActualHeight);
+            double targetTop = above
+                ? fieldOrigin.Y - targetGap - panel.ActualHeight
+                : fieldOrigin.Y + ActualHeight + targetGap;
+            double dy = panelOrigin.Y - targetTop;
 
-            if (Math.Abs(dx) < 0.5 && Math.Abs(dy - targetGap) < 0.5) return;
+            if (Math.Abs(dx) < 0.5 && Math.Abs(dy) < 0.5) return;
 
             _popup.HorizontalOffset -= dx;
-            _popup.VerticalOffset -= dy - targetGap;
+            _popup.VerticalOffset -= dy;
 
             // The residual is not linear (the shadow bounds are recomputed), so measure once more.
             if (++_alignPass < 3)

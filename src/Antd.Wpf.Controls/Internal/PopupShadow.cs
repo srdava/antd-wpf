@@ -63,8 +63,10 @@ namespace Antd.Wpf.Controls.Internal
         {
             if (!popup.IsOpen || owner.ActualHeight <= 0) return;
 
-            Point field = owner.PointToScreen(new Point(0, 0));
-            Point origin = panel.PointToScreen(new Point(0, 0));
+            // Measure in DIP: PointToScreen is in physical pixels and must not be compared with
+            // ActualHeight or the popup offsets, or the panel ends up overlapping the field.
+            Point field = ScreenMetrics.ToDipScreen(owner, new Point(0, 0));
+            Point origin = ScreenMetrics.ToDipScreen(panel, new Point(0, 0));
 
             double dx = origin.X - field.X;
             double dy = origin.Y - (field.Y + owner.ActualHeight);

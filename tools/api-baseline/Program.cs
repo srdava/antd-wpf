@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace ApiBaseline
@@ -10,11 +11,16 @@ namespace ApiBaseline
     /// <summary>
     /// Writes a sorted snapshot of the public API of the four packages and can diff against it.
     ///
-    ///   dotnet run --project tools/api-baseline            # write docs/api/baseline.txt
-    ///   dotnet run --project tools/api-baseline -- --check # fail when the surface changed
+    ///   dotnet run --project tools/api-baseline                          # write docs/api/baseline.txt
+    ///   dotnet run --project tools/api-baseline -- --check               # fail when the surface shrank
+    ///   dotnet run --project tools/api-baseline -- --check --config Release
     ///
     /// Removal or signature change of a public member is a breaking change in a 2.0 line, so the
     /// check prints added / removed entries separately and fails on anything removed.
+    ///
+    /// Compiler generated types are skipped: XamlGeneratedNamespace.GeneratedInternalTypeHelper is
+    /// emitted only in some build configurations, and recording it made the baseline flap between
+    /// Debug and Release on every other CI run.
     /// </summary>
     internal static class Program
     {
@@ -32,10 +38,18 @@ namespace ApiBaseline
                 return 2;
             }
 
-            string baselinePath = Path.Combine(root, "docs", "api", "baseline.txt");
-            List<string> current = Collect(root);
-
             bool check = args.Any(a => string.Equals(a, "--check", StringComparison.OrdinalIgnoreCase));
+            string config = ReadOption(args, "--config");
+            if (config != null && !string.Equals(config, "Release", StringComparison.OrdinalIgnoreCase)
+                               && !string.Equals(config, "Debug", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("--config must be Release or Debug");
+                return 2;
+            }
+
+            string baselinePath = Path.Combine(root, "docs", "api", "baseline.txt");
+            List<string> current = Collect(root, config);
+
             if (!check)
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(baselinePath));
@@ -76,13 +90,23 @@ namespace ApiBaseline
             return 0;
         }
 
-        private static List<string> Collect(string root)
+        private static string ReadOption(string[] args, string name)
+        {
+            for (int i = 0; i < args.Length - 1; i++)
+            {
+                if (string.Equals(args[i], name, StringComparison.OrdinalIgnoreCase)) return args[i + 1];
+            }
+
+            return null;
+        }
+
+        private static List<string> Collect(string root, string config)
         {
             var lines = new List<string>();
 
             foreach (string name in Assemblies)
             {
-                string path = FindAssembly(root, name);
+                string path = FindAssembly(root, name, config);
                 if (path == null)
                 {
                     lines.Add("!missing " + name);
@@ -93,6 +117,7 @@ namespace ApiBaseline
                 foreach (Type type in assembly.GetExportedTypes().OrderBy(t => t.FullName, StringComparer.Ordinal))
                 {
                     if (type.IsNested && !type.IsNestedPublic) continue;
+                    if (IsCompilerGenerated(type)) continue;
 
                     lines.Add("T:" + type.FullName);
 
@@ -131,20 +156,42 @@ namespace ApiBaseline
             return lines;
         }
 
-        private static string FindAssembly(string root, string name)
+        /// <summary>
+        /// Skips what the compiler invents. WPF emits GeneratedInternalTypeHelper only when the
+        /// XAML markup compiler decides it is needed, which differs between Debug and Release.
+        /// </summary>
+        private static bool IsCompilerGenerated(Type type)
         {
-            // Newest wins: a stale Release build must not shadow a fresh Debug one, otherwise the
-            // baseline silently reports "unchanged" against yesterday's assembly.
+            if (string.Equals(type.Namespace, "XamlGeneratedNamespace", StringComparison.Ordinal)) return true;
+            if (type.IsDefined(typeof(CompilerGeneratedAttribute), false)) return true;
+
+            string name = type.Name;
+            return name.StartsWith("<", StringComparison.Ordinal) || name.Contains("GeneratedInternalTypeHelper");
+        }
+
+        private static string FindAssembly(string root, string name, string config)
+        {
+            string[] tfms = { "net8.0-windows", "net8.0", "netstandard2.0" };
+            string[] configs = config == null ? new[] { "Release", "Debug" } : new[] { config };
+
+            // Newest wins when no configuration was requested: a stale Release build must not
+            // shadow a fresh Debug one, otherwise the baseline silently reports "unchanged"
+            // against yesterday's assembly. With --config the choice is explicit.
             string best = null;
             DateTime bestTime = DateTime.MinValue;
 
-            string[] tfms = { "net8.0-windows", "net8.0", "netstandard2.0" };
             foreach (string tfm in tfms)
             {
-                foreach (string config in new[] { "Release", "Debug" })
+                foreach (string candidateConfig in configs)
                 {
-                    string candidate = Path.Combine(root, "src", name, "bin", config, tfm, name + ".dll");
+                    string candidate = Path.Combine(root, "src", name, "bin", candidateConfig, tfm, name + ".dll");
                     if (!File.Exists(candidate)) continue;
+
+                    if (config != null)
+                    {
+                        Console.WriteLine("api baseline reads " + candidate);
+                        return candidate;
+                    }
 
                     DateTime stamp = File.GetLastWriteTimeUtc(candidate);
                     if (stamp < bestTime) continue;
@@ -153,6 +200,7 @@ namespace ApiBaseline
                     bestTime = stamp;
                 }
             }
+
             return best;
         }
 
@@ -161,7 +209,7 @@ namespace ApiBaseline
             if (type == null) return "void";
             if (!type.IsGenericType) return type.FullName ?? type.Name;
 
-            string name = (type.GetGenericTypeDefinition().FullName ?? type.Name);
+            string name = type.GetGenericTypeDefinition().FullName ?? type.Name;
             int tick = name.IndexOf('`');
             if (tick > 0) name = name.Substring(0, tick);
 

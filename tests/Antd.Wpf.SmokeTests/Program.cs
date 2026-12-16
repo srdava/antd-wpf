@@ -935,15 +935,15 @@ namespace Antd.Wpf.SmokeTests
 
             if (panel != null)
             {
-                Point fieldStart = scrollPicker.PointToScreen(new Point(0, 0));
-                Point panelStart = panel.PointToScreen(new Point(0, 0));
+                Point fieldStart = ScreenMetrics.ToDipScreen(scrollPicker, new Point(0, 0));
+                Point panelStart = ScreenMetrics.ToDipScreen(panel, new Point(0, 0));
 
                 scroller.ScrollToVerticalOffset(60);
                 DoEvents();
                 DoEvents();
 
-                Point fieldScrolled = scrollPicker.PointToScreen(new Point(0, 0));
-                Point panelScrolled = panel.PointToScreen(new Point(0, 0));
+                Point fieldScrolled = ScreenMetrics.ToDipScreen(scrollPicker, new Point(0, 0));
+                Point panelScrolled = ScreenMetrics.ToDipScreen(panel, new Point(0, 0));
 
                 double fieldDelta = fieldScrolled.Y - fieldStart.Y;
                 double panelDelta = panelScrolled.Y - panelStart.Y;
@@ -3381,8 +3381,8 @@ namespace Antd.Wpf.SmokeTests
                 return;
             }
 
-            Point field = select.PointToScreen(new Point(0, 0));
-            Point origin = panel.PointToScreen(new Point(0, 0));
+            Point field = ScreenMetrics.ToDipScreen(select, new Point(0, 0));
+            Point origin = ScreenMetrics.ToDipScreen(panel, new Point(0, 0));
 
             Check("dropdown matches the field width",
                 Math.Abs(panel.ActualWidth - select.ActualWidth) < 1.5,
@@ -3503,8 +3503,8 @@ namespace Antd.Wpf.SmokeTests
             Check(label + " panel reserves the shadow gutter",
                 Math.Abs(panel.Margin.Left - 16) < 0.5, panel.Margin.ToString());
 
-            Point field = picker.PointToScreen(new Point(0, 0));
-            Point origin = panel.PointToScreen(new Point(0, 0));
+            Point field = ScreenMetrics.ToDipScreen(picker, new Point(0, 0));
+            Point origin = ScreenMetrics.ToDipScreen(panel, new Point(0, 0));
             double dx = origin.X - field.X;
             double dy = origin.Y - (field.Y + picker.ActualHeight);
 
@@ -4177,8 +4177,8 @@ namespace Antd.Wpf.SmokeTests
 
             if (panel != null)
             {
-                Point t = anchor.PointToScreen(new Point(0, 0));
-                Point p = panel.PointToScreen(new Point(0, 0));
+                Point t = ScreenMetrics.ToDipScreen(anchor, new Point(0, 0));
+                Point p = ScreenMetrics.ToDipScreen(panel, new Point(0, 0));
 
                 Check("bottom-right aligns to the trigger right edge",
                     Math.Abs((p.X + panel.ActualWidth) - (t.X + anchor.ActualWidth)) < 2.5,
@@ -4194,8 +4194,8 @@ namespace Antd.Wpf.SmokeTests
 
             if (panel != null)
             {
-                Point t = anchor.PointToScreen(new Point(0, 0));
-                Point p = panel.PointToScreen(new Point(0, 0));
+                Point t = ScreenMetrics.ToDipScreen(anchor, new Point(0, 0));
+                Point p = ScreenMetrics.ToDipScreen(panel, new Point(0, 0));
 
                 Check("top-left aligns to the trigger left edge", Math.Abs(p.X - t.X) < 2.5,
                     (p.X - t.X).ToString("0.#"));
@@ -4240,8 +4240,8 @@ namespace Antd.Wpf.SmokeTests
 
             if (panel != null)
             {
-                Point t = anchor.PointToScreen(new Point(0, 0));
-                Point p = panel.PointToScreen(new Point(0, 0));
+                Point t = ScreenMetrics.ToDipScreen(anchor, new Point(0, 0));
+                Point p = ScreenMetrics.ToDipScreen(panel, new Point(0, 0));
 
                 Check("right-top sits right of the trigger",
                     Math.Abs(p.X - (t.X + anchor.ActualWidth)) < 6,
@@ -4256,8 +4256,8 @@ namespace Antd.Wpf.SmokeTests
 
             if (panel != null)
             {
-                Point t = anchor.PointToScreen(new Point(0, 0));
-                Point p = panel.PointToScreen(new Point(0, 0));
+                Point t = ScreenMetrics.ToDipScreen(anchor, new Point(0, 0));
+                Point p = ScreenMetrics.ToDipScreen(panel, new Point(0, 0));
 
                 Check("left-bottom sits left of the trigger",
                     Math.Abs((p.X + panel.ActualWidth) - t.X) < 6,
@@ -5253,6 +5253,20 @@ namespace Antd.Wpf.SmokeTests
             Check("select popup flipped above when the screen ends",
                 popup != null && popup.Placement == System.Windows.Controls.Primitives.PlacementMode.Top,
                 popup == null ? "missing" : popup.Placement.ToString());
+            if (popup != null && popup.Child != null)
+            {
+                var flippedPanel = popup.Child as FrameworkElement;
+                Point field = ScreenMetrics.ToDipScreen(select, new Point(0, 0));
+                Point panelTop = ScreenMetrics.ToDipScreen(flippedPanel, new Point(0, 0));
+                Rect work = ScreenMetrics.GetMonitorWorkAreaDip(select, select.PointToScreen(new Point(0, 0)));
+
+                Check("flipped select panel ends above the field",
+                    panelTop.Y + flippedPanel.ActualHeight <= field.Y + 1.0,
+                    "panelBottom=" + (panelTop.Y + flippedPanel.ActualHeight).ToString("0.#") + " fieldTop=" + field.Y.ToString("0.#"));
+                Check("flipped select panel stays inside the monitor",
+                    panelTop.Y >= work.Top - 1.0,
+                    "panelTop=" + panelTop.Y.ToString("0.#") + " workTop=" + work.Top.ToString("0.#"));
+            }
 
             select.IsDropDownOpen = false;
             DoEvents();
@@ -5270,6 +5284,15 @@ namespace Antd.Wpf.SmokeTests
             Check("select keeps the panel below when there is room",
                 popup != null && popup.Placement == System.Windows.Controls.Primitives.PlacementMode.Bottom,
                 popup == null ? "missing" : popup.Placement.ToString());
+            if (popup != null && popup.Child != null)
+            {
+                var belowPanel = popup.Child as FrameworkElement;
+                Point field = ScreenMetrics.ToDipScreen(select, new Point(0, 0));
+                Point panelTop = ScreenMetrics.ToDipScreen(belowPanel, new Point(0, 0));
+                Check("select panel starts below the field without overlap",
+                    panelTop.Y >= field.Y + select.ActualHeight - 1.0,
+                    "panelTop=" + panelTop.Y.ToString("0.#") + " fieldBottom=" + (field.Y + select.ActualHeight).ToString("0.#"));
+            }
 
             select.IsDropDownOpen = false;
             host.Close();

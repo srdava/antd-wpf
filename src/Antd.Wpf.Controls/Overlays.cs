@@ -365,8 +365,10 @@ namespace Antd.Wpf.Controls
             var panel = _popup.Child as FrameworkElement;
             if (panel == null || ActualWidth <= 0) return;
 
-            Point target = PointToScreen(new Point(0, 0));
-            Point origin = panel.PointToScreen(new Point(0, 0));
+            // Corner alignment runs on DIP coordinates: PointToScreen returns physical pixels,
+            // which at 125% scaling do not match ActualWidth/ActualHeight or the popup offsets.
+            Point target = ScreenMetrics.ToDipScreen(this, new Point(0, 0));
+            Point origin = ScreenMetrics.ToDipScreen(panel, new Point(0, 0));
 
             double dxWanted = 0;
             double dyWanted = 0;
