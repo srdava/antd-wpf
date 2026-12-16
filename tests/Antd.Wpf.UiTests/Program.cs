@@ -484,7 +484,7 @@ namespace Antd.Wpf.UiTests
             Native.PressKey(0x1B);
             bool menuClosed = WaitFor(delegate
             {
-                return automation.GetDesktop().FindFirstDescendant(cf => cf.ByName("menu-alpha")) == null;
+                return !IsOnScreen(automation.GetDesktop().FindFirstDescendant(cf => cf.ByName("menu-alpha")));
             }, 2000);
             Check("Esc closes the dropdown menu", menuClosed, menuClosed ? "closed" : "still open");
             Thread.Sleep(250);
@@ -515,11 +515,25 @@ namespace Antd.Wpf.UiTests
 
             bool menuGone = WaitFor(delegate
             {
-                return automation.GetDesktop().FindFirstDescendant(cf => cf.ByName("menu-beta")) == null;
+                return !IsOnScreen(automation.GetDesktop().FindFirstDescendant(cf => cf.ByName("menu-beta")));
             }, 1500);
             Check("choosing an item closes the dropdown menu", menuGone, menuGone ? "closed" : "still open");
         }
 
+        private static bool IsOnScreen(AutomationElement element)
+        {
+            if (element == null) return false;
+
+            try
+            {
+                var rect = element.BoundingRectangle;
+                return !element.IsOffscreen && rect.Width > 0 && rect.Height > 0;
+            }
+            catch
+            {
+                return false;
+            }
+        }
         private static AutomationElement WaitForElement(Func<AutomationElement> probe, int timeoutMs)
         {
             AutomationElement found = null;

@@ -64,7 +64,7 @@
 ## 验证基线
 
 ```
-SmokeTests     598 断言 · net48 + net8 双通过
+SmokeTests     599 断言 · net48 + net8 双通过
 FeedbackTests   76 断言
 UiTests         45 项真实交互（点击 / 双击 / 键盘）
 TokenParity    536 token × 8 组配置逐值相等
