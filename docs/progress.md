@@ -71,7 +71,7 @@ WPF 会把 `TextBox.Padding` 复制到内容宿主上，于是 22px 的文字区
 **发布记录**：2026-11-20 10:05–10:06 推送，10:19 全部索引完成（首次发布走了约 14 分钟校验）。
 线上验证方式：清空本地包缓存后，用 `-p:RestoreSources=https://api.nuget.org/v3/index.json`
 让 `tools/package-check` 只从 nuget.org 还原，输出 `VERIFY: PASS`。
-**下一步**：2.0.0-rc.1 待发版（持有 nuget.org API Key 后 `dotnet nuget push`）；2.1 与桌面扩展层（`Antd.Wpf.Desktop`）见 `docs/optimization-plan.md`。许可证为 MIT：仓库根 `LICENSE` + 包内 `license type="expression"`；`tools/package-check` 会从 `artifacts/packages` 还原并验证包可用。
+**下一步**：`2.0.0` 已通过本地全量门禁与打包校验，待人工多 DPI / 讲述人走查并持有 nuget.org API Key 后执行 `dotnet nuget push` 与 `v2.0.0` tag；2.1 与桌面扩展层（`Antd.Wpf.Desktop`）见 `docs/optimization-plan.md`。许可证为 MIT：仓库根 `LICENSE` + 包内 `license type="expression"`；`tools/package-check` 会从 `artifacts/packages` 还原并验证包可用。
 
 四个包 ID 已核查：`Antd.Wpf.Tokens` / `.Theme` / `.Icons` / `.Controls` 在 nuget.org 上均未被占用（flatcontainer 返回 404），可直接上传。
 

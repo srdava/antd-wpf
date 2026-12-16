@@ -1213,6 +1213,7 @@ DataGrid-derived grid: sorting, frozen columns, expandable rows and tree rows.
 | `IsEditable` | Boolean | false |
 | `PageIndex` | Int32 | 1 |
 | `PageSize` | Int32 | 0 |
+| `RowFilter` | Predicate`1 | null |
 | `ShowRowDetails` | Boolean | false |
 | `TreeChildrenPath` | String | null |
 | `TreeIndent` | Double | 16 |

@@ -40,7 +40,7 @@ A real page (table + form validation + dialog + theme switch, from `demo/Antd.Wp
 ## Install
 
 ```bash
-dotnet add package Antd.Wpf.Controls --version 2.0.0-rc.1
+dotnet add package Antd.Wpf.Controls --version 2.0.0
 ```
 
 `Antd.Wpf.Controls` brings `Antd.Wpf.Theme` / `Antd.Wpf.Icons` / `Antd.Wpf.Tokens` along.
@@ -166,7 +166,7 @@ dotnet pack src/Antd.Wpf.Controls -c Release -o artifacts/packages   # same for 
 dotnet nuget push "artifacts/packages/*.nupkg" -k $env:NUGET_API_KEY -s https://api.nuget.org/v3/index.json
 ```
 
-Latest build is `2.0.0-rc.1` (not pushed to nuget.org yet; 1.0.0–1.2.0 are published). The 1.0.0 release is live on nuget.org ([Controls](https://www.nuget.org/packages/Antd.Wpf.Controls) · [Theme](https://www.nuget.org/packages/Antd.Wpf.Theme) · [Icons](https://www.nuget.org/packages/Antd.Wpf.Icons) · [Tokens](https://www.nuget.org/packages/Antd.Wpf.Tokens)); release assets with SHA-256 are on [Gitee Releases](https://gitee.com/davva/antd.-wpf.-tokens/releases/tag/v1.0.0).
+Latest version is `2.0.0` (local gates and both-TFM consumer checks passed; not pushed to nuget.org yet; 1.0.0–1.2.0 are published). See the [2.0.0 release notes](docs/release-notes-2.0.0.md); The 1.0.0 release is live on nuget.org ([Controls](https://www.nuget.org/packages/Antd.Wpf.Controls) · [Theme](https://www.nuget.org/packages/Antd.Wpf.Theme) · [Icons](https://www.nuget.org/packages/Antd.Wpf.Icons) · [Tokens](https://www.nuget.org/packages/Antd.Wpf.Tokens)); release assets with SHA-256 are on [Gitee Releases](https://gitee.com/davva/antd.-wpf.-tokens/releases/tag/v1.0.0).
 
 ## License
 

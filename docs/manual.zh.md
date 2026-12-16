@@ -1213,6 +1213,7 @@ upload.Uploader = async (file, progress, token) =>
 | `IsEditable` | Boolean | false |
 | `PageIndex` | Int32 | 1 |
 | `PageSize` | Int32 | 0 |
+| `RowFilter` | Predicate`1 | null |
 | `ShowRowDetails` | Boolean | false |
 | `TreeChildrenPath` | String | null |
 | `TreeIndent` | Double | 16 |

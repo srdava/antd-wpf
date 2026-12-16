@@ -279,7 +279,7 @@
 
 同步动作：
 - 更新 `README.md`、`README.en.md`、`docs/progress.md`、`docs/v2-plan.md`、`docs/v2-migration.md`、`docs/release-notes-2.0.0.md`。
-- 在正式打 `v2.0.0` tag 前，若仍持续开发特性，临时将 `Directory.Build.props` 标为 `2.0.0-rc.1`，避免提前透支正式版本号。
+- `2.0.0` 正式发版前曾临时标为 `2.0.0-rc.1`；现已切换为 `2.0.0`，发版前版本号与文档不得再回退为预发布标识。
 
 #### 验收标准
 
