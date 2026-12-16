@@ -170,6 +170,7 @@ namespace Antd.Wpf.SmokeTests
             Run("CheckDpObserver", CheckDpObserver);
             Run("CheckDropdownOverlay", CheckDropdownOverlay);
             Run("CheckSelectEdgePlacement", CheckSelectEdgePlacement);
+            Run("CheckSelectItemsSourceLeak", CheckSelectItemsSourceLeak);
             Run("CheckDatePickerEdgePlacement", CheckDatePickerEdgePlacement);
             CheckPickerEdgePlacement();
             Run("CheckRemainingDropdownEdgePlacement", CheckRemainingDropdownEdgePlacement);

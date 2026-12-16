@@ -582,6 +582,47 @@ namespace Antd.Wpf.SmokeTests
             return count;
         }
 
+        private static void CheckSelectItemsSourceLeak()
+        {
+            WeakReference weak = CreateClosedSelect();
+
+            for (int pass = 0; pass < 4; pass++)
+            {
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+                DoEvents();
+            }
+
+            Check("closed Select is collectable after ItemsSource was set", !weak.IsAlive,
+                weak.IsAlive ? "still rooted" : "collected");
+        }
+
+        /// <summary>
+        /// Built in its own frame so no local stays on the test stack, then closed and dropped:
+        /// the old DependencyPropertyDescriptor subscription kept every templated Select alive.
+        /// </summary>
+        private static WeakReference CreateClosedSelect()
+        {
+            var select = new Select { Width = 200 };
+            select.ItemsSource = new[] { "a", "b" };
+
+            var host = new Window
+            {
+                Width = 260,
+                Height = 140,
+                ShowInTaskbar = false,
+                WindowStyle = WindowStyle.None,
+                Content = select
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+            host.Content = null;
+            host.Close();
+            DoEvents();
+
+            return new WeakReference(select);
+        }
         private sealed class GroupedOption
         {
             public string Kind { get; set; }

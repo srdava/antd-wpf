@@ -20,28 +20,18 @@ namespace Antd.Wpf.Controls
     /// </summary>
     public class SelectBase : SelectCore
     {
-        private readonly DependencyPropertyDescriptor _openDescriptor;
-        private DependencyPropertyDescriptor _itemsSourceHook;
 
         public SelectBase()
         {
             ThemeLink.Attach(this, UpdateVisualState);
             UpdateVisualState();
 
-            // DropDownClosed is not raised when the dropdown is closed programmatically, so the
-            // filter is reset from the property itself. Same trick Button uses for IsPressed.
-            _openDescriptor = DependencyPropertyDescriptor.FromProperty(IsDropDownOpenProperty, typeof(SelectBase));
-            _openDescriptor.AddValueChanged(this, OnOpenStateChanged);
 
             var selected = new ObservableCollection<object>();
             selected.CollectionChanged += OnSelectedItemsChanged;
             SetValue(SelectedItemsKey, selected);
         }
 
-        private void OnOpenStateChanged(object sender, EventArgs e)
-        {
-            if (!IsDropDownOpen) ResetSearch();
-        }
 
         private void ResetSearch()
         {
@@ -984,20 +974,29 @@ namespace Antd.Wpf.Controls
         }
 
 
-        public override void OnApplyTemplate()
+        /// <summary>
+        /// ItemsSource usually arrives after GroupMemberPath in XAML, so grouping is re-applied
+        /// whenever the source changes. Reacting to the property itself keeps no entry in the static
+        /// DependencyPropertyDescriptor value-changed table, so a closed Select stays collectable.
+        /// </summary>
+        protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
         {
+            base.OnPropertyChanged(e);
+
+            if (e.Property == ItemsSourceProperty) ApplyGrouping();
+
+            // DropDownClosed is not raised when the dropdown is closed programmatically, so the
+            // filter is reset from the property itself. Reacting here (instead of the descriptor
+            // value-changed table) keeps no static reference to this instance.
+            if (e.Property == IsDropDownOpenProperty && !(bool)e.NewValue) ResetSearch();
+        }
+
+        public override void OnApplyTemplate()        {
             base.OnApplyTemplate();
 
             var popup = AntdMotion.Configure(GetTemplateChild("PART_Popup") as System.Windows.Controls.Primitives.Popup);
-            // ItemsSource usually arrives after GroupMemberPath in XAML, so grouping is re-applied
-            // whenever the source changes.
-            if (_itemsSourceHook == null)
-            {
-                _itemsSourceHook = DependencyPropertyDescriptor.FromProperty(ItemsSourceProperty, typeof(SelectBase));
-                _itemsSourceHook.AddValueChanged(this, delegate { ApplyGrouping(); });
-            AttachItemsView();
-            }
 
+            AttachItemsView();
             ApplyGrouping();
 
             var loadMoreHost = GetTemplateChild("PART_LoadMoreHost") as System.Windows.FrameworkElement;

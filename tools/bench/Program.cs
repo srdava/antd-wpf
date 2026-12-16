@@ -135,7 +135,7 @@ namespace Antd.Wpf.Bench
             host.Close();
             Pump();
 
-            return watch.Elapsed.TotalMilliseconds / rounds;
+            return watch.Elapsed.TotalMilliseconds / (rounds * 2);
         }
 
         private static double MeasureTable(int rowsCount)
@@ -227,7 +227,7 @@ namespace Antd.Wpf.Bench
             sb.AppendLine("| Table 10,000 行排序+切页 | " + TargetTable10000 + " | " + table10k.ToString("0.0") + " ms | " + Verdict(table10k, 80) + " |");
             sb.AppendLine("| Select 1,000 项本地过滤+展开 | " + TargetSelectFilter + " | " + selectMs.ToString("0.0") + " ms | " + Verdict(selectMs, 50) + " |");
             sb.AppendLine();
-            sb.AppendLine("说明：Table 一项含三次排序/切页（`PageSize` 变更 + 两次 `PageIndex` 变更）。");
+            sb.AppendLine("说明：Table 一项含一次排序+切页（`PageIndex` 1→2 触发重排并切窗口）；主题切换一项为单次切换平均（每轮 Dark+Light 记 2 次）。");
             return sb.ToString();
         }
 
