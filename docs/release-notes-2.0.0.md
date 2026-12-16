@@ -50,6 +50,7 @@
 | `SystemTheme` | 读取 Windows 应用深浅色 |
 | `HighContrastTheme` | token → 系统色显式映射，`Apply(Application)` 并入资源 |
 | `AntdApp` | 提示落点上下文：`Owner` / `Use(window)`，解析顺序为 显式 → 激活窗口 → MainWindow |
+| 键盘与无障碍 | Dropdown 可 Tab 聚焦、Enter/空格打开、方向键高亮、Enter 选中、Esc 关闭；Modal 关闭后焦点回到触发元素；FormItem 不再占用 Tab 位 |
 
 ## 已知限制（请在选型时确认）
 
@@ -63,8 +64,8 @@
 ## 验证基线
 
 ```
-SmokeTests     539 断言 · net48 + net8 双通过
+SmokeTests     598 断言 · net48 + net8 双通过
 FeedbackTests   76 断言
-UiTests          8 项真实点击
+UiTests         45 项真实交互（点击 / 双击 / 键盘）
 TokenParity    536 token × 8 组配置逐值相等
 ```

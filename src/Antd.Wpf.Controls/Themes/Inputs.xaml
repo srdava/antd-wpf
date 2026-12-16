@@ -274,6 +274,9 @@
     </Style>
 
     <Style TargetType="{x:Type antd:FormItem}">
+        <!-- The row is a wrapper, not a control: Tab must land on the wrapped field. -->
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsTabStop" Value="False" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="FontFamily" Value="{DynamicResource Antd.FontFamily}" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />

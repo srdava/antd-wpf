@@ -249,6 +249,10 @@ namespace Antd.Wpf.Controls
                     return;
                 }
 
+                // Capture before the popup shows: opening it can move keyboard focus first,
+                // which would otherwise make RestoreFocus put focus on the window.
+                if (_focusBeforeOpen == null) _focusBeforeOpen = Keyboard.FocusedElement;
+
                 PositionPopup();
                 SyncSurface();
                 _popup.IsOpen = true;
@@ -261,13 +265,10 @@ namespace Antd.Wpf.Controls
 
                 _openAttempts = 0;
 
-                _focusBeforeOpen = Keyboard.FocusedElement;
                 AnimateIn();
                 FocusFirst();
                 return;
             }
-
-            RestoreFocus();
 
             if (!_popup.IsOpen)
             {
@@ -333,6 +334,11 @@ namespace Antd.Wpf.Controls
             _closing = false;
 
             if (_popup != null && _popup.IsOpen) _popup.IsOpen = false;
+
+            // Closing the popup window hands keyboard focus back to the owner window, and the
+            // hand-back finishes after this method returns; restoring on the next input turn
+            // makes the focus stick on the element that opened the dialog.
+            Dispatcher.BeginInvoke(new Action(RestoreFocus), System.Windows.Threading.DispatcherPriority.Input);
 
             bool hadOpened = _opened;
             _opened = false;

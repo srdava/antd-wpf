@@ -6,6 +6,8 @@ using FlaUI.Core;
 using FlaUI.Core.AutomationElements;
 using FlaUI.Core.Definitions;
 using System.Runtime.InteropServices;
+using FlaUI.Core.Input;
+using FlaUI.Core.WindowsAPI;
 using FlaUI.UIA3;
 
 namespace Antd.Wpf.UiTests
@@ -30,6 +32,76 @@ namespace Antd.Wpf.UiTests
         public static IntPtr Foreground() { return GetForegroundWindow(); }
 
         public static void SetForeground(IntPtr handle) { SetForegroundWindow(handle); }
+
+        // FlaUI's Keyboard helpers did not reach the host in this environment (focus verified,
+        // text stayed empty), so key input is sent directly through SendInput.
+        [StructLayout(LayoutKind.Sequential)]
+        private struct MOUSEINPUT
+        {
+            public int dx;
+            public int dy;
+            public uint mouseData;
+            public uint dwFlags;
+            public uint time;
+            public IntPtr dwExtraInfo;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct KEYBDINPUT
+        {
+            public ushort wVk;
+            public ushort wScan;
+            public uint dwFlags;
+            public uint time;
+            public IntPtr dwExtraInfo;
+        }
+
+        [StructLayout(LayoutKind.Explicit)]
+        private struct INPUTUNION
+        {
+            [FieldOffset(0)] public MOUSEINPUT mi;
+            [FieldOffset(0)] public KEYBDINPUT ki;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct INPUT
+        {
+            public uint type;
+            public INPUTUNION u;
+        }
+
+        [DllImport("user32.dll", SetLastError = true)]
+        private static extern uint SendInput(uint nInputs, INPUT[] pInputs, int cbSize);
+
+        [DllImport("user32.dll")]
+        private static extern uint MapVirtualKey(uint uCode, uint uMapType);
+
+        private const uint InputKeyboard = 1;
+        private const uint KeyUp = 0x0002;
+        private const uint KeyUnicode = 0x0004;
+
+        public static void TypeText(string text)
+        {
+            foreach (char c in text)
+            {
+                SendKey(new KEYBDINPUT { wScan = c, dwFlags = KeyUnicode });
+                SendKey(new KEYBDINPUT { wScan = c, dwFlags = KeyUnicode | KeyUp });
+            }
+        }
+
+        public static void PressKey(ushort vk)
+        {
+            ushort scan = (ushort)MapVirtualKey(vk, 0);
+            SendKey(new KEYBDINPUT { wVk = vk, wScan = scan });
+            SendKey(new KEYBDINPUT { wVk = vk, wScan = scan, dwFlags = KeyUp });
+        }
+
+        private static void SendKey(KEYBDINPUT key)
+        {
+            var input = new INPUT { type = InputKeyboard, u = new INPUTUNION { ki = key } };
+            uint sent = SendInput(1, new[] { input }, Marshal.SizeOf(typeof(INPUT)));
+            if (sent == 0) throw new InvalidOperationException("SendInput failed: " + Marshal.GetLastWin32Error());
+        }
     }
     internal static class Program
     {
@@ -65,6 +137,9 @@ namespace Antd.Wpf.UiTests
                     CheckSelectClicks(window, automation);
                     CheckModalConfirm(window, automation);
                     CheckTableSortAndPaging(window, automation);
+                    CheckEdgeFlipClicks(window, automation);
+                    CheckTreeAsyncLoad(window, automation);
+                    CheckKeyboardFlow(window, automation, app);
                 }
             }
             finally
@@ -100,8 +175,10 @@ namespace Antd.Wpf.UiTests
 
                 if (Native.Foreground() == handle && !window.IsOffscreen)
                 {
-                    Thread.Sleep(150);
-                    return true;
+                    // The first click after Show can be swallowed while WPF finishes its
+                    // activation handshake; settle, then confirm the window is still in front.
+                    Thread.Sleep(500);
+                    return Native.Foreground() == handle;
                 }
             }
 
@@ -115,13 +192,16 @@ namespace Antd.Wpf.UiTests
             if (element == null) return;
 
             // A real click: this is what users do and what was broken.
-            element.Click();
-            Thread.Sleep(400);
-
-            bool opened = WaitFor(delegate
+            bool opened = false;
+            for (int attempt = 0; attempt < 3 && !opened; attempt++)
             {
-                return automation.GetDesktop().FindFirstDescendant(cf => cf.ByName("已停止")) != null;
-            }, 2000);
+                ClickCenter(element);
+                Thread.Sleep(400);
+                opened = WaitFor(delegate
+                {
+                    return automation.GetDesktop().FindFirstDescendant(cf => cf.ByName("已停止")) != null;
+                }, 1200);
+            }
 
             Check("clicking the field opens the dropdown", opened, opened ? "open" : "no popup on screen");
             if (!opened) return;
@@ -198,6 +278,294 @@ namespace Antd.Wpf.UiTests
             string rowText = rowInfo == null ? "<missing>" : rowInfo.Name;
             Check("paging shows the second page", rowText == "page:2:2", rowText);
         }
+        private static void CheckEdgeFlipClicks(Window window, UIA3Automation automation)
+        {
+            // The host window sits on the work area's bottom edge, so these fields only have the
+            // window chrome below them: the panel has to flip above the field. The item/button
+            // rectangles are asserted against the field's top, not the popup flag, because that is
+            // what a user sees (the flag-only assertion is what let the old defect pass).
+            AutomationElement field = window.FindFirstDescendant(cf => cf.ByAutomationId("EdgeSelect"));
+            Check("host exposes the edge select", field != null, field == null ? "missing" : "ok");
+            if (field == null) return;
+
+            AutomationElement item = null;
+            for (int attempt = 0; attempt < 3 && item == null; attempt++)
+            {
+                ClickCenter(field);
+                Thread.Sleep(450);
+                item = WaitForElement(delegate
+                {
+                    return automation.GetDesktop().FindFirstDescendant(cf => cf.ByName("edge-item-6"));
+                }, 1200);
+            }
+            Check("edge select popup opens on click", item != null, item == null ? "no popup" : "ok");
+            if (item == null) return;
+
+            var itemRect = item.BoundingRectangle;
+            var fieldRect = field.BoundingRectangle;
+            Check("edge select panel flips above the field",
+                itemRect.Bottom <= fieldRect.Top + 1,
+                "item bottom=" + itemRect.Bottom + ", field top=" + fieldRect.Top);
+
+            // UIA reports the list item's clickable point on its top edge, which lands on the row
+            // above; click the middle of the rectangle so the test presses the row it names.
+            Mouse.Click(new System.Drawing.Point(itemRect.Left + itemRect.Width / 2, itemRect.Top + itemRect.Height / 2), MouseButton.Left);
+            Thread.Sleep(450);
+
+            AutomationElement selectValue = window.FindFirstDescendant(cf => cf.ByAutomationId("EdgeSelectValue"));
+            string selectText = selectValue == null ? "<missing>" : selectValue.Name;
+            Check("clicking the flipped select item updates the field", selectText == "edge-item-6", selectText);
+
+            AutomationElement dateField = window.FindFirstDescendant(cf => cf.ByAutomationId("EdgeDatePicker"));
+            Check("host exposes the edge date picker", dateField != null, dateField == null ? "missing" : "ok");
+            if (dateField == null) return;
+
+            dateField.Click();
+            Thread.Sleep(500);
+
+            AutomationElement today = WaitForElement(delegate
+            {
+                return automation.GetDesktop().FindFirstDescendant(cf => cf.ByName("今天"));
+            }, 2000);
+            Check("edge date picker calendar opens on click", today != null, today == null ? "no calendar" : "ok");
+            if (today == null) return;
+
+            var todayRect = today.BoundingRectangle;
+            var dateRect = dateField.BoundingRectangle;
+            Check("edge date picker panel flips above the field",
+                todayRect.Bottom <= dateRect.Top + 1,
+                "today bottom=" + todayRect.Bottom + ", field top=" + dateRect.Top);
+
+            today.Click();
+            Thread.Sleep(450);
+
+            AutomationElement dateValue = window.FindFirstDescendant(cf => cf.ByAutomationId("EdgeDateValue"));
+            string expected = DateTime.Today.ToString("yyyy-MM-dd");
+            string dateText = dateValue == null ? "<missing>" : dateValue.Name;
+            Check("clicking the flipped calendar updates the date field", dateText == expected,
+                dateText + " expected " + expected);
+        }
+
+        private static void CheckTreeAsyncLoad(Window window, UIA3Automation automation)
+        {
+            AutomationElement tree = window.FindFirstDescendant(cf => cf.ByAutomationId("HostTree"));
+            Check("host exposes the tree", tree != null, tree == null ? "missing" : "ok");
+            if (tree == null) return;
+
+            AutomationElement root = WaitForElement(delegate
+            {
+                return tree.FindFirstDescendant(cf => cf.ByName("root-node"));
+            }, 1500);
+            Check("tree shows the root node", root != null, root == null ? "missing" : "ok");
+            if (root == null) return;
+
+            // WPF's TreeViewItem does not expose its expander toggle to UIA; double-clicking the
+            // header row is the standard pointer gesture that expands it.
+            root.DoubleClick();
+
+            AutomationElement child = WaitForElement(delegate
+            {
+                return tree.FindFirstDescendant(cf => cf.ByName("async-child-2"));
+            }, 3000);
+            Check("expanding the lazy tree node loads children asynchronously", child != null,
+                child == null ? "no child" : "ok");
+            if (child == null) return;
+
+            child.Click();
+            Thread.Sleep(400);
+
+            AutomationElement info = window.FindFirstDescendant(cf => cf.ByAutomationId("TreeInfo"));
+            string text = info == null ? "<missing>" : info.Name;
+            Check("clicking an async tree child selects it", text == "node:async-child-2", text);
+        }
+
+        private static void CheckKeyboardFlow(Window window, UIA3Automation automation, Application app)
+        {
+            Check("window is foreground again before keyboard input", Activate(window, app), "not foreground");
+
+            // Only the starting focus is set programmatically; everything after is real key input.
+            AutomationElement input = window.FindFirstDescendant(cf => cf.ByAutomationId("KeyInput"));
+            Check("host exposes the keyboard form field", input != null, input == null ? "missing" : "ok");
+            if (input == null) return;
+
+            for (int attempt = 0; attempt < 5 && FocusedId(automation) != "KeyInput"; attempt++)
+            {
+                input.Focus();
+                Thread.Sleep(250);
+            }
+            Check("form field takes keyboard focus", FocusedId(automation) == "KeyInput", FocusedId(automation));
+
+            Native.TypeText("hello");
+            Thread.Sleep(250);
+            string typed = input.Patterns.Value.Pattern.Value.Value;
+            Check("typing fills the form field", typed == "hello", typed);
+
+            Native.PressKey(0x09);
+            Thread.Sleep(250);
+            Check("Tab moves to the next form field", FocusedId(automation) == "KeyNote", FocusedId(automation));
+
+            Native.TypeText("world");
+            Thread.Sleep(250);
+            AutomationElement note = window.FindFirstDescendant(cf => cf.ByAutomationId("KeyNote"));
+            string noteText = note == null ? "<missing>" : note.Patterns.Value.Pattern.Value.Value;
+            Check("typing fills the second form field", noteText == "world", noteText);
+
+            Native.PressKey(0x09);
+            Thread.Sleep(250);
+            Check("Tab reaches the form submit button", FocusedId(automation) == "KeyModalButton", FocusedId(automation));
+
+            Native.PressKey(0x0D);
+            AutomationElement ok = WaitForElement(delegate
+            {
+                return automation.GetDesktop().FindFirstDescendant(cf => cf.ByName("确定"));
+            }, 2500);
+            Check("Enter on the form button opens the modal", ok != null, ok == null ? "no modal" : "ok");
+            if (ok == null) return;
+
+            Native.PressKey(0x1B);
+            bool closed = WaitFor(delegate
+            {
+                return automation.GetDesktop().FindFirstDescendant(cf => cf.ByName("确定")) == null;
+            }, 2500);
+            Check("Esc closes the modal", closed, closed ? "closed" : "still open");
+            Thread.Sleep(300);
+            Check("closing the modal restores keyboard focus", FocusedId(automation) == "KeyModalButton", FocusedId(automation));
+
+            Native.PressKey(0x0D);
+            ok = WaitForElement(delegate
+            {
+                return automation.GetDesktop().FindFirstDescendant(cf => cf.ByName("确定"));
+            }, 2500);
+            if (ok == null)
+            {
+                Check("modal reopens from the keyboard", false, "no modal");
+                return;
+            }
+
+            bool onOk = false;
+            for (int i = 0; i < 4 && !onOk; i++)
+            {
+                Thread.Sleep(200);
+                AutomationElement focused = SafeFocused(automation);
+                onOk = focused != null && focused.Name == "确定";
+                if (!onOk) Native.PressKey(0x09);
+            }
+            Check("Tab reaches the modal confirm button", onOk, onOk ? "ok" : "not reached");
+            if (!onOk)
+            {
+                Native.PressKey(0x1B);
+                return;
+            }
+
+            Native.PressKey(0x0D);
+            bool closedAgain = WaitFor(delegate
+            {
+                return automation.GetDesktop().FindFirstDescendant(cf => cf.ByName("确定")) == null;
+            }, 2500);
+            Check("Enter confirms the modal", closedAgain, closedAgain ? "closed" : "still open");
+
+            AutomationElement keyResult = window.FindFirstDescendant(cf => cf.ByAutomationId("KeyResult"));
+            string modalResult = keyResult == null ? "<missing>" : keyResult.Name;
+            Check("modal confirm callback runs from the keyboard", modalResult == "modal-ok", modalResult);
+
+            Thread.Sleep(300);
+            Native.PressKey(0x09);
+            Thread.Sleep(250);
+            Check("Tab moves from the button to the dropdown", FocusedId(automation) == "KeyDropdown", FocusedId(automation));
+
+            Native.PressKey(0x0D);
+            AutomationElement menu = WaitForElement(delegate
+            {
+                return automation.GetDesktop().FindFirstDescendant(cf => cf.ByName("menu-alpha"));
+            }, 2000);
+            Check("Enter opens the dropdown menu", menu != null, menu == null ? "no menu" : "ok");
+            if (menu == null) return;
+
+            Native.PressKey(0x1B);
+            bool menuClosed = WaitFor(delegate
+            {
+                return automation.GetDesktop().FindFirstDescendant(cf => cf.ByName("menu-alpha")) == null;
+            }, 2000);
+            Check("Esc closes the dropdown menu", menuClosed, menuClosed ? "closed" : "still open");
+            Thread.Sleep(250);
+            Check("dropdown keeps keyboard focus after Esc", FocusedId(automation) == "KeyDropdown", FocusedId(automation));
+
+            Native.PressKey(0x0D);
+            menu = WaitForElement(delegate
+            {
+                return automation.GetDesktop().FindFirstDescendant(cf => cf.ByName("menu-alpha"));
+            }, 2000);
+            if (menu == null)
+            {
+                Check("dropdown reopens from the keyboard", false, "no menu");
+                return;
+            }
+
+            Thread.Sleep(200);
+            Native.PressKey(0x28);
+            Thread.Sleep(150);
+            Native.PressKey(0x28);
+            Thread.Sleep(200);
+            Native.PressKey(0x0D);
+            Thread.Sleep(500);
+
+            keyResult = window.FindFirstDescendant(cf => cf.ByAutomationId("KeyResult"));
+            string menuResult = keyResult == null ? "<missing>" : keyResult.Name;
+            Check("arrows move the highlight and Enter invokes the item", menuResult == "menu:menu-beta", menuResult);
+
+            bool menuGone = WaitFor(delegate
+            {
+                return automation.GetDesktop().FindFirstDescendant(cf => cf.ByName("menu-beta")) == null;
+            }, 1500);
+            Check("choosing an item closes the dropdown menu", menuGone, menuGone ? "closed" : "still open");
+        }
+
+        private static AutomationElement WaitForElement(Func<AutomationElement> probe, int timeoutMs)
+        {
+            AutomationElement found = null;
+            WaitFor(delegate
+            {
+                found = probe();
+                return found != null;
+            }, timeoutMs);
+            return found;
+        }
+
+        private static AutomationElement SafeFocused(UIA3Automation automation)
+        {
+            try
+            {
+                return automation.FocusedElement();
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        private static string FocusedId(UIA3Automation automation)
+        {
+            AutomationElement focused = SafeFocused(automation);
+            if (focused == null) return "<none>";
+
+            try
+            {
+                string id = focused.Properties.AutomationId.ValueOrDefault;
+                if (!string.IsNullOrEmpty(id)) return id;
+                return focused.Name ?? "<none>";
+            }
+            catch
+            {
+                return "<error>";
+            }
+        }
+
+        private static void ClickCenter(AutomationElement element)
+        {
+            var r = element.BoundingRectangle;
+            Mouse.Click(new System.Drawing.Point(r.Left + r.Width / 2, r.Top + r.Height / 2), MouseButton.Left);
+        }
+
         private static bool WaitFor(Func<bool> condition, int timeoutMs)
         {
             int waited = 0;

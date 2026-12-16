@@ -178,9 +178,8 @@ Table 的固定列与展开行、Form 的异步校验。下面是**仍然缺**�
 
 - M1：「截图基准差异 < 0.5%」「主题切换 < 120ms」没有度量。
 - M2 遗留项已在 1.1.0 补齐：DatePicker 区间、Form 异步校验、Select 远程搜索与虚拟化。
-- M4：「Modal 焦点陷阱与 Esc 通过 UIA 测试」只做了进程内断言（TabNavigation=Cycle、Esc 关窗），
-  没有 FlaUI / UIA 用例；「Message 队列合并」未做，因为当前 API 没有 key。
-- 全部：无自动化无障碍测试，无 UI 自动化测试。
+- M4：Modal 焦点陷阱与 Esc 已由 `Antd.Wpf.UiTests` 真实键盘路径覆盖；「Message 队列合并」未做，因为当前 API 没有 key。
+- 自动化 UI 测试：`tests/Antd.Wpf.UiTests`（宿主 `Antd.Wpf.UiHost`），45 项 FlaUI 真实点击 / 双击 / 键盘路径，覆盖 Select、Modal、Table 排序分页、贴边翻转点击、Tree 异步加载、纯键盘 Form+Modal+Dropdown。
 
 ## 测试
 

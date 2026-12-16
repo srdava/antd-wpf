@@ -201,6 +201,32 @@ namespace Antd.Wpf.Controls
             if (Trigger == AntdTrigger.Hover && !IsMouseOver) ScheduleHover(false, MouseLeaveDelay);
         }
 
+        /// <summary>
+        /// Keyboard control for click-triggered overlays: Enter/Space toggles (Down opens when
+        /// closed), Escape closes. Hover overlays are left to the pointer: a user tabbing past
+        /// one did not ask for its bubble.
+        /// </summary>
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            base.OnKeyDown(e);
+            if (e.Handled) return;
+
+            if (IsOpen && e.Key == Key.Escape)
+            {
+                SetCurrentValue(IsOpenProperty, false);
+                e.Handled = true;
+                return;
+            }
+
+            if (Trigger != AntdTrigger.Click) return;
+
+            if (e.Key == Key.Enter || e.Key == Key.Space || (e.Key == Key.Down && !IsOpen))
+            {
+                SetCurrentValue(IsOpenProperty, !IsOpen);
+                e.Handled = true;
+            }
+        }
+
         private void OnOverlayClick(object sender, MouseButtonEventArgs e)
         {
             if (Trigger != AntdTrigger.Click) return;
@@ -615,9 +641,93 @@ namespace Antd.Wpf.Controls
         {
             base.OnApplyTemplate();
 
-            if (_menu != null) _menu.SelectionChanged -= OnMenuSelectionChanged;
+            if (_menu != null)
+            {
+                _menu.SelectionChanged -= OnMenuSelectionChanged;
+                _menu.PreviewKeyDown -= OnMenuKeyDown;
+            }
             _menu = GetTemplateChild("PART_Menu") as ListBox;
-            if (_menu != null) _menu.SelectionChanged += OnMenuSelectionChanged;
+            if (_menu != null)
+            {
+                _menu.SelectionChanged += OnMenuSelectionChanged;
+                _menu.PreviewKeyDown += OnMenuKeyDown;
+            }
+
+            if (Popup != null)
+            {
+                Popup.Opened -= OnPopupOpened;
+                Popup.Opened += OnPopupOpened;
+            }
+        }
+
+        private void OnPopupOpened(object sender, System.EventArgs e)
+        {
+            // Opened fires before the list is measured; focus at Input so the ListBox lives in
+            // its popup presentation source by then and can take keyboard input.
+            Dispatcher.BeginInvoke(
+                new Action(delegate { if (IsOpen && _menu != null) _menu.Focus(); }),
+                System.Windows.Threading.DispatcherPriority.Input);
+        }
+
+        private bool _movingHighlight;
+
+        private void OnMenuKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (_menu == null) return;
+
+            switch (e.Key)
+            {
+                case System.Windows.Input.Key.Down:
+                    MoveHighlight(1);
+                    e.Handled = true;
+                    break;
+                case System.Windows.Input.Key.Up:
+                    MoveHighlight(-1);
+                    e.Handled = true;
+                    break;
+                case System.Windows.Input.Key.Enter:
+                    if (_menu.SelectedIndex >= 0)
+                    {
+                        object item = _menu.SelectedItem;
+                        _menu.SelectedIndex = -1;
+                        InvokeItem(item);
+                        Focus();
+                    }
+                    e.Handled = true;
+                    break;
+                case System.Windows.Input.Key.Escape:
+                    SetCurrentValue(IsOpenProperty, false);
+                    Focus();
+                    e.Handled = true;
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Arrows only move the highlight; they must not invoke. The mouse path still invokes
+        /// from selection changed, so a programmatic selection is flagged and skipped there.
+        /// </summary>
+        private void MoveHighlight(int delta)
+        {
+            if (_menu == null) return;
+
+            int count = _menu.Items.Count;
+            if (count == 0) return;
+
+            int index = _menu.SelectedIndex;
+            if (index < 0) index = delta > 0 ? 0 : count - 1;
+            else index = Math.Max(0, Math.Min(count - 1, index + delta));
+
+            _movingHighlight = true;
+            try
+            {
+                _menu.SelectedIndex = index;
+                _menu.ScrollIntoView(_menu.Items[index]);
+            }
+            finally
+            {
+                _movingHighlight = false;
+            }
         }
 
         /// <summary>
@@ -627,6 +737,7 @@ namespace Antd.Wpf.Controls
         private void OnMenuSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (_menu == null || _menu.SelectedIndex < 0) return;
+            if (_movingHighlight) return;
 
             object item = _menu.SelectedItem;
             _menu.SelectedIndex = -1;
