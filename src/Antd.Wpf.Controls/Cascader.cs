@@ -169,6 +169,7 @@ namespace Antd.Wpf.Controls
             _popup = AntdMotion.Configure(GetTemplateChild("PART_Popup") as Popup);
             Internal.PopupShadow.Apply(_popup, this);
             PopupAnchor.Attach(_popup, this);
+            DropdownOverlay.Attach(_popup, 190);
             _columns = GetTemplateChild("PART_Columns") as StackPanel;
             _clear = GetTemplateChild("PART_ClearButton") as Button;
 
@@ -198,9 +199,23 @@ namespace Antd.Wpf.Controls
             if (IsDropDownOpen) SetCurrentValue(IsDropDownOpenProperty, false);
         }
 
-        private static void OnDropDownChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        
+        /// <summary>Flips the panel above the field when the work area ends.</summary>
+        private void ApplyEdgePlacement()
+        {
+            if (_popup == null) return;
+
+            var panel = _popup.Child as FrameworkElement;
+            double height = panel == null || panel.ActualHeight <= 0 ? 190 : panel.ActualHeight;
+
+            DropdownOverlay.SyncPlacement(_popup, this, AntdPlacement.Bottom, height);
+        }
+
+private static void OnDropDownChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             var cascader = (Cascader)d;
+
+            if (cascader.IsDropDownOpen) cascader.ApplyEdgePlacement();
             if (cascader._popup != null) cascader._popup.IsOpen = cascader.IsDropDownOpen;
             if (cascader.IsDropDownOpen) cascader.BuildColumns();
             cascader.UpdateVisualState();

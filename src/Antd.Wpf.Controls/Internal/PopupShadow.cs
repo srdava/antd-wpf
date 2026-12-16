@@ -68,13 +68,20 @@ namespace Antd.Wpf.Controls.Internal
             Point field = ScreenMetrics.ToDipScreen(owner, new Point(0, 0));
             Point origin = ScreenMetrics.ToDipScreen(panel, new Point(0, 0));
 
-            double dx = origin.X - field.X;
-            double dy = origin.Y - (field.Y + owner.ActualHeight);
+            // When the dropdown flipped above the field (no room below), pulling the panel back
+            // under the field here would undo the flip; aim at the matching edge instead.
+            bool above = popup.Placement == System.Windows.Controls.Primitives.PlacementMode.Top;
+            double targetTop = above
+                ? field.Y - Gap - panel.ActualHeight
+                : field.Y + owner.ActualHeight + Gap;
 
-            if (Math.Abs(dx) < 0.5 && Math.Abs(dy - Gap) < 0.5) return;
+            double dx = origin.X - field.X;
+            double dy = origin.Y - targetTop;
+
+            if (Math.Abs(dx) < 0.5 && Math.Abs(dy) < 0.5) return;
 
             popup.HorizontalOffset -= dx;
-            popup.VerticalOffset -= dy - Gap;
+            popup.VerticalOffset -= dy;
 
             if (pass >= 2) return;
 

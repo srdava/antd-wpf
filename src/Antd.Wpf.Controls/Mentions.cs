@@ -127,6 +127,7 @@ namespace Antd.Wpf.Controls
             _editor = GetTemplateChild("PART_Editor") as TextBox;
             _popup = AntdMotion.Configure(GetTemplateChild("PART_Popup") as Popup);
             Internal.PopupShadow.Apply(_popup, this);
+            DropdownOverlay.Attach(_popup, 200);
             _list = GetTemplateChild("PART_Suggestions") as ListBox;
 
             if (_editor != null)
@@ -259,6 +260,29 @@ namespace Antd.Wpf.Controls
             Rect rect = _editor.GetRectFromCharacterIndex(caret, false);
             if (rect.IsEmpty) return;
 
+            var panel = _popup.Child as FrameworkElement;
+            double panelHeight = panel != null && panel.ActualHeight > 0 ? panel.ActualHeight : 200;
+
+            // The panel normally hangs from the caret, which is relative to the editor. When the
+            // caret sits low on the screen there is no room underneath, so ask the shared helper
+            // which side fits; on Top the panel anchors to the editor instead of the caret line.
+            Point screenPixels = _editor.PointToScreen(new Point(0, 0));
+            Point editorOrigin = ScreenMetrics.PixelsToDip(_editor, screenPixels);
+            Rect work = ScreenMetrics.GetMonitorWorkAreaDip(_editor, screenPixels);
+            double spaceBelow = work.Bottom - (editorOrigin.Y + ActualHeight + 4);
+            double spaceAbove = editorOrigin.Y - work.Top;
+
+            bool flipAbove = spaceBelow < panelHeight && spaceAbove > spaceBelow;
+            if (flipAbove)
+            {
+                DropdownOverlay.SyncPlacement(_popup, this, AntdPlacement.Bottom, panelHeight);
+                _popup.Placement = System.Windows.Controls.Primitives.PlacementMode.Top;
+                _popup.HorizontalOffset = rect.X;
+                _popup.VerticalOffset = -4;
+                return;
+            }
+
+            _popup.Placement = System.Windows.Controls.Primitives.PlacementMode.Relative;
             _popup.HorizontalOffset = rect.X;
             _popup.VerticalOffset = rect.Bottom + 4;
         }

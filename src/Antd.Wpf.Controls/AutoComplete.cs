@@ -143,6 +143,7 @@ namespace Antd.Wpf.Controls
             _editor = GetTemplateChild("PART_EditableTextBox") as TextBox;
             _popup = AntdMotion.Configure(GetTemplateChild("PART_Popup") as Popup);
             PopupAnchor.Attach(_popup, this);
+            DropdownOverlay.Attach(_popup, MaxDropDownHeight);
             _list = GetTemplateChild("PART_Suggestions") as ListBox;
 
             if (_editor != null)
@@ -166,6 +167,7 @@ namespace Antd.Wpf.Controls
         private static void OnTextChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             var complete = (AutoComplete)d;
+
             complete.PushTextToEditor();
             complete.Refresh();
         }
@@ -175,9 +177,24 @@ namespace Antd.Wpf.Controls
             ((AutoComplete)d).Refresh();
         }
 
-        private static void OnDropDownChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        
+        /// <summary>Flips the panel above the field when the work area ends.</summary>
+        private void ApplyEdgePlacement()
+        {
+            if (_popup == null) return;
+
+            var panel = _popup.Child as FrameworkElement;
+            double height = panel == null || panel.ActualHeight <= 0 ? MaxDropDownHeight : panel.ActualHeight;
+
+            DropdownOverlay.SyncPlacement(_popup, this, AntdPlacement.Bottom, height);
+        }
+
+private static void OnDropDownChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             var complete = (AutoComplete)d;
+
+            if (complete.IsDropDownOpen) complete.ApplyEdgePlacement();
+
             if (complete._popup != null) complete._popup.IsOpen = complete.IsDropDownOpen;
         }
 

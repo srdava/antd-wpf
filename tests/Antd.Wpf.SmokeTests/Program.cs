@@ -159,6 +159,7 @@ namespace Antd.Wpf.SmokeTests
             CheckSelectEdgePlacement();
             CheckDatePickerEdgePlacement();
             CheckPickerEdgePlacement();
+            CheckRemainingDropdownEdgePlacement();
             if (Environment.GetCommandLineArgs().Contains("--shots")) DumpSelectPopup(System.IO.Path.Combine("artifacts", "select-popup.png"));
 
             if (shotDir != null) CaptureGallery(shotDir);
@@ -5390,6 +5391,97 @@ namespace Antd.Wpf.SmokeTests
             DoEvents();
             Pump(100);
 
+            host.Close();
+        }
+
+        // ---------------------------------------------------------------- remaining dropdowns at the screen edge
+
+        private static void CheckRemainingDropdownEdgePlacement()
+        {
+            var options = new List<string>();
+            for (int i = 0; i < 20; i++) options.Add("option " + i);
+
+            CheckDropdownFlipAtEdge("autocomplete",
+                new AntdAutoComplete { Width = 220, ItemsSource = options.ToArray() }, false);
+
+            var people = new List<string>();
+            for (int i = 0; i < 20; i++) people.Add((i % 2 == 0 ? "Alice " : "Brian ") + i);
+            CheckDropdownFlipAtEdge("mentions",
+                new Mentions { Width = 220, ItemsSource = people.ToArray() }, true);
+
+            var treeRoot = new TreeItem("Components");
+            for (int i = 0; i < 16; i++) treeRoot.Children.Add(new TreeItem("Item " + i));
+            CheckDropdownFlipAtEdge("treeselect",
+                new TreeSelect { Width = 220, ItemsSource = new[] { treeRoot } }, false);
+
+            var root = new CascaderNode("Zhejiang");
+            for (int i = 0; i < 16; i++) root.Children.Add(new CascaderNode("City " + i));
+            CheckDropdownFlipAtEdge("cascader",
+                new Cascader { Width = 220, ItemsSource = new[] { root } }, false);
+        }
+
+        private static void CheckDropdownFlipAtEdge(string label, FrameworkElement field, bool viaEditor)
+        {
+            var host = new Window
+            {
+                Width = 460, Height = 205, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Left = 80,
+                Top = System.Windows.SystemParameters.WorkArea.Bottom - 205,
+                Content = new StackPanel
+                {
+                    Margin = new Thickness(40, 24, 0, 0),
+                    Children = { field, new Border { Height = 110 } }
+                }
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+            Pump(150);
+
+            var open = field.GetType().GetProperty("IsDropDownOpen");
+            if (viaEditor)
+            {
+                var editor = ((Control)field).Template.FindName("PART_Editor", field) as TextBox;
+                if (editor != null)
+                {
+                    editor.Focus();
+                    DoEvents();
+                    editor.Text = "hi @a";
+                    editor.CaretIndex = editor.Text.Length;
+                }
+            }
+            else
+            {
+                open.SetValue(field, true, null);
+            }
+
+            DoEvents();
+            Pump(350);
+
+            var popup = ((Control)field).Template.FindName("PART_Popup", field) as System.Windows.Controls.Primitives.Popup;
+
+            Check(label + " popup flips above at the screen edge",
+                popup != null && popup.Placement == System.Windows.Controls.Primitives.PlacementMode.Top,
+                popup == null ? "missing" : popup.Placement.ToString());
+
+            if (popup != null && popup.Child != null)
+            {
+                var panel = popup.Child as FrameworkElement;
+                Point fieldDip = ScreenMetrics.ToDipScreen(field, new Point(0, 0));
+                Point panelDip = ScreenMetrics.ToDipScreen(panel, new Point(0, 0));
+                Rect work = ScreenMetrics.GetMonitorWorkAreaDip(field, field.PointToScreen(new Point(0, 0)));
+
+                Check(label + " flipped panel ends above the field",
+                    panelDip.Y + panel.ActualHeight <= fieldDip.Y + 1.0,
+                    "panelBottom=" + (panelDip.Y + panel.ActualHeight).ToString("0.#") + " fieldTop=" + fieldDip.Y.ToString("0.#"));
+                Check(label + " flipped panel stays inside the monitor",
+                    panelDip.Y >= work.Top - 1.0,
+                    "panelTop=" + panelDip.Y.ToString("0.#") + " workTop=" + work.Top.ToString("0.#"));
+            }
+
+            open.SetValue(field, false, null);
+            DoEvents();
+            Pump(120);
             host.Close();
         }
 

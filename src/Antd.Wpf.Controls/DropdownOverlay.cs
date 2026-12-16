@@ -36,6 +36,12 @@ namespace Antd.Wpf.Controls
                 child.SetValue(NaturalMaxHeightProperty, maxHeight);
                 child.MaxHeight = maxHeight;
             }
+            else if (double.IsNaN((double)child.GetValue(NaturalMaxHeightProperty)))
+            {
+                // Remember the panel's own limit so a clamp applied at the screen edge can be
+                // undone the next time the dropdown opens with room.
+                child.SetValue(NaturalMaxHeightProperty, child.MaxHeight);
+            }
         }
 
         /// <summary>
