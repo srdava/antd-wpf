@@ -40,7 +40,7 @@ A real page (table + form validation + dialog + theme switch, from `demo/Antd.Wp
 ## Install
 
 ```bash
-dotnet add package Antd.Wpf.Controls --version 1.1.0
+dotnet add package Antd.Wpf.Controls --version 2.0.0-rc.1
 ```
 
 `Antd.Wpf.Controls` brings `Antd.Wpf.Theme` / `Antd.Wpf.Icons` / `Antd.Wpf.Tokens` along.
@@ -112,7 +112,7 @@ Reference tokens in XAML (`{DynamicResource Antd.colorPrimary}`); `StaticResourc
 | **Localisation** | `AntdLocale` switches Chinese/English; date formats follow `CultureInfo` |
 | **Reduced motion** | `AntdMotion` follows the OS by default; dialogs, dropdowns and carousels stop |
 
-**Not implemented yet**: editable table cells and the pager, week/month DatePicker views, paged remote search in Select, async Tree loading, RTL, high-contrast themes, true two-colour two-tone icons. See [capability notes](docs/progress.md) for the full list.
+**Delivered in 2.0**: Select decoupled from ComboBox (own selection model, keyboard, automation peer), editable cells + paging + hardened sorting for Table, month view in DatePicker, async Tree loading, closable Tabs, collapsed Menu, Pagination page-size selector / quick jumper, ThemeScope on both channels (C# state colours follow the subtree), high-contrast mapping, AntdApp toast owner context, and edge flipping for all eight dropdown-family controls. **Not implemented yet**: week/quarter/year DatePicker views, RTL, two-tone icons, paged remote search in Select, and the desktop companion layer. See [capability notes](docs/progress.md) for the full list.
 
 ## Development
 
@@ -166,7 +166,7 @@ dotnet pack src/Antd.Wpf.Controls -c Release -o artifacts/packages   # same for 
 dotnet nuget push "artifacts/packages/*.nupkg" -k $env:NUGET_API_KEY -s https://api.nuget.org/v3/index.json
 ```
 
-1.0.0 is live on nuget.org ([Controls](https://www.nuget.org/packages/Antd.Wpf.Controls) · [Theme](https://www.nuget.org/packages/Antd.Wpf.Theme) · [Icons](https://www.nuget.org/packages/Antd.Wpf.Icons) · [Tokens](https://www.nuget.org/packages/Antd.Wpf.Tokens)); release assets with SHA-256 are on [Gitee Releases](https://gitee.com/davva/antd.-wpf.-tokens/releases/tag/v1.0.0).
+Latest build is `2.0.0-rc.1` (not pushed to nuget.org yet; 1.0.0–1.2.0 are published). The 1.0.0 release is live on nuget.org ([Controls](https://www.nuget.org/packages/Antd.Wpf.Controls) · [Theme](https://www.nuget.org/packages/Antd.Wpf.Theme) · [Icons](https://www.nuget.org/packages/Antd.Wpf.Icons) · [Tokens](https://www.nuget.org/packages/Antd.Wpf.Tokens)); release assets with SHA-256 are on [Gitee Releases](https://gitee.com/davva/antd.-wpf.-tokens/releases/tag/v1.0.0).
 
 ## License
 

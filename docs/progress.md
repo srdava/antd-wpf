@@ -1,6 +1,6 @@
 # 进度状态
 
-最后更新：2026-11-19
+最后更新：2026-12-16
 
 对照 `docs/antd-wpf-implementation-plan.md` 的 71 项组件清单。
 
@@ -71,7 +71,7 @@ WPF 会把 `TextBox.Padding` 复制到内容宿主上，于是 22px 的文字区
 **发布记录**：2026-11-20 10:05–10:06 推送，10:19 全部索引完成（首次发布走了约 14 分钟校验）。
 线上验证方式：清空本地包缓存后，用 `-p:RestoreSources=https://api.nuget.org/v3/index.json`
 让 `tools/package-check` 只从 nuget.org 还原，输出 `VERIFY: PASS`。
-**发布前仍需**：连续 4 周无 P0/P1；给 nuget.org 一个 API Key 后 `dotnet nuget push`。许可证为 MIT：仓库根 `LICENSE` + 包内 `license type="expression"`；`tools/package-check` 会从 `artifacts/packages` 还原并验证包可用。
+**下一步**：2.0.0-rc.1 待发版（持有 nuget.org API Key 后 `dotnet nuget push`）；2.1 与桌面扩展层（`Antd.Wpf.Desktop`）见 `docs/optimization-plan.md`。许可证为 MIT：仓库根 `LICENSE` + 包内 `license type="expression"`；`tools/package-check` 会从 `artifacts/packages` 还原并验证包可用。
 
 四个包 ID 已核查：`Antd.Wpf.Tokens` / `.Theme` / `.Icons` / `.Controls` 在 nuget.org 上均未被占用（flatcontainer 返回 404），可直接上传。
 
@@ -135,7 +135,6 @@ Table 的固定列与展开行、Form 的异步校验。下面是**仍然缺**�
 | Collapse | 手风琴/独立展开、首尾圆角 | 幽灵模式、可折叠图标自定义、嵌套动效 |
 | List | 分隔行、ItemTemplate | 分页、加载更多、栅格布局、虚拟滚动 |
 | Tooltip | 悬停气泡、12 个方位、贴边箭头、进入/离开延迟 | 富内容（Tooltip 目前只接文本，Popover 可放任意内容） |
-| Tabs | 线条型、换行、指示条、**可关闭** | 卡片型、可编辑标题、溢出折叠 |
 | Carousel | 单张 + 圆点 + 自动播放 | 滑动/淡入动画、手势、纵向 |
 | Image | 预览浮层 | 旋转、缩放、工具栏、多图切换 |
 | Menu | 内联展开 / 顶部浮层子菜单、**折叠态（`Collapsed` + `MenuNode.Icon`，收起后 64px 图标栏）** | mega menu、分组与分割线 |
@@ -186,7 +185,7 @@ Table 的固定列与展开行、Form 的异步校验。下面是**仍然缺**�
 ## 测试
 
 - `tests/Antd.Wpf.TokenParity`：536 token × 10 配置 × 双 TFM 逐值对拍。
-- `tests/Antd.Wpf.SmokeTests`：264 项断言（控件行为 + 视觉规格 + 架构边界），双 TFM 通过，
+- `tests/Antd.Wpf.SmokeTests`：588 项断言（双 TFM）（控件行为 + 视觉规格 + 架构边界），双 TFM 通过，
   附带渲染截图与 `--metrics` 尺寸导出。
 - `tests/Antd.Wpf.FeedbackTests`：72 项断言（M4 反馈层：配色、尺寸、弹层锚定、焦点陷阱、
   Esc/遮罩关闭、toast 队列与自动关闭），双 TFM 通过，`--shot` 输出 `m4-*.png`。

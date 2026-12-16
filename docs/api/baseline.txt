@@ -578,6 +578,7 @@ F:Antd.Wpf.Controls.Table.HasRowsProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Table.IsEditableProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Table.PageIndexProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Table.PageSizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Table.RowFilterProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Table.ShowRowDetailsProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Table.TreeChildrenPathProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Table.TreeIndentProperty : System.Windows.DependencyProperty
@@ -604,6 +605,7 @@ F:Antd.Wpf.Controls.TextType.Secondary : Antd.Wpf.Controls.TextType
 F:Antd.Wpf.Controls.TextType.Success : Antd.Wpf.Controls.TextType
 F:Antd.Wpf.Controls.TextType.Warning : Antd.Wpf.Controls.TextType
 F:Antd.Wpf.Controls.ThemeScope.ModeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.ThemeScope.SnapshotProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.ThemeScopeMode.Dark : Antd.Wpf.Controls.ThemeScopeMode
 F:Antd.Wpf.Controls.ThemeScopeMode.Inherit : Antd.Wpf.Controls.ThemeScopeMode
 F:Antd.Wpf.Controls.ThemeScopeMode.Light : Antd.Wpf.Controls.ThemeScopeMode
@@ -815,7 +817,10 @@ M:Antd.Wpf.Controls.TabsItem.OnApplyTemplate() -> System.Void
 M:Antd.Wpf.Controls.Tag.OnApplyTemplate() -> System.Void
 M:Antd.Wpf.Controls.Tag.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Text.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.ThemeScope.GetSnapshot(System.Windows.DependencyObject) -> Antd.Wpf.Theme.ThemeSnapshot
 M:Antd.Wpf.Controls.ThemeScope.RefreshSystemMode() -> System.Void
+M:Antd.Wpf.Controls.ThemeScope.ResolveSnapshot(System.Windows.DependencyObject) -> Antd.Wpf.Theme.ThemeSnapshot
+M:Antd.Wpf.Controls.ThemeScope.SetSnapshot(System.Windows.DependencyObject, Antd.Wpf.Theme.ThemeSnapshot) -> System.Void
 M:Antd.Wpf.Controls.TimePicker.OnApplyTemplate() -> System.Void
 M:Antd.Wpf.Controls.Timeline.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.TimelineItem.UpdateVisualState() -> System.Void
@@ -866,6 +871,8 @@ M:Antd.Wpf.Theme.ThemeManager.Apply(Antd.Wpf.Theme.ThemeConfig) -> System.Void
 M:Antd.Wpf.Theme.ThemeManager.ApplyDark() -> System.Void
 M:Antd.Wpf.Theme.ThemeManager.ApplyLight() -> System.Void
 M:Antd.Wpf.Theme.ThemeManager.Attach(System.Windows.ResourceDictionary) -> System.Void
+M:Antd.Wpf.Theme.ThemeManager.BuildResources(Antd.Wpf.Theme.ThemeSnapshot) -> System.Windows.ResourceDictionary
+M:Antd.Wpf.Theme.ThemeManager.CreateSnapshot(Antd.Wpf.Theme.ThemeConfig) -> Antd.Wpf.Theme.ThemeSnapshot
 M:Antd.Wpf.Theme.ThemeManager.Detach(System.Windows.ResourceDictionary) -> System.Void
 M:Antd.Wpf.Theme.ThemeManager.ResourcesFor(Antd.Wpf.Theme.ThemeConfig) -> System.Windows.ResourceDictionary
 M:Antd.Wpf.Theme.ThemeManager.ToggleDark() -> System.Void
@@ -1407,6 +1414,7 @@ P:Antd.Wpf.Controls.Table.IsEditable : System.Boolean [get;set]
 P:Antd.Wpf.Controls.Table.PageCount : System.Int32 [get]
 P:Antd.Wpf.Controls.Table.PageIndex : System.Int32 [get;set]
 P:Antd.Wpf.Controls.Table.PageSize : System.Int32 [get;set]
+P:Antd.Wpf.Controls.Table.RowFilter : System.Predicate<System.Object> [get;set]
 P:Antd.Wpf.Controls.Table.ShowRowDetails : System.Boolean [get;set]
 P:Antd.Wpf.Controls.Table.TotalCount : System.Int32 [get]
 P:Antd.Wpf.Controls.Table.TreeChildrenPath : System.String [get;set]

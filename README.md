@@ -40,7 +40,7 @@
 ## 安装
 
 ```bash
-dotnet add package Antd.Wpf.Controls --version 1.1.0
+dotnet add package Antd.Wpf.Controls --version 2.0.0-rc.1
 ```
 
 `Antd.Wpf.Controls` 会自动带上 `Antd.Wpf.Theme` / `Antd.Wpf.Icons` / `Antd.Wpf.Tokens`。
@@ -112,7 +112,7 @@ XAML 里统一用 `{DynamicResource Antd.colorPrimary}` 这类 token 名；`Stat
 | **本地化** | `AntdLocale` 中英切换；日期格式跟随 `CultureInfo` |
 | **减动效** | `AntdMotion` 默认跟随系统，关闭后弹窗 / 下拉 / 轮播全部静止 |
 
-**尚未实现**：Table 可编辑单元格与分页器、DatePicker 周/月视图、Select 远程分页、Tree 异步加载、RTL、高对比度、twotone 双色渲染。完整清单见 [能力边界](docs/progress.md)。
+**2.0 已收口的能力**：Select 脱离 ComboBox（自有选中模型、键盘、无障碍）、Table 单元格编辑 + 分页 + 排序加固、DatePicker 月视图、Tree 异步加载、Tabs 可关闭、Menu 折叠、Pagination 每页条数/快速跳转、ThemeScope 双通道（C# 状态色跟随子树）、高对比度映射、AntdApp 提示落点上下文、浮层贴边翻转（8 个下拉族）。**尚未实现**：DatePicker 周/季/年视图、RTL、twotone 双色、Select 远程分页加载、桌面扩展层（FloatingPanel / DesktopSprite / TrayIcon）。完整清单见 [能力边界](docs/progress.md)。
 
 ## 开发
 
@@ -166,7 +166,7 @@ dotnet pack src/Antd.Wpf.Controls -c Release -o artifacts/packages   # 其余三
 dotnet nuget push "artifacts/packages/*.nupkg" -k $env:NUGET_API_KEY -s https://api.nuget.org/v3/index.json
 ```
 
-1.0.0 已发布：[Controls](https://www.nuget.org/packages/Antd.Wpf.Controls) · [Theme](https://www.nuget.org/packages/Antd.Wpf.Theme) · [Icons](https://www.nuget.org/packages/Antd.Wpf.Icons) · [Tokens](https://www.nuget.org/packages/Antd.Wpf.Tokens)；
+最新版本为 `2.0.0-rc.1`（未推 nuget.org；1.0.0–1.2.0 已发布）。1.0.0 发布记录：[Controls](https://www.nuget.org/packages/Antd.Wpf.Controls) · [Theme](https://www.nuget.org/packages/Antd.Wpf.Theme) · [Icons](https://www.nuget.org/packages/Antd.Wpf.Icons) · [Tokens](https://www.nuget.org/packages/Antd.Wpf.Tokens)；
 发行版附件（含 SHA-256）见 [Gitee Releases](https://gitee.com/davva/antd.-wpf.-tokens/releases/tag/v1.0.0)。
 
 ## 许可证

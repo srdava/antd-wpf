@@ -1,4 +1,7 @@
-# Antd.Wpf 2.0.0
+# Antd.Wpf 2.0.0-rc.1
+
+> 状态：`2.0.0-rc.1`（2026-12-16）。2.0 的破坏性变更真实存在（`Select` 脱离 `ComboBox`），但 `docs/v2-plan.md` 全量规划尚未完成；本版按 `docs/optimization-plan.md` 的 2.0 范围收口（底座解耦 + 高频需求 + 健壮性），剩余 v2 规划顺延到后续版本。
+
 
 2.0 的主题是**把关键控件从 WPF 内置控件上解耦**，代价是少量破坏性变更。
 
@@ -53,7 +56,7 @@
 1. **ThemeScope 已打通双通道**：XAML 的 `{DynamicResource Antd.*}` 与控件 C# 状态色（`ThemeScope.ResolveSnapshot(this)`）共用同一份作用域快照，子作用域可嵌套。
 2. **高对比度需宿主手动启用**：`HighContrastTheme.Apply` 不自动监听系统切换。
 3. **Table 分页是过滤而非按页取数**：十万行以上建议由宿主分页查询后赋值 `ItemsSource`。
-4. **Table 排序比较器使用反射**，大表排序有开销，尚未缓存 `PropertyInfo`。
+4. **Table 排序比较器**已缓存属性访问链并预取排序键（10,000 行排序+切页约 30–45ms）；仍非零分配。
 5. **DatePicker 仅支持日 / 月**，周 / 季 / 年视图未实现。
 6. **Select 远程加载与搜索的竞态未做压测**。
 
