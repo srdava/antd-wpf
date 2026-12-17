@@ -45,7 +45,6 @@ namespace Antd.Wpf.Controls
 
             ApplyLocale();
             LocaleLink.Attach(this, ApplyLocale);
-            HookTreeSource();
 
 
         }
@@ -150,9 +149,14 @@ namespace Antd.Wpf.Controls
         private static void OnSourceReplaced(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             var table = (Table)d;
+            if (table._rebuildingTree) return;
+
             table.ObserveSource(e.NewValue as System.Collections.Specialized.INotifyCollectionChanged);
             table.CoerceValue(PageIndexProperty);
             table.ApplyPaging();
+
+            table._treeSource = e.NewValue as IEnumerable;
+            table.RebuildTree();
         }
 
         private System.Collections.Specialized.INotifyCollectionChanged _observedSource;
@@ -161,9 +165,9 @@ namespace Antd.Wpf.Controls
         {
             if (ReferenceEquals(_observedSource, source)) return;
 
-            if (_observedSource != null) _observedSource.CollectionChanged -= OnSourceCollectionChanged;
+            if (_observedSource != null) CollectionChangedEventManager.RemoveHandler(_observedSource, OnSourceCollectionChanged);
             _observedSource = source;
-            if (_observedSource != null) _observedSource.CollectionChanged += OnSourceCollectionChanged;
+            if (_observedSource != null) CollectionChangedEventManager.AddHandler(_observedSource, OnSourceCollectionChanged);
         }
 
         private void OnSourceCollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
@@ -468,7 +472,6 @@ namespace Antd.Wpf.Controls
         private readonly HashSet<object> _treeExpanded = new HashSet<object>();
         private readonly List<object> _flatRows = new List<object>();
         private DataGridTemplateColumn _treeColumn;
-        private DependencyPropertyDescriptor _itemsSourceDescriptor;
         private IEnumerable _treeSource;
         private bool _rebuildingTree;
         private ICollectionView _treeView;
@@ -478,21 +481,7 @@ namespace Antd.Wpf.Controls
             ((Table)d).RebuildTree();
         }
 
-        private void HookTreeSource()
-        {
-            if (_itemsSourceDescriptor != null) return;
 
-            _itemsSourceDescriptor = DependencyPropertyDescriptor.FromProperty(ItemsSourceProperty, typeof(Table));
-            _itemsSourceDescriptor.AddValueChanged(this, OnItemsSourceChangedForTree);
-        }
-
-        private void OnItemsSourceChangedForTree(object sender, EventArgs e)
-        {
-            if (_rebuildingTree) return;
-
-            _treeSource = ItemsSource;
-            RebuildTree();
-        }
 
         /// <summary>Flattens the hierarchy into the grid's item list and re-applies the filter.</summary>
         internal void RebuildTree()
@@ -717,14 +706,14 @@ namespace Antd.Wpf.Controls
         protected override void OnItemsSourceChanged(IEnumerable oldValue, IEnumerable newValue)
         {
             base.OnItemsSourceChanged(oldValue, newValue);
-            OnRowsChanged(this, System.EventArgs.Empty);
-        }
 
-        private void OnRowsChanged(object sender, System.EventArgs e)
-        {
+            var oldNotify = oldValue as INotifyCollectionChanged;
+            if (oldNotify != null) CollectionChangedEventManager.RemoveHandler(oldNotify, OnCollectionChanged);
+
+            var newNotify = newValue as INotifyCollectionChanged;
+            if (newNotify != null) CollectionChangedEventManager.AddHandler(newNotify, OnCollectionChanged);
+
             UpdateHasRows();
-            var notifier = ItemsSource as INotifyCollectionChanged;
-            if (notifier != null) notifier.CollectionChanged += OnCollectionChanged;
         }
 
         private void OnCollectionChanged(object sender, NotifyCollectionChangedEventArgs e)

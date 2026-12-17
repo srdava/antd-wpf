@@ -629,5 +629,200 @@ namespace Antd.Wpf.SmokeTests
             public string Name { get; set; }
             public override string ToString() { return Name; }
         }
+
+        private sealed class SelectModel
+        {
+            public int Id { get; set; }
+            public string Name { get; set; }
+            public string Group { get; set; }
+        }
+
+        private static void CheckSelectMvvmContract()
+        {
+            // 1) Filtered pick of an item whose source index >= VisibleCount must stick and close
+            var s = new Select { Width = 220, Filterable = true };
+            s.Items.Add("apple");
+            s.Items.Add("banana");
+            s.Items.Add("cherry");
+            var host = new Window
+            {
+                Width = 420, Height = 300, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new StackPanel { Children = { s } }
+            };
+            host.Show();
+            DoEvents();
+            host.UpdateLayout();
+
+            s.IsDropDownOpen = true;
+            DoEvents();
+            Pump(80);
+            var list = s.Template.FindName("PART_ItemsView", s) as ListBox;
+            var search = s.Template.FindName("PART_SearchBox", s) as TextBox;
+            if (search != null) search.Text = "ch";
+            DoEvents();
+            if (list != null) list.SelectedItem = "cherry";
+            DoEvents();
+            Pump(80);
+
+            Check("filtered pick of high-index item survives", Equals(s.SelectedItem, "cherry"), "" + s.SelectedItem);
+            Check("filtered pick closes single-select dropdown", !s.IsDropDownOpen, s.IsDropDownOpen.ToString());
+            Check("closing filter re-syncs SelectedIndex to full list", s.SelectedIndex == 2, s.SelectedIndex.ToString());
+
+            // 2) External popup close syncs IsDropDownOpen back to false
+            s.IsDropDownOpen = true;
+            DoEvents();
+            var popup = s.Template.FindName("PART_Popup", s) as System.Windows.Controls.Primitives.Popup;
+            if (popup != null) popup.IsOpen = false;
+            DoEvents();
+            Check("external popup close syncs IsDropDownOpen", !s.IsDropDownOpen, s.IsDropDownOpen.ToString());
+            host.Close();
+
+            // 3) Model objects + DisplayMemberPath + SelectedValue/Path + ObservableCollection + TagStrip
+            var p1 = new SelectModel { Id = 10, Name = "Alice", Group = "Eng" };
+            var p2 = new SelectModel { Id = 20, Name = "Bob", Group = "Ops" };
+            var obs = new System.Collections.ObjectModel.ObservableCollection<SelectModel> { p1, p2 };
+            var ms = new Select
+            {
+                Width = 240,
+                ItemsSource = obs,
+                DisplayMemberPath = "Name",
+                SelectedValuePath = "Id",
+                Filterable = true
+            };
+            var host2 = new Window
+            {
+                Width = 420, Height = 300, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new StackPanel { Children = { ms } }
+            };
+            host2.Show();
+            DoEvents();
+            host2.UpdateLayout();
+
+            ms.SelectedValue = 20;
+            DoEvents();
+            Check("SelectedValue selects matching model", ReferenceEquals(ms.SelectedItem, p2), "" + ms.SelectedItem);
+            Check("DisplayMemberPath formats DisplayItem", Equals(ms.DisplayItem, "Bob"), "" + ms.DisplayItem);
+
+            ms.IsDropDownOpen = true;
+            DoEvents();
+            var mSearch = ms.Template.FindName("PART_SearchBox", ms) as TextBox;
+            if (mSearch != null) mSearch.Text = "Alice";
+            DoEvents();
+            Check("local filter matches DisplayMemberPath", ms.VisibleCount == 1, ms.VisibleCount.ToString());
+            ms.IsDropDownOpen = false;
+            DoEvents();
+
+            obs.Add(new SelectModel { Id = 30, Name = "Carol", Group = "Eng" });
+            DoEvents();
+            Check("ObservableCollection.Add updates Select.Items", ms.Items.Count == 3, ms.Items.Count.ToString());
+
+            ms.IsMultiple = true;
+            DoEvents();
+            ms.SelectedItems[0] = p1;
+            DoEvents();
+            var tagHost = ms.Template.FindName("PART_TagHost", ms) as Panel;
+            string tagText = tagHost != null && tagHost.Children.Count > 0 ? ReadFirstText(tagHost.Children[0]) : "";
+            Check("multi-select tag uses DisplayMemberPath and updates on replace", tagText == "Alice", tagText);
+            host2.Close();
+
+            // 4) Remote SearchDelay truly debounces SearchTextChanged
+            var remote = new Select { Width = 220, Filterable = true, FilterLocally = false, SearchDelay = 200 };
+            int remoteCalls = 0;
+            string lastRemote = null;
+            remote.SearchTextChanged += delegate(object sender, string q) { remoteCalls++; lastRemote = q; };
+            var host3 = new Window
+            {
+                Width = 420, Height = 300, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new StackPanel { Children = { remote } }
+            };
+            host3.Show();
+            DoEvents();
+            remote.IsDropDownOpen = true;
+            DoEvents();
+            remoteCalls = 0;
+            var rSearch = remote.Template.FindName("PART_SearchBox", remote) as TextBox;
+            if (rSearch != null) { rSearch.Text = "a"; rSearch.Text = "ab"; rSearch.Text = "abc"; }
+            DoEvents();
+            Check("remote SearchDelay does not fire immediately", remoteCalls == 0, remoteCalls.ToString());
+            Pump(320);
+            Check("remote SearchDelay fires once with latest query", remoteCalls == 1 && lastRemote == "abc",
+                remoteCalls + ":" + lastRemote);
+            host3.Close();
+
+            // 5) CompleteLoadMore re-enables footer button
+            var paged = new Select { Width = 220, ShowLoadMore = true };
+            paged.Items.Add("x");
+            var host4 = new Window
+            {
+                Width = 420, Height = 300, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new StackPanel { Children = { paged } }
+            };
+            host4.Show();
+            DoEvents();
+            paged.IsDropDownOpen = true;
+            DoEvents();
+            var loadBtn = paged.Template.FindName("PART_LoadMore", paged) as Antd.Wpf.Controls.Button;
+            if (loadBtn != null) loadBtn.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+            DoEvents();
+            paged.CompleteLoadMore();
+            DoEvents();
+            Check("CompleteLoadMore re-enables the LoadMore button", loadBtn != null && loadBtn.IsEnabled,
+                loadBtn == null ? "missing" : loadBtn.IsEnabled.ToString());
+            host4.Close();
+
+            // 6) SelectionChanged never emits [null] ghost items
+            var ev = new Select();
+            ev.Items.Add("one");
+            int firstRemoved = -1;
+            int clearAdded = -1;
+            int step = 0;
+            ev.SelectionChanged += delegate(object sender, SelectionChangedEventArgs args)
+            {
+                step++;
+                if (step == 1) firstRemoved = args.RemovedItems.Count;
+                if (step == 2) clearAdded = args.AddedItems.Count;
+            };
+            ev.SelectedItem = "one";
+            ev.SelectedItem = null;
+            Check("SelectionChanged RemovedItems empty on first pick", firstRemoved == 0, firstRemoved.ToString());
+            Check("SelectionChanged AddedItems empty on clear", clearAdded == 0, clearAdded.ToString());
+
+            // 7) GroupMemberPath works with Items.Add (without ItemsSource)
+            var grp = new Select { GroupMemberPath = "Group" };
+            grp.Items.Add(p1);
+            grp.Items.Add(p2);
+            Check("GroupMemberPath groups Items.Add without ItemsSource",
+                grp.ItemsView.GroupDescriptions.Count == 1, grp.ItemsView.GroupDescriptions.Count.ToString());
+
+            // 8) Keyboard Enter/Space opens dropdown when closed
+            var kb = new Select { Width = 220 };
+            kb.Items.Add("alpha");
+            var host5 = new Window
+            {
+                Width = 420, Height = 300, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new StackPanel { Children = { kb } }
+            };
+            host5.Show();
+            DoEvents();
+            PressKey(kb, Key.Down);
+            DoEvents();
+            Check("Down key opens closed Select dropdown", kb.IsDropDownOpen, kb.IsDropDownOpen.ToString());
+            host5.Close();
+        }
+
+        private static string ReadFirstText(DependencyObject root)
+        {
+            if (root == null) return string.Empty;
+            var tb = root as TextBlock;
+            if (tb != null) return tb.Text ?? string.Empty;
+            int count = System.Windows.Media.VisualTreeHelper.GetChildrenCount(root);
+            for (int i = 0; i < count; i++)
+            {
+                string found = ReadFirstText(System.Windows.Media.VisualTreeHelper.GetChild(root, i));
+                if (!string.IsNullOrEmpty(found)) return found;
+            }
+            return string.Empty;
+        }
+
     }
 }

@@ -106,6 +106,8 @@ namespace Antd.Wpf.Controls
         /// <summary>Raised after the user picks a day (not when set from code).</summary>
         public event EventHandler<DateTime> SelectedDateChanged;
 
+        internal event EventHandler SelectedDateValueChanged;
+
         public static readonly DependencyProperty CornerRadiusProperty = DependencyProperty.Register(
             "CornerRadius", typeof(CornerRadius), typeof(Calendar),
             new FrameworkPropertyMetadata(new CornerRadius(8)));
@@ -176,7 +178,10 @@ namespace Antd.Wpf.Controls
 
         private static void OnSelectedChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            ((Calendar)d).SyncSelection();
+            var cal = (Calendar)d;
+            cal.SyncSelection();
+            EventHandler handler = cal.SelectedDateValueChanged;
+            if (handler != null) handler(cal, EventArgs.Empty);
         }
 
         private void OnPreviousMonth(object sender, RoutedEventArgs e)
@@ -277,8 +282,8 @@ namespace Antd.Wpf.Controls
             ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             AliasToken t = snapshot.Tokens;
 
-            SetCurrentValue(FontSizeProperty, t.FontSize);
-            SetCurrentValue(PaddingProperty, new Thickness(t.PaddingSM));
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, t.FontSize);
+            ThemeSetter.SetIfDefault(this, PaddingProperty, new Thickness(t.PaddingSM));
         }
     }
 }

@@ -162,6 +162,10 @@ namespace Antd.Wpf.SmokeTests
             Run("CheckClosableTabs", CheckClosableTabs);
             Run("CheckHighContrastMapping", CheckHighContrastMapping);
             Run("CheckThemeWatchers", CheckThemeWatchers);
+            Run("CheckThemeSetterOverrides", CheckThemeSetterOverrides);
+            Run("CheckThemeCaching", CheckThemeCaching);
+            Run("CheckTier1Hardening", CheckTier1Hardening);
+            Run("CheckTier1Closeout", CheckTier1Closeout);
             Run("CheckAntdAppContext", CheckAntdAppContext);
             Run("CheckTableMultiSortPaging", CheckTableMultiSortPaging);
             Run("CheckTablePageCoercion", CheckTablePageCoercion);
@@ -171,6 +175,7 @@ namespace Antd.Wpf.SmokeTests
             Run("CheckDropdownOverlay", CheckDropdownOverlay);
             Run("CheckSelectEdgePlacement", CheckSelectEdgePlacement);
             Run("CheckSelectItemsSourceLeak", CheckSelectItemsSourceLeak);
+            Run("CheckSelectMvvmContract", CheckSelectMvvmContract);
             Run("CheckDatePickerEdgePlacement", CheckDatePickerEdgePlacement);
             CheckPickerEdgePlacement();
             Run("CheckRemainingDropdownEdgePlacement", CheckRemainingDropdownEdgePlacement);

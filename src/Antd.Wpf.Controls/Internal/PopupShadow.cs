@@ -21,7 +21,8 @@ namespace Antd.Wpf.Controls.Internal
         private const double Gutter = 16;
         private const double Gap = 4;
 
-        private static readonly HashSet<Popup> Wired = new HashSet<Popup>();
+        private static readonly DependencyProperty WiredProperty = DependencyProperty.RegisterAttached(
+            "Wired", typeof(bool), typeof(PopupShadow), new PropertyMetadata(false));
 
         public static void Apply(Popup popup, FrameworkElement owner)
         {
@@ -50,7 +51,8 @@ namespace Antd.Wpf.Controls.Internal
             }
             panel.Effect = effect;
 
-            if (!Wired.Add(popup)) return;
+            if ((bool)popup.GetValue(WiredProperty)) return;
+            popup.SetValue(WiredProperty, true);
 
             popup.Opened += delegate
             {

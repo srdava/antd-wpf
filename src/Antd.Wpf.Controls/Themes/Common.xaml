@@ -5,7 +5,7 @@
     xmlns:icons="clr-namespace:Antd.Wpf.Icons;assembly=Antd.Wpf.Icons"
     xmlns:theme="clr-namespace:Antd.Wpf.Theme.Markup;assembly=Antd.Wpf.Theme">
     <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="Shared.xaml" />
+        <theme:SharedResourceDictionary Source="pack://application:,,,/Antd.Wpf.Controls;component/Themes/Shared.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
 <!-- Generated region from the original Generic.xaml; kept in source order. -->
@@ -152,64 +152,103 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type antd:Input}">
                     <Grid>
-                        <!-- The chrome Border owns padding and border thickness so the text box is
-                             exactly controlHeight - 2*lineWidth - 2*padding, like antd. Drawing the
-                             border as a sibling left the content 2px too tall and the padding
-                             reported as 0 vertically. -->
-                        <Border x:Name="Root"
-                                Background="{TemplateBinding Background}"
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border x:Name="AddonBeforeHost"
+                                Grid.Column="0"
+                                Visibility="Collapsed"
+                                Background="{DynamicResource Antd.colorFillAlter}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{TemplateBinding CornerRadius}">
-
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-
-                            <ContentPresenter x:Name="PrefixHost"
-                                              Grid.Column="0"
-                                              Content="{TemplateBinding Prefix}"
+                                BorderThickness="1,1,0,1"
+                                CornerRadius="{TemplateBinding AddonBeforeCornerRadius}"
+                                Padding="11,0">
+                            <ContentPresenter Content="{TemplateBinding AddonBefore}"
                                               VerticalAlignment="Center"
-                                              Margin="0,0,6,0" />
-
-                            <!-- Fill the padded area instead of centring by desired size: a
-                                 TextBox host that only takes its desired height ends up taller
-                                 than controlHeight - border - padding. -->
-                            <ScrollViewer x:Name="PART_ContentHost"
-                                          Grid.Column="1"
-                                          Height="{TemplateBinding HostHeight}"
-                                          VerticalContentAlignment="Top"
-                                          Focusable="False"
-                                          HorizontalScrollBarVisibility="Disabled"
-                                          VerticalScrollBarVisibility="Disabled" />
-
-                            <TextBlock x:Name="PlaceholderText"
-                                       Grid.Column="1"
-                                       IsHitTestVisible="False"
-                                       VerticalAlignment="Center"
-                                       Margin="{TemplateBinding Padding}"
-                                       Text="{TemplateBinding Placeholder}"
-                                       Foreground="{TemplateBinding PlaceholderBrush}" />
-
-                            <StackPanel x:Name="PART_Accessory" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                                <ContentPresenter x:Name="SuffixHost"
-                                                  Content="{TemplateBinding Suffix}"
-                                                  VerticalAlignment="Center" />
-                                <Button x:Name="PART_ClearButton"
-                                        Style="{StaticResource Antd.Input.ClearButton}" />
-                            </StackPanel>
-                        </Grid>
+                                              TextElement.Foreground="{TemplateBinding Foreground}"
+                                              TextElement.FontSize="{TemplateBinding FontSize}" />
                         </Border>
 
-                        <Border x:Name="FocusRing"
-                                Margin="-2"
-                                IsHitTestVisible="False"
-                                BorderThickness="2"
-                                BorderBrush="{DynamicResource Antd.controlOutline}"
-                                CornerRadius="{TemplateBinding CornerRadius}" />
+                        <Grid Grid.Column="1">
+                            <!-- The chrome Border owns padding and border thickness so the text box is
+                                 exactly controlHeight - 2*lineWidth - 2*padding, like antd. -->
+                            <Border x:Name="Root"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="{TemplateBinding FieldCornerRadius}">
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <ContentPresenter x:Name="PrefixHost"
+                                                      Grid.Column="0"
+                                                      Content="{TemplateBinding Prefix}"
+                                                      VerticalAlignment="Center"
+                                                      Margin="0,0,6,0" />
+
+                                    <ScrollViewer x:Name="PART_ContentHost"
+                                                  Grid.Column="1"
+                                                  Height="{TemplateBinding HostHeight}"
+                                                  VerticalContentAlignment="Top"
+                                                  Focusable="False"
+                                                  HorizontalScrollBarVisibility="Disabled"
+                                                  VerticalScrollBarVisibility="Disabled" />
+
+                                    <TextBlock x:Name="PlaceholderText"
+                                               Grid.Column="1"
+                                               IsHitTestVisible="False"
+                                               VerticalAlignment="Center"
+                                               Margin="{TemplateBinding Padding}"
+                                               Text="{TemplateBinding Placeholder}"
+                                               Foreground="{TemplateBinding PlaceholderBrush}" />
+
+                                    <StackPanel x:Name="PART_Accessory" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button x:Name="PART_ClearButton"
+                                                Style="{StaticResource Antd.Input.ClearButton}" />
+                                        <TextBlock x:Name="PART_CountText"
+                                                   Visibility="Collapsed"
+                                                   Text="{TemplateBinding CountText}"
+                                                   Foreground="{DynamicResource Antd.colorTextTertiary}"
+                                                   FontSize="12"
+                                                   VerticalAlignment="Center"
+                                                   Margin="6,0,0,0" />
+                                        <ContentPresenter x:Name="SuffixHost"
+                                                          Content="{TemplateBinding Suffix}"
+                                                          VerticalAlignment="Center"
+                                                          Margin="6,0,0,0" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <Border x:Name="FocusRing"
+                                    Margin="-2"
+                                    IsHitTestVisible="False"
+                                    BorderThickness="2"
+                                    BorderBrush="{DynamicResource Antd.controlOutline}"
+                                    CornerRadius="{TemplateBinding FieldCornerRadius}" />
+                        </Grid>
+
+                        <Border x:Name="AddonAfterHost"
+                                Grid.Column="2"
+                                Visibility="Collapsed"
+                                Background="{DynamicResource Antd.colorFillAlter}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="0,1,1,1"
+                                CornerRadius="{TemplateBinding AddonAfterCornerRadius}"
+                                Padding="11,0">
+                            <ContentPresenter Content="{TemplateBinding AddonAfter}"
+                                              VerticalAlignment="Center"
+                                              TextElement.Foreground="{TemplateBinding Foreground}"
+                                              TextElement.FontSize="{TemplateBinding FontSize}" />
+                        </Border>
                     </Grid>
 
                     <ControlTemplate.Triggers>
@@ -234,6 +273,18 @@
                             <Setter TargetName="SuffixHost" Property="Visibility" Value="Collapsed" />
                         </Trigger>
 
+                        <Trigger Property="ShowCount" Value="True">
+                            <Setter TargetName="PART_CountText" Property="Visibility" Value="Visible" />
+                        </Trigger>
+
+                        <Trigger Property="HasAddonBefore" Value="True">
+                            <Setter TargetName="AddonBeforeHost" Property="Visibility" Value="Visible" />
+                        </Trigger>
+
+                        <Trigger Property="HasAddonAfter" Value="True">
+                            <Setter TargetName="AddonAfterHost" Property="Visibility" Value="Visible" />
+                        </Trigger>
+
                         <Trigger Property="CanClear" Value="True">
                             <Setter TargetName="PART_ClearButton" Property="Visibility" Value="Visible" />
                         </Trigger>
@@ -252,6 +303,147 @@
             </Setter.Value>
         </Setter>
     </Style>
+
+    <!-- ============================================================ PasswordInput -->
+
+    <Style TargetType="{x:Type antd:PasswordInput}">
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="UseLayoutRounding" Value="True" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="FontFamily" Value="{DynamicResource Antd.FontFamily}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type antd:PasswordInput}">
+                    <Grid>
+                        <Border x:Name="Root"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                Padding="{TemplateBinding Padding}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <ContentPresenter x:Name="PrefixHost"
+                                                  Grid.Column="0"
+                                                  Content="{TemplateBinding Prefix}"
+                                                  VerticalAlignment="Center"
+                                                  Margin="0,0,6,0"
+                                                  Visibility="Collapsed" />
+
+                                <PasswordBox x:Name="PART_PasswordBox"
+                                             Grid.Column="1"
+                                             BorderThickness="0"
+                                             Background="Transparent"
+                                             Foreground="{TemplateBinding Foreground}"
+                                             CaretBrush="{DynamicResource Antd.colorText}"
+                                             FontSize="{TemplateBinding FontSize}"
+                                             FontFamily="{TemplateBinding FontFamily}"
+                                             VerticalContentAlignment="Center"
+                                             Padding="0" />
+
+                                <TextBox x:Name="PART_TextBox"
+                                         Grid.Column="1"
+                                         Visibility="Collapsed"
+                                         BorderThickness="0"
+                                         Background="Transparent"
+                                         Foreground="{TemplateBinding Foreground}"
+                                         CaretBrush="{DynamicResource Antd.colorText}"
+                                         FontSize="{TemplateBinding FontSize}"
+                                         FontFamily="{TemplateBinding FontFamily}"
+                                         VerticalContentAlignment="Center"
+                                         Padding="0" />
+
+                                <TextBlock x:Name="PlaceholderText"
+                                           Grid.Column="1"
+                                           IsHitTestVisible="False"
+                                           VerticalAlignment="Center"
+                                           Text="{TemplateBinding Placeholder}"
+                                           Foreground="{TemplateBinding PlaceholderBrush}"
+                                           Visibility="Collapsed" />
+
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="PART_ClearButton"
+                                            Style="{StaticResource Antd.Input.ClearButton}"
+                                            Visibility="Collapsed" />
+                                    <Button x:Name="PART_RevealButton"
+                                            Width="18" Height="18"
+                                            Margin="6,0,0,0"
+                                            Focusable="False"
+                                            Cursor="Hand"
+                                            Background="Transparent"
+                                            BorderThickness="0">
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="{x:Type Button}">
+                                                <Border Background="Transparent">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                        <Grid Width="14" Height="14">
+                                            <!-- Eye open (shown when visible) -->
+                                            <Path x:Name="EyeOpen"
+                                                  Visibility="Collapsed"
+                                                  Data="M1,7 C3,3.5 11,3.5 13,7 C11,10.5 3,10.5 1,7 Z M7,5 A2,2 0 1 0 7,9 A2,2 0 1 0 7,5 Z"
+                                                  Stroke="{TemplateBinding IconBrush}"
+                                                  StrokeThickness="1.2"
+                                                  Fill="Transparent" />
+                                            <!-- Eye closed / slashed (shown when masked) -->
+                                            <Path x:Name="EyeClosed"
+                                                  Data="M1,7 C3,3.5 11,3.5 13,7 C11,10.5 3,10.5 1,7 Z M2,2 L12,12"
+                                                  Stroke="{TemplateBinding IconBrush}"
+                                                  StrokeThickness="1.2"
+                                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                                  Fill="Transparent" />
+                                        </Grid>
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border x:Name="FocusRing"
+                                Margin="-2"
+                                IsHitTestVisible="False"
+                                Visibility="Collapsed"
+                                BorderThickness="2"
+                                BorderBrush="{DynamicResource Antd.controlOutline}"
+                                CornerRadius="{TemplateBinding CornerRadius}" />
+                    </Grid>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsPasswordVisible" Value="True">
+                            <Setter TargetName="PART_PasswordBox" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PART_TextBox" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="EyeOpen" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="EyeClosed" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="VisibilityToggle" Value="False">
+                            <Setter TargetName="PART_RevealButton" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="ShowPlaceholder" Value="True">
+                            <Setter TargetName="PlaceholderText" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="HasPrefix" Value="True">
+                            <Setter TargetName="PrefixHost" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="CanClear" Value="True">
+                            <Setter TargetName="PART_ClearButton" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsFocusedState" Value="True">
+                            <Setter TargetName="FocusRing" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
 
     <!-- ============================================================ Icon -->
 

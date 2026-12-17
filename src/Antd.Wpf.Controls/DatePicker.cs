@@ -31,8 +31,7 @@ namespace Antd.Wpf.Controls
         private Calendar _hookedEnd;
         private bool _syncingCalendar;
 
-        private static readonly DependencyPropertyDescriptor CalendarDateDescriptor =
-            DependencyPropertyDescriptor.FromProperty(Calendar.SelectedDateProperty, typeof(Calendar));
+
         private Button _clear;
         private Button _today;
 
@@ -371,8 +370,11 @@ namespace Antd.Wpf.Controls
             base.OnApplyTemplate();
 
             if (_field != null) _field.MouseLeftButtonUp -= OnFieldClick;
-            if (_hookedStart != null) CalendarDateDescriptor.RemoveValueChanged(_hookedStart, OnStartCalendarDate);
-            if (_hookedEnd != null) CalendarDateDescriptor.RemoveValueChanged(_hookedEnd, OnEndCalendarDate);
+            if (_clear != null) _clear.Click -= OnClearClick;
+            if (_today != null) _today.Click -= OnTodayClick;
+            if (_popup != null) _popup.Closed -= OnPopupClosed;
+            if (_hookedStart != null) _hookedStart.SelectedDateValueChanged -= OnStartCalendarDate;
+            if (_hookedEnd != null) _hookedEnd.SelectedDateValueChanged -= OnEndCalendarDate;
 
             _field = GetTemplateChild("PART_Field") as Border;
             _popup = AntdMotion.Configure(GetTemplateChild("PART_Popup") as Popup);
@@ -393,12 +395,10 @@ namespace Antd.Wpf.Controls
             if (_today != null) _today.Click += OnTodayClick;
             if (_popup != null) _popup.Closed += OnPopupClosed;
 
-            // The calendars' SelectedDateChanged only fires for real user picks, so state changes are
-            // observed on the property itself (same trick as Select's IsDropDownOpen).
             _hookedStart = _calendar;
             _hookedEnd = _endCalendar;
-            if (_calendar != null) CalendarDateDescriptor.AddValueChanged(_calendar, OnStartCalendarDate);
-            if (_endCalendar != null) CalendarDateDescriptor.AddValueChanged(_endCalendar, OnEndCalendarDate);
+            if (_calendar != null) _calendar.SelectedDateValueChanged += OnStartCalendarDate;
+            if (_endCalendar != null) _endCalendar.SelectedDateValueChanged += OnEndCalendarDate;
 
             SyncCalendars();
             SyncText();
@@ -618,14 +618,14 @@ namespace Antd.Wpf.Controls
             string borderKey = !IsEnabled ? "colorBorderDisabled"
                 : (IsDropDownOpen ? "colorPrimary" : "colorBorder");
 
-            SetCurrentValue(BackgroundProperty, snapshot.Brush(IsEnabled ? "colorBgContainer" : "colorBgContainerDisabled"));
-            SetCurrentValue(ForegroundProperty, snapshot.Brush(IsEnabled ? "colorText" : "colorTextDisabled"));
-            SetCurrentValue(BorderBrushProperty, snapshot.Brush(borderKey));
-            SetCurrentValue(BorderThicknessProperty, new Thickness(t.LineWidth));
-            SetCurrentValue(CornerRadiusProperty, new CornerRadius(t.BorderRadius));
-            SetCurrentValue(FontSizeProperty, t.FontSize);
-            SetCurrentValue(MinHeightProperty, t.ControlHeight);
-            SetCurrentValue(PaddingProperty, new Thickness(Metrics.InputPaddingInline(AntdSize.Middle), 4,
+            ThemeSetter.SetIfDefault(this, BackgroundProperty, snapshot.Brush(IsEnabled ? "colorBgContainer" : "colorBgContainerDisabled"));
+            ThemeSetter.SetIfDefault(this, ForegroundProperty, snapshot.Brush(IsEnabled ? "colorText" : "colorTextDisabled"));
+            ThemeSetter.SetIfDefault(this, BorderBrushProperty, snapshot.Brush(borderKey));
+            ThemeSetter.SetIfDefault(this, BorderThicknessProperty, new Thickness(t.LineWidth));
+            ThemeSetter.SetIfDefault(this, CornerRadiusProperty, new CornerRadius(t.BorderRadius));
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, t.FontSize);
+            ThemeSetter.SetIfDefault(this, MinHeightProperty, t.ControlHeight);
+            ThemeSetter.SetIfDefault(this, PaddingProperty, new Thickness(Metrics.InputPaddingInline(AntdSize.Middle), 4,
                 Metrics.InputPaddingInline(AntdSize.Middle), 4));
         }
     }

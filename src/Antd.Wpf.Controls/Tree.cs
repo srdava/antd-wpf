@@ -47,16 +47,32 @@ namespace Antd.Wpf.Controls
 
             node.IsLoading = true;
 
-            System.Threading.Tasks.Task<System.Collections.Generic.IEnumerable<TreeItem>> pending = LoadChildren(node);
+            System.Threading.Tasks.Task<System.Collections.Generic.IEnumerable<TreeItem>> pending;
+            try
+            {
+                pending = LoadChildren(node);
+            }
+            catch (System.Exception)
+            {
+                node.IsLoading = false;
+                node.RemovePlaceholder();
+                node.IsLoaded = true;
+                return;
+            }
+
             if (pending == null)
             {
                 node.IsLoading = false;
+                node.RemovePlaceholder();
                 node.IsLoaded = true;
                 return;
             }
 
             pending.ContinueWith(delegate(System.Threading.Tasks.Task<System.Collections.Generic.IEnumerable<TreeItem>> task)
             {
+                System.Exception observed = task.Exception;
+                if (observed != null) { /* observed to prevent UnobservedTaskException */ }
+
                 Dispatcher.BeginInvoke(new System.Action(delegate
                 {
                     node.IsLoading = false;

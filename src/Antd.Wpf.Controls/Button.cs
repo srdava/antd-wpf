@@ -24,16 +24,11 @@ namespace Antd.Wpf.Controls
             DefaultStyleKeyProperty.OverrideMetadata(typeof(Button), new FrameworkPropertyMetadata(typeof(Button)));
         }
 
-        private readonly DependencyPropertyDescriptor _isPressedDescriptor;
         private bool _pressed;
 
         public Button()
         {
-            _isPressedDescriptor = DependencyPropertyDescriptor.FromProperty(IsPressedProperty, typeof(Button));
-            _isPressedDescriptor.AddValueChanged(this, OnIsPressedChanged);
-
             IsEnabledChanged += OnIsEnabledChanged;
-            Unloaded += OnUnloaded;
             ThemeLink.Attach(this, UpdateVisualState);
             UpdateVisualState();
         }
@@ -186,17 +181,13 @@ namespace Antd.Wpf.Controls
             ((Button)d).UpdateVisualState();
         }
 
-        private void OnIsPressedChanged(object sender, EventArgs e)
+        protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
         {
-            _pressed = IsPressed;
-            UpdateVisualState();
-        }
-
-        private void OnUnloaded(object sender, RoutedEventArgs e)
-        {
-            if (_isPressedDescriptor != null)
+            base.OnPropertyChanged(e);
+            if (e.Property == IsPressedProperty)
             {
-                _isPressedDescriptor.RemoveValueChanged(this, OnIsPressedChanged);
+                _pressed = IsPressed;
+                UpdateVisualState();
             }
         }
 
@@ -302,35 +293,35 @@ namespace Antd.Wpf.Controls
             bool hasIcon = Icon != null;
             bool hasLabel = Content != null;
 
-            SetCurrentValue(BackgroundProperty, BrushFor(snapshot, backgroundKey));
-            SetCurrentValue(ForegroundProperty, BrushFor(snapshot, foregroundKey));
-            SetCurrentValue(BorderBrushProperty, BrushFor(snapshot, borderKey));
+            ThemeSetter.SetIfDefault(this, BackgroundProperty, BrushFor(snapshot, backgroundKey));
+            ThemeSetter.SetIfDefault(this, ForegroundProperty, BrushFor(snapshot, foregroundKey));
+            ThemeSetter.SetIfDefault(this, BorderBrushProperty, BrushFor(snapshot, borderKey));
 
             var thickness = borderKey == null || dashed ? new Thickness(0) : new Thickness(t.LineWidth);
-            SetCurrentValue(BorderThicknessProperty, thickness);
+            ThemeSetter.SetIfDefault(this, BorderThicknessProperty, thickness);
             SetValue(IsDashedKey, dashed);
 
-            SetCurrentValue(PaddingProperty, new Thickness(
+            ThemeSetter.SetIfDefault(this, PaddingProperty, new Thickness(
                 Shape == ButtonShape.Circle ? 0 : inline, 0,
                 Shape == ButtonShape.Circle ? 0 : inline, 0));
-            SetCurrentValue(FontSizeProperty, fontSize);
-            SetCurrentValue(MinHeightProperty, height);
-            SetCurrentValue(MinWidthProperty, Shape == ButtonShape.Circle ? height : 0.0);
-            SetCurrentValue(CornerRadiusProperty, new CornerRadius(radius));
-            SetCurrentValue(OutlineThicknessProperty, t.LineWidth);
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, fontSize);
+            ThemeSetter.SetIfDefault(this, MinHeightProperty, height);
+            ThemeSetter.SetIfDefault(this, MinWidthProperty, Shape == ButtonShape.Circle ? height : 0.0);
+            ThemeSetter.SetIfDefault(this, CornerRadiusProperty, new CornerRadius(radius));
+            ThemeSetter.SetIfDefault(this, OutlineThicknessProperty, t.LineWidth);
             // Block buttons fill the row; otherwise only default to Left when the caller has not
             // chosen an alignment, so things like a right aligned "Today" link survive.
             if (Block)
             {
-                SetCurrentValue(HorizontalAlignmentProperty, HorizontalAlignment.Stretch);
+                ThemeSetter.SetIfDefault(this, HorizontalAlignmentProperty, HorizontalAlignment.Stretch);
             }
             else if (HorizontalAlignment == HorizontalAlignment.Stretch)
             {
                 // Only replace the default stretch; an explicit Left/Center/Right is respected.
-                SetCurrentValue(HorizontalAlignmentProperty, HorizontalAlignment.Left);
+                ThemeSetter.SetIfDefault(this, HorizontalAlignmentProperty, HorizontalAlignment.Left);
             }
-            SetCurrentValue(CursorProperty, interactive ? Cursors.Hand : Cursors.Arrow);
-            SetCurrentValue(OpacityProperty, Loading ? t.OpacityLoading : 1.0);
+            ThemeSetter.SetIfDefault(this, CursorProperty, interactive ? Cursors.Hand : Cursors.Arrow);
+            ThemeSetter.SetIfDefault(this, OpacityProperty, Loading ? t.OpacityLoading : 1.0);
             SetCurrentValue(IconMarginProperty, new Thickness(0, 0, hasIcon && hasLabel ? 8 : 0, 0));
             SetCurrentValue(HasIconProperty, hasIcon);
         }

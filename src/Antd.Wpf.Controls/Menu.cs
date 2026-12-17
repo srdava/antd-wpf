@@ -117,6 +117,13 @@ namespace Antd.Wpf.Controls
             ApplyDepth();
         }
 
+        protected override void PrepareContainerForItemOverride(DependencyObject element, object item)
+        {
+            base.PrepareContainerForItemOverride(element, item);
+            var node = element as MenuNode;
+            if (node != null) node.SetDepth(0, Mode == MenuMode.Horizontal);
+        }
+
         private static void OnModeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             ((Menu)d).ApplyDepth();
@@ -150,9 +157,9 @@ namespace Antd.Wpf.Controls
         public void UpdateVisualState()
         {
             AliasToken t = ThemeScope.ResolveSnapshot(this).Tokens;
-            SetCurrentValue(FontSizeProperty, t.FontSize);
-            SetCurrentValue(BackgroundProperty, Brushes.Transparent);
-            SetCurrentValue(PaddingProperty, new Thickness(0));
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, t.FontSize);
+            ThemeSetter.SetIfDefault(this, BackgroundProperty, Brushes.Transparent);
+            ThemeSetter.SetIfDefault(this, PaddingProperty, new Thickness(0));
         }
     }
 
@@ -317,7 +324,7 @@ namespace Antd.Wpf.Controls
         private static void OnExpandedChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             var node = (MenuNode)d;
-            if (node._popup != null) node._popup.IsOpen = (bool)e.NewValue;
+            if (node._popup != null) node._popup.SetCurrentValue(Popup.IsOpenProperty, (bool)e.NewValue);
         }
 
         private Popup _popup;
@@ -325,8 +332,18 @@ namespace Antd.Wpf.Controls
         public override void OnApplyTemplate()
         {
             base.OnApplyTemplate();
+            if (_popup != null) _popup.Closed -= OnPopupClosed;
             _popup = AntdMotion.Configure(GetTemplateChild("PART_Popup") as Popup);
-            if (_popup != null) _popup.IsOpen = IsExpanded;
+            if (_popup != null)
+            {
+                _popup.Closed += OnPopupClosed;
+                _popup.IsOpen = IsExpanded;
+            }
+        }
+
+        private void OnPopupClosed(object sender, System.EventArgs e)
+        {
+            if (IsExpanded) SetCurrentValue(IsExpandedProperty, false);
         }
 
         protected override void OnKeyDown(KeyEventArgs e)
@@ -427,9 +444,9 @@ namespace Antd.Wpf.Controls
             ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             AliasToken t = snapshot.Tokens;
 
-            SetCurrentValue(FontSizeProperty, t.FontSize);
-            SetCurrentValue(ForegroundProperty, snapshot.Brush("colorText"));
-            SetCurrentValue(PaddingProperty, new Thickness(16, 0, 16, 0));
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, t.FontSize);
+            ThemeSetter.SetIfDefault(this, ForegroundProperty, snapshot.Brush("colorText"));
+            ThemeSetter.SetIfDefault(this, PaddingProperty, new Thickness(16, 0, 16, 0));
         }
     }
 }

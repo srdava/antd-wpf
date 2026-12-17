@@ -28,7 +28,7 @@ namespace Antd.Wpf.Controls
         {
             return new AntdContainerAutomationPeer(this, AutomationControlType.Group, "Form");
         }
-        private readonly List<FormItem> _items = new List<FormItem>();
+        private readonly List<UIElement> _rows = new List<UIElement>();
 
         public Form()
         {
@@ -77,40 +77,60 @@ namespace Antd.Wpf.Controls
             set { SetValue(ItemSpacingProperty, value); }
         }
 
-        /// <summary>Validates every item and returns false when at least one is invalid.</summary>
+        /// <summary>Validates every item (including items nested inside Grid/Row/Col) and returns false when at least one is invalid.</summary>
         public bool Validate()
         {
             bool valid = true;
-            foreach (UIElement child in InternalChildren)
+            var all = new List<FormItem>();
+            CollectAllFormItems(this, all);
+            for (int i = 0; i < all.Count; i++)
             {
-                var item = child as FormItem;
-                if (item == null) continue;
-                if (!item.Validate()) valid = false;
+                if (!all[i].Validate()) valid = false;
             }
             return valid;
         }
 
         /// <summary>
-        /// Validates every item including async validators. Items run one after another so a
-        /// remote check does not stampede the server; the first failure still blocks submit.
+        /// Validates every item including nested items and async validators. Items run one after
+        /// another so a remote check does not stampede the server; the first failure still blocks submit.
         /// </summary>
         public async Task<bool> ValidateAsync()
         {
             bool valid = true;
-            foreach (UIElement child in InternalChildren)
+            var all = new List<FormItem>();
+            CollectAllFormItems(this, all);
+            for (int i = 0; i < all.Count; i++)
             {
-                var item = child as FormItem;
-                if (item == null) continue;
-                if (!await item.ValidateAsync().ConfigureAwait(true)) valid = false;
+                if (!await all[i].ValidateAsync().ConfigureAwait(true)) valid = false;
             }
             return valid;
         }
+
         public void ResetErrors()
         {
-            foreach (UIElement child in InternalChildren)
+            var all = new List<FormItem>();
+            CollectAllFormItems(this, all);
+            for (int i = 0; i < all.Count; i++) all[i].ClearError();
+        }
+
+        private static void CollectAllFormItems(DependencyObject root, List<FormItem> results)
+        {
+            foreach (object childObj in LogicalTreeHelper.GetChildren(root))
             {
-                var item = child as FormItem;
-                if (item != null) item.ClearError();
+                var dep = childObj as DependencyObject;
+                if (dep == null) continue;
+
+                var item = dep as FormItem;
+                if (item != null)
+                {
+                    results.Add(item);
+                    continue;
+                }
+
+                // Do not cross into a nested Form; it validates its own items.
+                if (dep is Form) continue;
+
+                CollectAllFormItems(dep, results);
             }
         }
 
@@ -124,32 +144,29 @@ namespace Antd.Wpf.Controls
             }
         }
 
-        private void CollectItems()
+        private void CollectRows()
         {
-            _items.Clear();
+            _rows.Clear();
             foreach (UIElement child in InternalChildren)
             {
-                var item = child as FormItem;
-                if (item != null) _items.Add(item);
+                if (child != null && child.Visibility != Visibility.Collapsed) _rows.Add(child);
             }
         }
 
         protected override Size MeasureOverride(Size availableSize)
         {
-            CollectItems();
+            CollectRows();
             double spacing = Spacing;
             double total = 0;
             double width = 0;
 
-            for (int i = 0; i < _items.Count; i++)
+            for (int i = 0; i < _rows.Count; i++)
             {
-                FormItem item = _items[i];
-                if (item.Visibility == Visibility.Collapsed) continue;
-
-                item.Measure(new Size(availableSize.Width, double.PositiveInfinity));
-                total += item.DesiredSize.Height;
-                if (item.DesiredSize.Width > width) width = item.DesiredSize.Width;
-                if (i < _items.Count - 1) total += spacing;
+                UIElement row = _rows[i];
+                row.Measure(new Size(availableSize.Width, double.PositiveInfinity));
+                total += row.DesiredSize.Height;
+                if (row.DesiredSize.Width > width) width = row.DesiredSize.Width;
+                if (i < _rows.Count - 1) total += spacing;
             }
 
             if (double.IsInfinity(availableSize.Width) && width < 320) width = 320;
@@ -161,11 +178,11 @@ namespace Antd.Wpf.Controls
             double spacing = Spacing;
             double y = 0;
 
-            foreach (FormItem item in _items)
+            for (int i = 0; i < _rows.Count; i++)
             {
-                if (item.Visibility == Visibility.Collapsed) continue;
-                item.Arrange(new Rect(0, y, finalSize.Width, item.DesiredSize.Height));
-                y += item.DesiredSize.Height + spacing;
+                UIElement row = _rows[i];
+                row.Arrange(new Rect(0, y, finalSize.Width, row.DesiredSize.Height));
+                y += row.DesiredSize.Height + spacing;
             }
 
             return finalSize;
@@ -184,10 +201,41 @@ namespace Antd.Wpf.Controls
             DefaultStyleKeyProperty.OverrideMetadata(typeof(FormItem), new FrameworkPropertyMetadata(typeof(FormItem)));
         }
 
+        private bool _errorFromBinding;
+
         public FormItem()
         {
             ThemeLink.Attach(this, UpdateVisualState);
+            AddHandler(System.Windows.Controls.Validation.ErrorEvent,
+                new EventHandler<ValidationErrorEventArgs>(OnBindingValidationError), true);
+            AddHandler(System.Windows.Input.Keyboard.LostKeyboardFocusEvent,
+                new System.Windows.Input.KeyboardFocusChangedEventHandler(OnChildLostKeyboardFocus), true);
             UpdateVisualState();
+        }
+
+        private void OnBindingValidationError(object sender, ValidationErrorEventArgs e)
+        {
+            SyncBindingValidationError();
+        }
+
+        private void OnChildLostKeyboardFocus(object sender, System.Windows.Input.KeyboardFocusChangedEventArgs e)
+        {
+            SyncBindingValidationError();
+        }
+
+        private void SyncBindingValidationError()
+        {
+            string bindingError = ReadBindingValidationError(Content);
+            if (bindingError != null)
+            {
+                _errorFromBinding = true;
+                SetCurrentValue(ErrorProperty, bindingError);
+            }
+            else if (_errorFromBinding)
+            {
+                _errorFromBinding = false;
+                SetCurrentValue(ErrorProperty, null);
+            }
         }
 
         public static readonly DependencyProperty LayoutProperty = DependencyProperty.Register(
@@ -415,6 +463,7 @@ namespace Antd.Wpf.Controls
 
         public void ClearError()
         {
+            _errorFromBinding = false;
             SetCurrentValue(ErrorProperty, null);
         }
 
@@ -461,7 +510,14 @@ namespace Antd.Wpf.Controls
             }
 
             if (message == null) message = RunContextRule();
+            bool fromBinding = false;
+            if (message == null)
+            {
+                message = ReadBindingValidationError(Content);
+                fromBinding = message != null;
+            }
 
+            _errorFromBinding = fromBinding;
             SetCurrentValue(ErrorProperty, message);
             return message == null;
         }
@@ -484,6 +540,7 @@ namespace Antd.Wpf.Controls
             }
 
             if (message == null) message = RunContextRule();
+            if (message == null) message = ReadBindingValidationError(Content);
 
             if (message != null || AsyncValidator == null)
             {
@@ -511,18 +568,59 @@ namespace Antd.Wpf.Controls
             SetCurrentValue(ErrorProperty, message);
             return message == null;
         }
+        /// <summary>
+        /// Bridges standard WPF Validation (INotifyDataErrorInfo, IDataErrorInfo, ValidationRules)
+        /// attached to the field inside this FormItem.
+        /// </summary>
+        private static string ReadBindingValidationError(object content)
+        {
+            var dep = content as DependencyObject;
+            if (dep == null) return null;
+
+            if (System.Windows.Controls.Validation.GetHasError(dep))
+            {
+                var errors = System.Windows.Controls.Validation.GetErrors(dep);
+                if (errors != null && errors.Count > 0 && errors[0].ErrorContent != null)
+                {
+                    return errors[0].ErrorContent.ToString();
+                }
+            }
+
+            foreach (object child in LogicalTreeHelper.GetChildren(dep))
+            {
+                string nested = ReadBindingValidationError(child);
+                if (nested != null) return nested;
+            }
+            return null;
+        }
+
         private static bool IsEmpty(object content)
         {
             if (content == null) return true;
 
-            var input = content as System.Windows.Controls.TextBox;
-            if (input != null) return string.IsNullOrWhiteSpace(input.Text);
-
             var number = content as InputNumber;
             if (number != null) return !number.Value.HasValue;
 
-            var select = content as Select;
-            if (select != null) return select.SelectedIndex < 0;
+            var password = content as PasswordInput;
+            if (password != null) return string.IsNullOrEmpty(password.Password);
+
+            var input = content as System.Windows.Controls.TextBox;
+            if (input != null) return string.IsNullOrWhiteSpace(input.Text);
+
+            var select = content as SelectBase;
+            if (select != null) return select.IsMultiple ? select.SelectedItems.Count == 0 : select.SelectedItem == null;
+
+            var datePicker = content as DatePicker;
+            if (datePicker != null) return datePicker.IsRange ? (!datePicker.RangeStart.HasValue || !datePicker.RangeEnd.HasValue) : !datePicker.SelectedDate.HasValue;
+
+            var timePicker = content as TimePicker;
+            if (timePicker != null) return !timePicker.SelectedTime.HasValue;
+
+            var treeSelect = content as TreeSelect;
+            if (treeSelect != null) return treeSelect.SelectedItem == null;
+
+            var cascader = content as Cascader;
+            if (cascader != null) return cascader.SelectedPath.Count == 0;
 
             var toggle = content as System.Windows.Controls.Primitives.ToggleButton;
             if (toggle != null) return false;
@@ -544,7 +642,7 @@ namespace Antd.Wpf.Controls
             SetValue(ActiveMessageKey, message);
             SetValue(HasMessageKey, !string.IsNullOrEmpty(message));
             SetValue(HasLabelKey, !string.IsNullOrEmpty(Label));
-            SetCurrentValue(FontSizeProperty, t.FontSize);
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, t.FontSize);
         }
 
         protected override void OnContentChanged(object oldContent, object newContent)

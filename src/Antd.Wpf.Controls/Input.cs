@@ -223,6 +223,105 @@ namespace Antd.Wpf.Controls
             private set { SetValue(HasSuffixKey, value); }
         }
 
+        public static readonly DependencyProperty ShowCountProperty = DependencyProperty.Register(
+            "ShowCount", typeof(bool), typeof(Input),
+            new FrameworkPropertyMetadata(false, OnAppearanceChanged));
+
+        /// <summary>Shows character count (and "/MaxLength" when MaxLength &gt; 0), matching antd's showCount.</summary>
+        public bool ShowCount
+        {
+            get { return (bool)GetValue(ShowCountProperty); }
+            set { SetValue(ShowCountProperty, value); }
+        }
+
+        private static readonly DependencyPropertyKey CountTextKey = DependencyProperty.RegisterReadOnly(
+            "CountText", typeof(string), typeof(Input), new FrameworkPropertyMetadata("0"));
+
+        public static readonly DependencyProperty CountTextProperty = CountTextKey.DependencyProperty;
+
+        public string CountText
+        {
+            get { return (string)GetValue(CountTextProperty); }
+            private set { SetValue(CountTextKey, value); }
+        }
+
+        public static readonly DependencyProperty AddonBeforeProperty = DependencyProperty.Register(
+            "AddonBefore", typeof(object), typeof(Input),
+            new FrameworkPropertyMetadata(null, OnAppearanceChanged));
+
+        /// <summary>Outer label/content attached to the left side of the input (antd's addonBefore).</summary>
+        public object AddonBefore
+        {
+            get { return GetValue(AddonBeforeProperty); }
+            set { SetValue(AddonBeforeProperty, value); }
+        }
+
+        public static readonly DependencyProperty AddonAfterProperty = DependencyProperty.Register(
+            "AddonAfter", typeof(object), typeof(Input),
+            new FrameworkPropertyMetadata(null, OnAppearanceChanged));
+
+        /// <summary>Outer label/content attached to the right side of the input (antd's addonAfter).</summary>
+        public object AddonAfter
+        {
+            get { return GetValue(AddonAfterProperty); }
+            set { SetValue(AddonAfterProperty, value); }
+        }
+
+        private static readonly DependencyPropertyKey HasAddonBeforeKey = DependencyProperty.RegisterReadOnly(
+            "HasAddonBefore", typeof(bool), typeof(Input), new FrameworkPropertyMetadata(false));
+
+        public static readonly DependencyProperty HasAddonBeforeProperty = HasAddonBeforeKey.DependencyProperty;
+
+        public bool HasAddonBefore
+        {
+            get { return (bool)GetValue(HasAddonBeforeProperty); }
+            private set { SetValue(HasAddonBeforeKey, value); }
+        }
+
+        private static readonly DependencyPropertyKey HasAddonAfterKey = DependencyProperty.RegisterReadOnly(
+            "HasAddonAfter", typeof(bool), typeof(Input), new FrameworkPropertyMetadata(false));
+
+        public static readonly DependencyProperty HasAddonAfterProperty = HasAddonAfterKey.DependencyProperty;
+
+        public bool HasAddonAfter
+        {
+            get { return (bool)GetValue(HasAddonAfterProperty); }
+            private set { SetValue(HasAddonAfterKey, value); }
+        }
+
+        private static readonly DependencyPropertyKey FieldCornerRadiusKey = DependencyProperty.RegisterReadOnly(
+            "FieldCornerRadius", typeof(CornerRadius), typeof(Input), new FrameworkPropertyMetadata(new CornerRadius(6)));
+
+        public static readonly DependencyProperty FieldCornerRadiusProperty = FieldCornerRadiusKey.DependencyProperty;
+
+        public CornerRadius FieldCornerRadius
+        {
+            get { return (CornerRadius)GetValue(FieldCornerRadiusProperty); }
+            private set { SetValue(FieldCornerRadiusKey, value); }
+        }
+
+        private static readonly DependencyPropertyKey AddonBeforeCornerRadiusKey = DependencyProperty.RegisterReadOnly(
+            "AddonBeforeCornerRadius", typeof(CornerRadius), typeof(Input), new FrameworkPropertyMetadata(new CornerRadius(6, 0, 0, 6)));
+
+        public static readonly DependencyProperty AddonBeforeCornerRadiusProperty = AddonBeforeCornerRadiusKey.DependencyProperty;
+
+        public CornerRadius AddonBeforeCornerRadius
+        {
+            get { return (CornerRadius)GetValue(AddonBeforeCornerRadiusProperty); }
+            private set { SetValue(AddonBeforeCornerRadiusKey, value); }
+        }
+
+        private static readonly DependencyPropertyKey AddonAfterCornerRadiusKey = DependencyProperty.RegisterReadOnly(
+            "AddonAfterCornerRadius", typeof(CornerRadius), typeof(Input), new FrameworkPropertyMetadata(new CornerRadius(0, 6, 6, 0)));
+
+        public static readonly DependencyProperty AddonAfterCornerRadiusProperty = AddonAfterCornerRadiusKey.DependencyProperty;
+
+        public CornerRadius AddonAfterCornerRadius
+        {
+            get { return (CornerRadius)GetValue(AddonAfterCornerRadiusProperty); }
+            private set { SetValue(AddonAfterCornerRadiusKey, value); }
+        }
+
         private static readonly DependencyPropertyKey IsFocusedStateKey = DependencyProperty.RegisterReadOnly(
             "IsFocusedState", typeof(bool), typeof(Input), new FrameworkPropertyMetadata(false));
 
@@ -240,6 +339,15 @@ namespace Antd.Wpf.Controls
         private static void OnAppearanceChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             ((Input)d).UpdateVisualState();
+        }
+
+        protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
+        {
+            base.OnPropertyChanged(e);
+            if (e.Property == MaxLengthProperty || e.Property == CornerRadiusProperty)
+            {
+                UpdateVisualState();
+            }
         }
 
         protected override void OnTextChanged(TextChangedEventArgs e)
@@ -354,25 +462,42 @@ namespace Antd.Wpf.Controls
             double inline = Metrics.InputPaddingInline(Size);
             double fontSize = Metrics.FontSize(t, Size);
 
-            SetCurrentValue(BackgroundProperty, snapshot.Brush(backgroundKey));
-            SetCurrentValue(ForegroundProperty, snapshot.Brush(foregroundKey));
-            SetCurrentValue(BorderBrushProperty, snapshot.Brush(borderKey));
-            SetCurrentValue(BorderThicknessProperty, new Thickness(t.LineWidth));
-            SetCurrentValue(CornerRadiusProperty, new CornerRadius(Metrics.Radius(t, Size)));
-            SetCurrentValue(FontSizeProperty, fontSize);
-            SetCurrentValue(MinHeightProperty, height);
+            ThemeSetter.SetIfDefault(this, BackgroundProperty, snapshot.Brush(backgroundKey));
+            ThemeSetter.SetIfDefault(this, ForegroundProperty, snapshot.Brush(foregroundKey));
+            ThemeSetter.SetIfDefault(this, BorderBrushProperty, snapshot.Brush(borderKey));
+            ThemeSetter.SetIfDefault(this, BorderThicknessProperty, new Thickness(t.LineWidth));
+            ThemeSetter.SetIfDefault(this, CornerRadiusProperty, new CornerRadius(Metrics.Radius(t, Size)));
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, fontSize);
+            ThemeSetter.SetIfDefault(this, MinHeightProperty, height);
             // antd: 4px vertical for the default size, 6.5 for large, 0 for small.
             double block = Size == AntdSize.Large ? 6.5 : (Size == AntdSize.Small ? 0 : 4);
-            SetCurrentValue(PaddingProperty, new Thickness(inline, block, inline, block));
+            ThemeSetter.SetIfDefault(this, PaddingProperty, new Thickness(inline, block, inline, block));
             SetValue(ContentHeightKey, height - 2 * t.LineWidth - 2 * block);
             SetValue(HostHeightKey, height - 2 * t.LineWidth);
             ApplyInsets();
-            SetCurrentValue(PlaceholderBrushProperty, snapshot.Brush("colorTextPlaceholder"));
+            ThemeSetter.SetIfDefault(this, PlaceholderBrushProperty, snapshot.Brush("colorTextPlaceholder"));
             SetValue(IsFocusedStateKey, focused && IsEnabled);
             SetValue(CanClearKey, AllowClear && !string.IsNullOrEmpty(Text) && IsEnabled);
             SetValue(ShowPlaceholderKey, !string.IsNullOrEmpty(Placeholder) && string.IsNullOrEmpty(Text));
             SetValue(HasPrefixKey, Prefix != null);
             SetValue(HasSuffixKey, Suffix != null);
+
+            int len = Text == null ? 0 : Text.Length;
+            SetValue(CountTextKey, MaxLength > 0 ? (len + " / " + MaxLength) : len.ToString());
+
+            bool hasBefore = AddonBefore != null;
+            bool hasAfter = AddonAfter != null;
+            SetValue(HasAddonBeforeKey, hasBefore);
+            SetValue(HasAddonAfterKey, hasAfter);
+
+            CornerRadius cr = CornerRadius;
+            SetValue(FieldCornerRadiusKey, new CornerRadius(
+                hasBefore ? 0 : cr.TopLeft,
+                hasAfter ? 0 : cr.TopRight,
+                hasAfter ? 0 : cr.BottomRight,
+                hasBefore ? 0 : cr.BottomLeft));
+            SetValue(AddonBeforeCornerRadiusKey, new CornerRadius(cr.TopLeft, 0, 0, cr.BottomLeft));
+            SetValue(AddonAfterCornerRadiusKey, new CornerRadius(0, cr.TopRight, cr.BottomRight, 0));
         }
     }
 }

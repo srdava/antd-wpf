@@ -5,7 +5,7 @@
     xmlns:icons="clr-namespace:Antd.Wpf.Icons;assembly=Antd.Wpf.Icons"
     xmlns:theme="clr-namespace:Antd.Wpf.Theme.Markup;assembly=Antd.Wpf.Theme">
     <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="Shared.xaml" />
+        <theme:SharedResourceDictionary Source="pack://application:,,,/Antd.Wpf.Controls;component/Themes/Shared.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
 <!-- Generated region from the original Generic.xaml; kept in source order. -->
@@ -322,13 +322,7 @@
 
     <!-- ============================================================ Menu -->
 
-    <Style x:Key="Antd.Menu.Popup" TargetType="{x:Type antd:MenuNode}">
-        <Setter Property="SnapsToDevicePixels" Value="True" />
-        <Setter Property="UseLayoutRounding" Value="True" />
-        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="{x:Type antd:MenuNode}">
+    <ControlTemplate x:Key="Antd.Menu.Popup" TargetType="{x:Type antd:MenuNode}">
                     <Grid Background="Transparent">
                         <Border x:Name="Row"
                                 Height="40"
@@ -363,7 +357,7 @@
                         </Border>
 
                         <Popup x:Name="PART_Popup"
-                               IsOpen="{TemplateBinding IsExpanded}"
+                               IsOpen="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                                Placement="Bottom"
                                VerticalOffset="4"
                                AllowsTransparency="True"
@@ -398,10 +392,7 @@
                             <Setter Property="Foreground" Value="{DynamicResource Antd.colorPrimary}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
+    </ControlTemplate>
 
     <Style TargetType="{x:Type antd:MenuNode}">
         <Setter Property="SnapsToDevicePixels" Value="True" />

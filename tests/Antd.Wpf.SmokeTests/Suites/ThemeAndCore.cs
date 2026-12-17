@@ -651,5 +651,476 @@ namespace Antd.Wpf.SmokeTests
         }
 
 
+
+        private static void CheckThemeSetterOverrides()
+        {
+            var customBg = System.Windows.Media.Brushes.ForestGreen;
+            var customPadding = new Thickness(24, 0, 24, 0);
+
+            var customBtn = new Antd.Wpf.Controls.Button
+            {
+                Content = "Custom",
+                Variant = Antd.Wpf.Controls.ButtonVariant.Primary,
+                Background = customBg,
+                FontSize = 20,
+                Padding = customPadding,
+                HorizontalAlignment = HorizontalAlignment.Right
+            };
+
+            var styledBtn = new Antd.Wpf.Controls.Button { Content = "Styled", Variant = Antd.Wpf.Controls.ButtonVariant.Primary };
+            var customStyle = new Style(typeof(Antd.Wpf.Controls.Button));
+            customStyle.Setters.Add(new Setter(Control.FontSizeProperty, 18.0));
+            styledBtn.Style = customStyle;
+
+            var defaultBtn = new Antd.Wpf.Controls.Button { Content = "Default", Variant = Antd.Wpf.Controls.ButtonVariant.Default };
+
+            var card = new Antd.Wpf.Controls.Card
+            {
+                Background = System.Windows.Media.Brushes.Beige,
+                Padding = new Thickness(16),
+                CornerRadius = new CornerRadius(12),
+                Content = new TextBlock { Text = "Body" }
+            };
+
+            var input = new Antd.Wpf.Controls.Input { FontSize = 18, CornerRadius = new CornerRadius(10) };
+
+            var host = new Window
+            {
+                Width = 420,
+                Height = 320,
+                ShowInTaskbar = false,
+                WindowStyle = WindowStyle.None,
+                Content = new StackPanel { Children = { customBtn, styledBtn, defaultBtn, card, input } }
+            };
+            host.Show();
+            DoEvents();
+
+            ThemeManager.Current.ApplyDark();
+            DoEvents();
+            var darkDefaultBg = defaultBtn.Background;
+            ThemeManager.Current.ApplyLight();
+            DoEvents();
+            var lightDefaultBg = defaultBtn.Background;
+
+            Check("local button background survives Loaded and theme switches",
+                ReferenceEquals(customBtn.Background, customBg), customBtn.Background.ToString());
+            Check("local button font size survives Loaded and theme switches",
+                Math.Abs(customBtn.FontSize - 20.0) < 0.01, customBtn.FontSize.ToString());
+            Check("local button padding survives Loaded and theme switches",
+                customBtn.Padding == customPadding, customBtn.Padding.ToString());
+            Check("local button alignment survives Loaded and theme switches",
+                customBtn.HorizontalAlignment == HorizontalAlignment.Right, customBtn.HorizontalAlignment.ToString());
+
+            Check("explicit Style setter on FontSize survives UpdateVisualState",
+                Math.Abs(styledBtn.FontSize - 18.0) < 0.01, styledBtn.FontSize.ToString());
+            Check("untouched button background still switches with theme",
+                !Equals(darkDefaultBg, lightDefaultBg), darkDefaultBg + " vs " + lightDefaultBg);
+
+            Check("local card background survives Loaded and theme switches",
+                ReferenceEquals(card.Background, System.Windows.Media.Brushes.Beige), card.Background.ToString());
+            Check("local card padding survives Loaded and theme switches",
+                card.Padding == new Thickness(16), card.Padding.ToString());
+            Check("local card corner radius survives Loaded and theme switches",
+                card.CornerRadius == new CornerRadius(12), card.CornerRadius.ToString());
+            Check("local input font size survives Loaded and theme switches",
+                Math.Abs(input.FontSize - 18.0) < 0.01, input.FontSize.ToString());
+            Check("local input corner radius survives Loaded and theme switches",
+                input.CornerRadius == new CornerRadius(10), input.CornerRadius.ToString());
+
+            host.Close();
+            DoEvents();
+        }
+
+        private static void CheckThemeCaching()
+        {
+            ThemeSnapshot s1 = ThemeManager.CreateSnapshot(ThemeConfig.CreateDark());
+            ThemeSnapshot s2 = ThemeManager.CreateSnapshot(ThemeConfig.CreateDark());
+            ThemeSnapshot s3 = ThemeManager.CreateSnapshot(ThemeConfig.Create(seed => seed.ColorPrimary = AntdColor.Parse("#00b96b"), ThemeAlgorithm.Dark));
+
+            Check("identical ThemeConfig reuses cached ThemeSnapshot", ReferenceEquals(s1, s2), "ref equal");
+            Check("distinct seed produces distinct ThemeSnapshot", !ReferenceEquals(s1, s3), "ref distinct");
+
+            ResourceDictionary r1 = ThemeManager.BuildResources(s1);
+            ResourceDictionary r2 = ThemeManager.BuildResources(s2);
+            Check("identical snapshot reuses cached ResourceDictionary", ReferenceEquals(r1, r2), "ref equal");
+
+            var scopeA = new Antd.Wpf.Controls.ThemeScope { Mode = Antd.Wpf.Controls.ThemeScopeMode.Dark };
+            var scopeB = new Antd.Wpf.Controls.ThemeScope { Mode = Antd.Wpf.Controls.ThemeScopeMode.Dark };
+            Check("two dark ThemeScopes share the same snapshot instance",
+                ReferenceEquals(Antd.Wpf.Controls.ThemeScope.GetSnapshot(scopeA), Antd.Wpf.Controls.ThemeScope.GetSnapshot(scopeB)),
+                "shared snapshot");
+            Check("ThemeScope isolates its own Resources wrapper",
+                !ReferenceEquals(scopeA.Resources, scopeB.Resources), "isolated wrapper");
+
+            var sharedUri = new Uri("pack://application:,,,/Antd.Wpf.Controls;component/Themes/Shared.xaml");
+            var d1 = new Antd.Wpf.Theme.Markup.SharedResourceDictionary { Source = sharedUri };
+            var d2 = new Antd.Wpf.Theme.Markup.SharedResourceDictionary { Source = sharedUri };
+            Check("SharedResourceDictionary resolves shared converter key", d2["Antd.BoolToVisibility"] != null, "key resolved");
+            Check("second SharedResourceDictionary reuses cached dictionary via MergedDictionaries",
+                d2.MergedDictionaries.Count == 1 && (ReferenceEquals(d2.MergedDictionaries[0], d1) || (d1.MergedDictionaries.Count == 1 && ReferenceEquals(d2.MergedDictionaries[0], d1.MergedDictionaries[0]))),
+                "merged=" + d2.MergedDictionaries.Count);
+        }
+
+        private sealed class ValidatedVm : System.ComponentModel.INotifyDataErrorInfo
+        {
+            private string _email;
+            public string Email
+            {
+                get { return _email; }
+                set { _email = value; }
+            }
+
+            public bool HasErrors
+            {
+                get { return string.IsNullOrEmpty(_email) || !_email.Contains("@"); }
+            }
+
+            public event EventHandler<System.ComponentModel.DataErrorsChangedEventArgs> ErrorsChanged;
+
+            public System.Collections.IEnumerable GetErrors(string propertyName)
+            {
+                if (propertyName == "Email" && HasErrors) return new[] { "Invalid email address" };
+                return null;
+            }
+
+            internal void Touch()
+            {
+                var h = ErrorsChanged;
+                if (h != null) h(this, new System.ComponentModel.DataErrorsChangedEventArgs("Email"));
+            }
+        }
+
+        private static WeakReference CreateDetachedButton()
+        {
+            return new WeakReference(new Antd.Wpf.Controls.Button { Content = "Detached" });
+        }
+
+        private static WeakReference CreateDetachedTable()
+        {
+            var t = new Antd.Wpf.Controls.Table { ItemsSource = new[] { "a", "b" } };
+            return new WeakReference(t);
+        }
+
+        private static WeakReference CreateRenderedDatePicker()
+        {
+            var dp = new Antd.Wpf.Controls.DatePicker { Width = 200 };
+            var host = new Window
+            {
+                Width = 360, Height = 240, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = dp
+            };
+            host.Show();
+            DoEvents();
+            host.Content = null;
+            host.Close();
+            DoEvents();
+            return new WeakReference(dp);
+        }
+
+        private static void ForceGc()
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+                GC.Collect();
+            }
+        }
+
+        private static void CheckTier1Hardening()
+        {
+            // 1) Zero static DependencyPropertyDescriptor leaks for Button, Table, DatePicker
+            WeakReference btnRef = CreateDetachedButton();
+            WeakReference tableRef = CreateDetachedTable();
+            WeakReference dpRef = CreateRenderedDatePicker();
+            ForceGc();
+
+            Check("detached Button is garbage-collectable", !btnRef.IsAlive, btnRef.IsAlive.ToString());
+            Check("detached Table is garbage-collectable", !tableRef.IsAlive, tableRef.IsAlive.ToString());
+            Check("closed DatePicker is garbage-collectable", !dpRef.IsAlive, dpRef.IsAlive.ToString());
+
+            // 2) Form lays out and validates nested FormItems + bridges INotifyDataErrorInfo
+            var vm = new ValidatedVm { Email = "bad" };
+            var emailInput = new Antd.Wpf.Controls.Input();
+            emailInput.SetBinding(TextBox.TextProperty, new System.Windows.Data.Binding("Email")
+            {
+                Source = vm,
+                Mode = System.Windows.Data.BindingMode.TwoWay,
+                ValidatesOnNotifyDataErrors = true
+            });
+            var nestedRequired = new Antd.Wpf.Controls.FormItem
+            {
+                Label = "Name",
+                Required = true,
+                Content = new Antd.Wpf.Controls.Input()
+            };
+            var nestedEmail = new Antd.Wpf.Controls.FormItem
+            {
+                Label = "Email",
+                Content = emailInput
+            };
+            var grid = new Grid();
+            grid.Children.Add(new StackPanel { Children = { nestedRequired, nestedEmail } });
+            var form = new Antd.Wpf.Controls.Form();
+            form.Children.Add(grid);
+
+            var formHost = new Window
+            {
+                Width = 420, Height = 320, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = form
+            };
+            formHost.Show();
+            DoEvents();
+            formHost.UpdateLayout();
+
+            bool ok = form.Validate();
+            Check("Form.Validate catches nested required FormItem", !ok && !string.IsNullOrEmpty(nestedRequired.Error), "" + nestedRequired.Error);
+            Check("FormItem bridges WPF INotifyDataErrorInfo error", nestedEmail.Error == "Invalid email address", "" + nestedEmail.Error);
+            Check("Form lays out non-FormItem container children", grid.ActualHeight > 0, grid.ActualHeight.ToString("0.0"));
+
+            form.ResetErrors();
+            Check("Form.ResetErrors clears nested FormItem errors", nestedRequired.Error == null && nestedEmail.Error == null,
+                "" + nestedRequired.Error + "/" + nestedEmail.Error);
+            formHost.Close();
+
+            // 3) Tabs bound via ItemsSource closes cleanly without InvalidOperationException
+            var tabModels = new System.Collections.ObjectModel.ObservableCollection<string> { "Tab A", "Tab B" };
+            var tabs = new Antd.Wpf.Controls.Tabs { ItemsSource = tabModels };
+            var tabsHost = new Window
+            {
+                Width = 420, Height = 260, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = tabs
+            };
+            tabsHost.Show();
+            DoEvents();
+            tabsHost.UpdateLayout();
+
+            var firstContainer = tabs.ItemContainerGenerator.ContainerFromIndex(0) as Antd.Wpf.Controls.TabsItem;
+            bool closeThrew = false;
+            try
+            {
+                if (firstContainer != null) tabs.RequestClose(firstContainer);
+            }
+            catch (Exception)
+            {
+                closeThrew = true;
+            }
+            Check("closing a bound TabsItem does not throw", !closeThrew, closeThrew.ToString());
+            Check("closing a bound TabsItem removes it from ObservableCollection",
+                tabModels.Count == 1 && tabModels[0] == "Tab B", tabModels.Count.ToString());
+            tabsHost.Close();
+
+            // 4) Tree.StartLoading recovers cleanly when LoadChildren throws synchronously
+            var tree = new Antd.Wpf.Controls.Tree
+            {
+                LoadChildren = delegate { throw new InvalidOperationException("boom"); }
+            };
+            var rootNode = new Antd.Wpf.Controls.TreeItem { Header = "Root", HasUnloadedChildren = true };
+            bool treeThrew = false;
+            try { tree.StartLoading(rootNode); }
+            catch (Exception) { treeThrew = true; }
+            Check("Tree.StartLoading catches synchronous LoadChildren failure", !treeThrew, treeThrew.ToString());
+            Check("Tree.StartLoading clears IsLoading after sync failure", !rootNode.IsLoading && rootNode.IsLoaded,
+                rootNode.IsLoading + "/" + rootNode.IsLoaded);
+
+            // 5) MenuNode popup close syncs IsExpanded back to false
+            var menu = new Antd.Wpf.Controls.Menu { Mode = Antd.Wpf.Controls.MenuMode.Horizontal };
+            var node = new Antd.Wpf.Controls.MenuNode { Header = "File" };
+            node.Items.Add(new Antd.Wpf.Controls.MenuNode { Header = "New" });
+            menu.Items.Add(node);
+            var menuHost = new Window
+            {
+                Width = 420, Height = 240, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = menu
+            };
+            menuHost.Show();
+            DoEvents();
+            menuHost.UpdateLayout();
+
+            node.IsExpanded = true;
+            DoEvents();
+            var mPopup = node.Template.FindName("PART_Popup", node) as System.Windows.Controls.Primitives.Popup;
+            if (mPopup != null) mPopup.IsOpen = false;
+            DoEvents();
+            Check("MenuNode external popup close syncs IsExpanded to false", !node.IsExpanded, node.IsExpanded.ToString());
+            menuHost.Close();
+        }
+
+
+        private static void CheckTier1Closeout()
+        {
+            // 1) Select multi-select option check state + Loading locale on LoadMore
+            var sel = new Antd.Wpf.Controls.Select { Width = 240, IsMultiple = true, ShowLoadMore = true };
+            sel.Items.Add("Alpha");
+            sel.Items.Add("Beta");
+            var host1 = new Window
+            {
+                Width = 420, Height = 320, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new StackPanel { Children = { sel } }
+            };
+            host1.Show();
+            DoEvents();
+            sel.IsDropDownOpen = true;
+            DoEvents();
+            Pump(120);
+
+            var list = sel.Template.FindName("PART_ItemsView", sel) as ListBox;
+            sel.SelectedItems.Add("Alpha");
+            DoEvents();
+            Pump(60);
+
+            var alphaItem = list == null ? null : list.ItemContainerGenerator.ContainerFromIndex(0) as ListBoxItem;
+            var betaItem = list == null ? null : list.ItemContainerGenerator.ContainerFromIndex(1) as ListBoxItem;
+            Check("multi-select marks picked option container as selected",
+                alphaItem != null && Antd.Wpf.Controls.SelectBase.GetIsOptionSelected(alphaItem),
+                alphaItem == null ? "missing" : Antd.Wpf.Controls.SelectBase.GetIsOptionSelected(alphaItem).ToString());
+            Check("multi-select leaves unpicked option unchecked",
+                betaItem != null && !Antd.Wpf.Controls.SelectBase.GetIsOptionSelected(betaItem),
+                betaItem == null ? "missing" : Antd.Wpf.Controls.SelectBase.GetIsOptionSelected(betaItem).ToString());
+
+            sel.SelectedItems.Remove("Alpha");
+            DoEvents();
+            var alphaAfter = list == null ? null : list.ItemContainerGenerator.ContainerFromIndex(0) as ListBoxItem;
+            Check("removing tag unchecks option container",
+                alphaItem != null && !Antd.Wpf.Controls.SelectBase.GetIsOptionSelected(alphaItem),
+                "open=" + sel.IsDropDownOpen + ",selCount=" + sel.SelectedItems.Count + ",sameRef=" + ReferenceEquals(alphaItem, alphaAfter) + ",afterNull=" + (alphaAfter == null) + ",val=" + (alphaItem == null ? "missing" : Antd.Wpf.Controls.SelectBase.GetIsOptionSelected(alphaItem).ToString()));
+
+            var loadBtn = sel.Template.FindName("PART_LoadMore", sel) as Antd.Wpf.Controls.Button;
+            if (loadBtn != null) loadBtn.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+            DoEvents();
+            Check("LoadMore busy text uses Loading locale (not Uploading)",
+                loadBtn != null && Equals(loadBtn.Content, Antd.Wpf.Controls.AntdLocale.Current.Loading),
+                loadBtn == null ? "missing" : "" + loadBtn.Content);
+            sel.CompleteLoadMore();
+            DoEvents();
+            host1.Close();
+
+            // 2) FormItem live Validation.ErrorEvent sync + multi-select / Password / DatePicker IsEmpty
+            var liveVm = new ValidatedVm { Email = "ok@example.com" };
+            var liveInput = new Antd.Wpf.Controls.Input();
+            liveInput.SetBinding(TextBox.TextProperty, new System.Windows.Data.Binding("Email")
+            {
+                Source = liveVm,
+                Mode = System.Windows.Data.BindingMode.TwoWay,
+                UpdateSourceTrigger = System.Windows.Data.UpdateSourceTrigger.PropertyChanged,
+                ValidatesOnNotifyDataErrors = true,
+                NotifyOnValidationError = true
+            });
+            var liveItem = new Antd.Wpf.Controls.FormItem { Label = "Email", Content = liveInput };
+
+            var multiReqSelect = new Antd.Wpf.Controls.Select { IsMultiple = true };
+            multiReqSelect.Items.Add("Tag1");
+            var multiReqItem = new Antd.Wpf.Controls.FormItem { Label = "Tags", Required = true, Content = multiReqSelect };
+
+            var pwdInput = new Antd.Wpf.Controls.PasswordInput { Width = 240, Placeholder = "Password", AllowClear = true };
+            var pwdReqItem = new Antd.Wpf.Controls.FormItem { Label = "Password", Required = true, Content = pwdInput };
+
+            var dpReq = new Antd.Wpf.Controls.DatePicker { Width = 200 };
+            var dpReqItem = new Antd.Wpf.Controls.FormItem { Label = "Date", Required = true, Content = dpReq };
+
+            var host2 = new Window
+            {
+                Width = 420, Height = 380, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new StackPanel { Children = { liveItem, multiReqItem, pwdReqItem, dpReqItem } }
+            };
+            host2.Show();
+            DoEvents();
+            host2.UpdateLayout();
+
+            liveInput.Text = "bad-email";
+            liveVm.Touch();
+            DoEvents();
+            Check("FormItem automatically displays live Validation.ErrorEvent",
+                liveItem.Error == "Invalid email address", "" + liveItem.Error);
+
+            liveInput.Text = "good@example.com";
+            liveVm.Touch();
+            DoEvents();
+            Check("FormItem automatically clears live binding error once fixed",
+                liveItem.Error == null, "" + liveItem.Error);
+
+            Check("FormItem Required rejects empty multi-select", !multiReqItem.Validate(),
+                "isMult=" + multiReqSelect.IsMultiple + ",selCount=" + multiReqSelect.SelectedItems.Count + ",selItem=" + multiReqSelect.SelectedItem + ",err=" + multiReqItem.Error + ",req=" + multiReqItem.Required + ",contentType=" + (multiReqItem.Content == null ? "null" : multiReqItem.Content.GetType().FullName));
+            multiReqSelect.SelectedItems.Add("Tag1");
+            Check("FormItem Required accepts non-empty multi-select", multiReqItem.Validate(), "non-empty");
+
+            Check("FormItem Required rejects empty PasswordInput", !pwdReqItem.Validate(), "empty");
+            pwdInput.Password = "s3cr3t";
+            Check("FormItem Required accepts non-empty PasswordInput", pwdReqItem.Validate(), "filled");
+
+            Check("FormItem Required rejects empty DatePicker", !dpReqItem.Validate(), "empty");
+            dpReq.SelectedDate = DateTime.Today;
+            Check("FormItem Required accepts selected DatePicker", dpReqItem.Validate(), "filled");
+
+            // 3) PasswordInput reveal toggle, inner sync, and clear
+            var innerPwd = pwdInput.Template.FindName("PART_PasswordBox", pwdInput) as PasswordBox;
+            var innerTxt = pwdInput.Template.FindName("PART_TextBox", pwdInput) as TextBox;
+            var revealBtn = pwdInput.Template.FindName("PART_RevealButton", pwdInput) as System.Windows.Controls.Button;
+            var clearBtn = pwdInput.Template.FindName("PART_ClearButton", pwdInput) as System.Windows.Controls.Button;
+
+            Check("PasswordInput syncs Password into PasswordBox",
+                innerPwd != null && innerPwd.Password == "s3cr3t", innerPwd == null ? "missing" : innerPwd.Password);
+            Check("PasswordInput hides plain TextBox by default",
+                innerTxt != null && innerTxt.Visibility == Visibility.Collapsed, innerTxt == null ? "missing" : innerTxt.Visibility.ToString());
+
+            if (revealBtn != null) revealBtn.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+            DoEvents();
+            Check("reveal button switches PasswordInput to visible plain text",
+                pwdInput.IsPasswordVisible && innerTxt != null && innerTxt.Visibility == Visibility.Visible && innerTxt.Text == "s3cr3t",
+                pwdInput.IsPasswordVisible + "/" + (innerTxt == null ? "null" : innerTxt.Text));
+
+            if (innerTxt != null) innerTxt.Text = "updated";
+            DoEvents();
+            Check("editing revealed PasswordInput updates Password property",
+                pwdInput.Password == "updated" && innerPwd != null && innerPwd.Password == "updated",
+                pwdInput.Password);
+
+            if (clearBtn != null) clearBtn.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+            DoEvents();
+            Check("PasswordInput clear button empties Password",
+                string.IsNullOrEmpty(pwdInput.Password), pwdInput.Password);
+            host2.Close();
+
+            // 4) Input ShowCount + AddonBefore + AddonAfter
+            var fancyInput = new Antd.Wpf.Controls.Input
+            {
+                Width = 300,
+                ShowCount = true,
+                MaxLength = 20,
+                AddonBefore = "https://",
+                AddonAfter = ".com",
+                Text = "hello"
+            };
+            var host3 = new Window
+            {
+                Width = 420, Height = 200, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new StackPanel { Children = { fancyInput } }
+            };
+            host3.Show();
+            DoEvents();
+            host3.UpdateLayout();
+
+            var countText = fancyInput.Template.FindName("PART_CountText", fancyInput) as TextBlock;
+            var addonBefore = fancyInput.Template.FindName("AddonBeforeHost", fancyInput) as FrameworkElement;
+            var addonAfter = fancyInput.Template.FindName("AddonAfterHost", fancyInput) as FrameworkElement;
+
+            Check("Input ShowCount formats length / MaxLength",
+                fancyInput.CountText == "5 / 20" && countText != null && countText.Visibility == Visibility.Visible,
+                fancyInput.CountText);
+            Check("Input AddonBefore and AddonAfter render visible hosts",
+                addonBefore != null && addonBefore.Visibility == Visibility.Visible
+                && addonAfter != null && addonAfter.Visibility == Visibility.Visible,
+                "addons visible");
+            Check("Input flattens FieldCornerRadius when both addons are present",
+                fancyInput.FieldCornerRadius == new CornerRadius(0),
+                fancyInput.FieldCornerRadius.ToString());
+
+            fancyInput.MaxLength = 0;
+            DoEvents();
+            Check("Input ShowCount shows bare length when MaxLength is 0",
+                fancyInput.CountText == "5", fancyInput.CountText);
+            host3.Close();
+        }
+
     }
 }

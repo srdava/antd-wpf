@@ -24,6 +24,16 @@ namespace Antd.Wpf.Controls
             UpdateVisualState();
         }
 
+        protected override bool IsItemItsOwnContainerOverride(object item)
+        {
+            return item is TabsItem;
+        }
+
+        protected override DependencyObject GetContainerForItemOverride()
+        {
+            return new TabsItem();
+        }
+
         // ---------------------------------------------------------------- closing
 
         /// <summary>Raised before a tab is removed; set <c>Cancel</c> to keep it.</summary>
@@ -44,9 +54,25 @@ namespace Antd.Wpf.Controls
                 if (closing.Cancel) return;
             }
 
-            // The container may be generated from Items (bound) or be the item itself (authored).
-            if (ReferenceEquals(item.Parent, this)) Items.Remove(item);
-            else if (item.Content != null) Items.Remove(item.Content);
+            // When bound via ItemsSource, mutating Items directly throws InvalidOperationException.
+            if (ItemsSource != null)
+            {
+                var sourceList = ItemsSource as System.Collections.IList;
+                if (sourceList != null && !sourceList.IsReadOnly && !sourceList.IsFixedSize)
+                {
+                    object data = item.DataContext ?? item.Content;
+                    if (data != null && sourceList.Contains(data)) sourceList.Remove(data);
+                    else if (item.Content != null && sourceList.Contains(item.Content)) sourceList.Remove(item.Content);
+                }
+            }
+            else if (ReferenceEquals(item.Parent, this))
+            {
+                Items.Remove(item);
+            }
+            else if (item.Content != null)
+            {
+                Items.Remove(item.Content);
+            }
 
             System.EventHandler<TabsItemEventArgs> closedHandler = TabClosed;
             if (closedHandler != null) closedHandler(this, new TabsItemEventArgs(item));
@@ -65,8 +91,8 @@ namespace Antd.Wpf.Controls
         public void UpdateVisualState()
         {
             AliasToken t = ThemeScope.ResolveSnapshot(this).Tokens;
-            SetCurrentValue(FontSizeProperty, t.FontSize);
-            SetCurrentValue(BackgroundProperty, System.Windows.Media.Brushes.Transparent);
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, t.FontSize);
+            ThemeSetter.SetIfDefault(this, BackgroundProperty, System.Windows.Media.Brushes.Transparent);
         }
     }
 
