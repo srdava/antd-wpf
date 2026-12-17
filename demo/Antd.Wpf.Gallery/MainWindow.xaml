@@ -4,57 +4,182 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:antd="clr-namespace:Antd.Wpf.Controls;assembly=Antd.Wpf.Controls"
     xmlns:icons="clr-namespace:Antd.Wpf.Icons;assembly=Antd.Wpf.Icons"
-    Title="Antd.Wpf Gallery"
-    Width="1080"
-    Height="660"
+    Title="Antd.Wpf 2.0 Gallery"
+    Width="1280"
+    Height="780"
+    MinWidth="960"
+    MinHeight="600"
     Background="{DynamicResource Antd.colorBgLayout}"
     FontFamily="{DynamicResource Antd.FontFamily}"
     TextOptions.TextFormattingMode="Ideal"
     UseLayoutRounding="True"
     WindowStartupLocation="CenterScreen">
 
-    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-        <!-- A centred Border owns the page width. Using MaxWidth + HorizontalAlignment=Left on
-             the panel itself lets a child that reports the full available width inflate the
-             whole column, which is how the progress bars ended up outside the cards. -->
-        <Border MaxWidth="1056" HorizontalAlignment="Center" Padding="48,40,48,48">
-        <StackPanel>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="264" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
 
-            <!--  ============================================================ header  -->
-            <DockPanel LastChildFill="False">
-                <StackPanel DockPanel.Dock="Left">
-                    <TextBlock
-                        FontSize="30"
-                        FontWeight="SemiBold"
-                        Foreground="{DynamicResource Antd.colorTextHeading}"
-                        Text="Ant Design for WPF" />
-                    <TextBlock
-                        Margin="0,6,0,0"
-                        FontSize="14"
-                        Foreground="{DynamicResource Antd.colorTextTertiary}"
-                        Text="M0 preview · design tokens derived from antd 6.6.8 and verified token by token" />
-                </StackPanel>
-                <StackPanel
-                    VerticalAlignment="Top"
-                    DockPanel.Dock="Right"
-                    Orientation="Horizontal">
-                    <antd:Button
-                        x:Name="ThemeButton"
-                        Click="OnToggleTheme"
-                        Content="Switch to dark"
-                        Variant="Primary" />
-                    <antd:Button
-                        Margin="8,0,0,0"
-                        Click="OnResetTheme"
-                        Content="Reset"
-                        Variant="Default" />
-                </StackPanel>
-            </DockPanel>
+        <!-- Right Showcase Column (declared first in XAML so visual-tree descendant lookups hit demo controls first) -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Sticky Top Action Bar -->
+            <Border
+                Grid.Row="0"
+                Padding="24,12"
+                Background="{DynamicResource Antd.colorBgContainer}"
+                BorderBrush="{DynamicResource Antd.colorSplit}"
+                BorderThickness="0,0,0,1">
+                <DockPanel LastChildFill="False">
+                    <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock
+                                FontSize="17"
+                                FontWeight="SemiBold"
+                                Foreground="{DynamicResource Antd.colorTextHeading}"
+                                Text="Ant Design for WPF" />
+                            <antd:Tag
+                                Margin="8,0,0,0"
+                                VerticalAlignment="Center"
+                                Color="Processing"
+                                Content="2.0.0" />
+                            <TextBlock
+                                Margin="8,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                Foreground="{DynamicResource Antd.colorTextTertiary}"
+                                Text="75 组件 · 536 Tokens · net48 / net8" />
+                        </StackPanel>
+                        <StackPanel Margin="0,6,0,0" Orientation="Horizontal">
+                            <TextBlock
+                                Margin="0,0,8,0"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                Foreground="{DynamicResource Antd.colorTextTertiary}"
+                                Text="成熟度分级:" />
+                            <Border Cursor="Hand" MouseLeftButtonUp="OnLegendTier1Click" Margin="0,0,6,0">
+                                <antd:Tag Color="Success" Content="Tier 1 · 生产核心" />
+                            </Border>
+                            <Border Cursor="Hand" MouseLeftButtonUp="OnLegendTier2Click" Margin="0,0,6,0">
+                                <antd:Tag Color="Processing" Content="Tier 2 · 标准" />
+                            </Border>
+                            <Border Cursor="Hand" MouseLeftButtonUp="OnLegendTier3Click">
+                                <antd:Tag Color="Warning" Content="Tier 3 · 实验性" />
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel
+                        DockPanel.Dock="Right"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0">
+                            <Border
+                                Width="16" Height="16" CornerRadius="8" Margin="0,0,5,0"
+                                Background="#1677FF" Cursor="Hand" ToolTip="Antd Blue (#1677ff)"
+                                Tag="#1677ff" MouseLeftButtonUp="OnSeedSwatchClick" />
+                            <Border
+                                Width="16" Height="16" CornerRadius="8" Margin="0,0,5,0"
+                                Background="#00B96B" Cursor="Hand" ToolTip="Emerald (#00b96b)"
+                                Tag="#00b96b" MouseLeftButtonUp="OnSeedSwatchClick" />
+                            <Border
+                                Width="16" Height="16" CornerRadius="8" Margin="0,0,5,0"
+                                Background="#722ED1" Cursor="Hand" ToolTip="Purple (#722ed1)"
+                                Tag="#722ed1" MouseLeftButtonUp="OnSeedSwatchClick" />
+                            <Border
+                                Width="16" Height="16" CornerRadius="8"
+                                Background="#FA541C" Cursor="Hand" ToolTip="Sunset (#fa541c)"
+                                Tag="#fa541c" MouseLeftButtonUp="OnSeedSwatchClick" />
+                        </StackPanel>
+                        <antd:Button
+                            x:Name="CompactButton"
+                            Margin="0,0,6,0"
+                            Click="OnToggleCompact"
+                            Content="Compact"
+                            Size="Small"
+                            Variant="Default" />
+                        <antd:Button
+                            x:Name="ThemeButton"
+                            Click="OnToggleTheme"
+                            Content="Dark"
+                            Size="Small"
+                            Variant="Primary" />
+                        <antd:Button
+                            Margin="6,0,0,0"
+                            Click="OnResetTheme"
+                            Content="Reset"
+                            Size="Small"
+                            Variant="Default" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Scrollable Showcase Body -->
+            <ScrollViewer
+                x:Name="ContentScroller"
+                Grid.Row="1"
+                HorizontalScrollBarVisibility="Disabled"
+                VerticalScrollBarVisibility="Auto">
+                <Border MaxWidth="1056" HorizontalAlignment="Center" Padding="32,24,32,48">
+                <StackPanel x:Name="CardsStack">
+
+                    <!-- Single-section Focus Banner -->
+                    <Border
+                        x:Name="FocusBanner"
+                        Margin="0,0,0,16"
+                        Padding="14,10"
+                        Visibility="Collapsed"
+                        Background="{DynamicResource Antd.colorBgContainer}"
+                        BorderBrush="{DynamicResource Antd.colorPrimaryBorder}"
+                        BorderThickness="1"
+                        CornerRadius="8">
+                        <DockPanel LastChildFill="False">
+                            <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock
+                                    x:Name="FocusBannerText"
+                                    FontSize="13"
+                                    Foreground="{DynamicResource Antd.colorText}"
+                                    Text="当前聚焦查看单个模块" />
+                            </StackPanel>
+                            <antd:Button
+                                DockPanel.Dock="Right"
+                                Size="Small"
+                                Variant="Link"
+                                Content="返回全部视图"
+                                Click="OnExitFocusMode" />
+                        </DockPanel>
+                    </Border>
+
+                    <!-- Empty Filter Placeholder -->
+                    <Border
+                        x:Name="EmptyFilterCard"
+                        Margin="0,16,0,0"
+                        Padding="40"
+                        Visibility="Collapsed"
+                        Background="{DynamicResource Antd.colorBgContainer}"
+                        BorderBrush="{DynamicResource Antd.colorBorderSecondary}"
+                        BorderThickness="1"
+                        CornerRadius="8">
+                        <StackPanel HorizontalAlignment="Center">
+                            <antd:Empty Description="没有匹配的组件，试试切换成熟度分组或清空关键词" />
+                            <antd:Button
+                                Margin="0,16,0,0"
+                                HorizontalAlignment="Center"
+                                Content="清空筛选条件"
+                                Variant="Primary"
+                                Click="OnClearFilters" />
+                        </StackPanel>
+                    </Border>
 
             <!--  ============================================================ button  -->
             <Border
                 x:Name="ButtonCard"
-                Margin="0,32,0,0"
+                Margin="0,0,0,0"
                 Padding="24"
                 Background="{DynamicResource Antd.colorBgContainer}"
                 BorderBrush="{DynamicResource Antd.colorBorderSecondary}"
@@ -233,6 +358,78 @@
                             Margin="0,0,12,12"
                             Status="Warning"
                             Text="Warning state" />
+                    </WrapPanel>
+
+                    <TextBlock
+                        Margin="0,8,0,10"
+                        FontSize="12"
+                        FontWeight="SemiBold"
+                        Foreground="{DynamicResource Antd.colorTextTertiary}"
+                        Text="2.0 新增 · 字数统计 / 前后置标签 / PasswordInput" />
+                    <WrapPanel>
+                        <antd:Input
+                            Width="230"
+                            Margin="0,0,12,12"
+                            AllowClear="True"
+                            MaxLength="20"
+                            Placeholder="ShowCount 字数统计"
+                            ShowCount="True"
+                            Text="Antd.Wpf 2.0" />
+                        <antd:Input
+                            Width="270"
+                            Margin="0,0,12,12"
+                            AddonAfter=".com"
+                            AddonBefore="https://"
+                            AllowClear="True"
+                            Placeholder="antd-wpf" />
+                        <antd:PasswordInput
+                            x:Name="DemoPasswordInput"
+                            Width="230"
+                            Margin="0,0,12,12"
+                            AllowClear="True"
+                            Password="antd-secret"
+                            Placeholder="输入密码" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!--  ============================================================ select 2.0  -->
+            <Border
+                x:Name="Select2Card"
+                Margin="0,16,0,0"
+                Padding="24"
+                Background="{DynamicResource Antd.colorBgContainer}"
+                BorderBrush="{DynamicResource Antd.colorBorderSecondary}"
+                BorderThickness="1"
+                CornerRadius="8">
+                <StackPanel>
+                    <TextBlock
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        Foreground="{DynamicResource Antd.colorTextHeading}"
+                        Text="Select (2.0 MVVM &amp; Multi-Select)" />
+                    <TextBlock
+                        Margin="0,4,0,16"
+                        FontSize="13"
+                        Foreground="{DynamicResource Antd.colorTextDescription}"
+                        Text="Decoupled from ComboBox: searchable single select, multi-select with dropdown checkmarks, +N tag folding, SelectedValue and debounced remote search." />
+                    <WrapPanel>
+                        <antd:Select
+                            x:Name="DemoSingleSelect2"
+                            Width="240"
+                            Margin="0,0,16,12"
+                            AllowClear="True"
+                            Filterable="True"
+                            Placeholder="单选可搜索 (Select)" />
+                        <antd:Select
+                            x:Name="DemoMultiSelect2"
+                            Width="340"
+                            Margin="0,0,16,12"
+                            AllowClear="True"
+                            Filterable="True"
+                            IsMultiple="True"
+                            MaxTagCount="3"
+                            Placeholder="多选下拉勾选 + 标签折叠" />
                     </WrapPanel>
                 </StackPanel>
             </Border>
@@ -1149,8 +1346,56 @@
                     </antd:Drawer>
                 </StackPanel>
             </Border>
+            <!--  ============================================================ theme scope  -->
+            <Border
+                x:Name="ThemeScopeCard"
+                Margin="0,16,0,0"
+                Padding="24"
+                Background="{DynamicResource Antd.colorBgContainer}"
+                BorderBrush="{DynamicResource Antd.colorBorderSecondary}"
+                BorderThickness="1"
+                CornerRadius="8">
+                <StackPanel>
+                    <TextBlock
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        Foreground="{DynamicResource Antd.colorTextHeading}"
+                        Text="ThemeScope" />
+                    <TextBlock
+                        Margin="0,4,0,16"
+                        FontSize="13"
+                        Foreground="{DynamicResource Antd.colorTextDescription}"
+                        Text="Dual-channel subtree theming: both XAML DynamicResource tokens and C# control state colours resolve from the enclosing scope." />
+                    <antd:ThemeScope x:Name="DemoThemeScope" Mode="Dark">
+                        <Border
+                            Padding="20"
+                            Background="{DynamicResource Antd.colorBgContainer}"
+                            BorderBrush="{DynamicResource Antd.colorBorderSecondary}"
+                            BorderThickness="1"
+                            CornerRadius="8">
+                            <StackPanel>
+                                <TextBlock
+                                    Margin="0,0,0,12"
+                                    FontSize="13"
+                                    FontWeight="SemiBold"
+                                    Foreground="{DynamicResource Antd.colorTextHeading}"
+                                    Text="Isolated Dark ThemeScope Island" />
+                                <WrapPanel>
+                                    <antd:Button Margin="0,0,10,8" Content="Scoped Primary" Variant="Primary" />
+                                    <antd:Button Margin="0,0,10,8" Content="Scoped Default" />
+                                    <antd:Input Width="200" Margin="0,0,10,8" Placeholder="Scoped Input" AllowClear="True" />
+                                    <antd:Tag Margin="0,0,8,8" VerticalAlignment="Center" Color="Success" Content="Scoped Tag" />
+                                    <antd:Switch Margin="0,0,8,8" VerticalAlignment="Center" IsChecked="True" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                    </antd:ThemeScope>
+                </StackPanel>
+            </Border>
+
             <!--  ============================================================ tokens  -->
             <Border
+                x:Name="TokensCard"
                 Margin="0,16,0,0"
                 Padding="24"
                 Background="{DynamicResource Antd.colorBgContainer}"
@@ -1172,8 +1417,76 @@
                 </StackPanel>
             </Border>
 
-        </StackPanel>
-        </Border>
+                </StackPanel>
+                </Border>
+            </ScrollViewer>
+        </Grid>
 
-    </ScrollViewer>
+        <!-- Left Categorized Navigation Sidebar -->
+        <Border
+            Grid.Column="0"
+            Background="{DynamicResource Antd.colorBgContainer}"
+            BorderBrush="{DynamicResource Antd.colorSplit}"
+            BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Sidebar Search + Tier Filter -->
+                <StackPanel Grid.Row="0" Margin="16,16,16,10">
+                    <antd:Input
+                        x:Name="NavSearchBox"
+                        AllowClear="True"
+                        Placeholder="搜索组件 / Filter..."
+                        TextChanged="OnSearchTextChanged" />
+
+                    <antd:Segmented
+                        x:Name="TierFilter"
+                        Margin="0,10,0,0"
+                        Block="True"
+                        SelectionChanged="OnTierFilterChanged" />
+
+                    <DockPanel Margin="0,10,0,0" LastChildFill="False">
+                        <TextBlock
+                            x:Name="FilterSummaryText"
+                            DockPanel.Dock="Left"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            Foreground="{DynamicResource Antd.colorTextTertiary}"
+                            Text="全部组件" />
+                        <antd:Checkbox
+                            x:Name="FocusModeToggle"
+                            DockPanel.Dock="Right"
+                            Checked="OnFocusModeToggled"
+                            Unchecked="OnFocusModeToggled"
+                            Content="单卡聚焦" />
+                    </DockPanel>
+                </StackPanel>
+
+                <!-- Categorized Nav List -->
+                <ScrollViewer
+                    Grid.Row="1"
+                    HorizontalScrollBarVisibility="Disabled"
+                    VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="NavListPanel" Margin="10,0,10,16" />
+                </ScrollViewer>
+
+                <!-- Sidebar Footer -->
+                <Border
+                    Grid.Row="2"
+                    Padding="16,10"
+                    BorderBrush="{DynamicResource Antd.colorSplit}"
+                    BorderThickness="0,1,0,0">
+                    <TextBlock
+                        FontSize="11"
+                        Foreground="{DynamicResource Antd.colorTextTertiary}"
+                        TextWrapping="Wrap"
+                        Text="Tier 1/2/3 与 docs/progress.md 及文档站保持一致，点击左侧项定位或聚焦查看。" />
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
 </Window>
