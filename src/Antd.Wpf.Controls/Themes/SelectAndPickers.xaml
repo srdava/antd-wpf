@@ -5,7 +5,7 @@
     xmlns:icons="clr-namespace:Antd.Wpf.Icons;assembly=Antd.Wpf.Icons"
     xmlns:theme="clr-namespace:Antd.Wpf.Theme.Markup;assembly=Antd.Wpf.Theme">
     <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="Shared.xaml" />
+        <theme:SharedResourceDictionary Source="pack://application:,,,/Antd.Wpf.Controls;component/Themes/Shared.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
 <!-- Generated region from the original Generic.xaml; kept in source order. -->
@@ -19,8 +19,21 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ListBoxItem}">
-                    <Border x:Name="ItemRoot" Background="Transparent" Padding="{TemplateBinding Padding}">
-                        <ContentPresenter TextElement.Foreground="{TemplateBinding Foreground}" />
+                    <Border x:Name="ItemRoot" Background="Transparent" Padding="{TemplateBinding Padding}" CornerRadius="4">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ContentPresenter x:Name="ItemContent" Grid.Column="0" VerticalAlignment="Center"
+                                              TextElement.Foreground="{TemplateBinding Foreground}" />
+                            <Path x:Name="CheckMark" Grid.Column="1" Visibility="Collapsed"
+                                  Data="M1,5.2 L4.2,8.4 L10.5,1.5"
+                                  Stroke="{DynamicResource Antd.colorPrimary}"
+                                  StrokeThickness="1.5"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                  VerticalAlignment="Center" Margin="8,0,0,0" />
+                        </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
@@ -28,6 +41,11 @@
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="ItemRoot" Property="Background" Value="{DynamicResource Antd.controlItemBgActive}" />
+                        </Trigger>
+                        <Trigger Property="antd:SelectBase.IsOptionSelected" Value="True">
+                            <Setter TargetName="ItemRoot" Property="Background" Value="{DynamicResource Antd.controlItemBgActive}" />
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                            <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Foreground" Value="{DynamicResource Antd.colorTextDisabled}" />
@@ -70,7 +88,7 @@
         <Setter Property="UseLayoutRounding" Value="True" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource Antd.FocusVisual}" />
         <Setter Property="FontFamily" Value="{DynamicResource Antd.FontFamily}" />
-        <Setter Property="ItemContainerStyle" Value="{StaticResource Antd.Select.Item}" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource Antd.Select.ListItem}" />
         <Setter Property="MaxDropDownHeight" Value="256" />
         <Setter Property="Template">
             <Setter.Value>
@@ -108,7 +126,7 @@
                                                   
                                                   VerticalAlignment="Center" />
 
-                                <StackPanel x:Name="PART_TagHost" Grid.Column="0" Orientation="Horizontal"
+                                <WrapPanel x:Name="PART_TagHost" Grid.Column="0" Orientation="Horizontal"
                                             Visibility="Collapsed" Margin="0,3,0,3" />
 
                                 <TextBlock x:Name="PlaceholderHost" Grid.Column="0"
@@ -129,7 +147,7 @@
 
                         <!-- 16px shadow gutter: the offset gives the 4px gap back, so the panel still
                              sits 4px under the field. -->
-                        <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}"
+                        <Popup x:Name="PART_Popup" IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                                Placement="Bottom" AllowsTransparency="True" PopupAnimation="Fade"
                                Focusable="False" StaysOpen="False"
                                VerticalOffset="4">
@@ -167,7 +185,8 @@
                                     </Grid>
 
                                     <ListBox x:Name="PART_ItemsView" Grid.Row="1"
-                                             ItemContainerStyle="{StaticResource Antd.Select.ListItem}"
+                                             IsSynchronizedWithCurrentItem="False"
+                                             ItemContainerStyle="{TemplateBinding ItemContainerStyle}"
                                              MaxHeight="{TemplateBinding MaxDropDownHeight}"
                                              Background="Transparent" BorderThickness="0"
                                              ScrollViewer.HorizontalScrollBarVisibility="Disabled"

@@ -5,19 +5,22 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
+using Antd.Wpf.Controls.Internal;
 
 namespace Antd.Wpf.Controls
 {
     /// <summary>
-    /// What this library actually used from ComboBox: an item list, an ItemsSource bridge, a
-    /// selection, a dropdown flag and a couple of layout knobs.
+    /// What this library actually used from ComboBox: an item list, an ItemsSource bridge with
+    /// live INotifyCollectionChanged tracking, SelectedItem/SelectedIndex/SelectedValue sync,
+    /// a dropdown flag and layout knobs.
     ///
     /// Single-view rule (learned the hard way): filtering and grouping must both act on
-    /// <see cref="ItemsView"/>, the one view the dropdown is bound to. Creating a second view via
-    /// CollectionViewSource.GetDefaultView silently split them and grouping headers disappeared.
+    /// <see cref="ItemsView"/>, the one view the dropdown is bound to.
     /// </summary>
     public abstract class SelectCore : Control
     {
+        private bool _syncingSelection;
+
         protected SelectCore()
         {
             Items = new SelectItemCollection();
@@ -59,7 +62,47 @@ namespace Antd.Wpf.Controls
 
         private static void OnItemsSourceChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            ((SelectCore)d).Items.ReplaceAll(e.NewValue as IEnumerable);
+            var core = (SelectCore)d;
+
+            var oldNotify = e.OldValue as INotifyCollectionChanged;
+            if (oldNotify != null) CollectionChangedEventManager.RemoveHandler(oldNotify, core.OnSourceCollectionChanged);
+
+            var newNotify = e.NewValue as INotifyCollectionChanged;
+            if (newNotify != null) CollectionChangedEventManager.AddHandler(newNotify, core.OnSourceCollectionChanged);
+
+            core.Items.ReplaceAll(e.NewValue as IEnumerable);
+            core.SyncSelectionAfterItemsChanged();
+        }
+
+        private void OnSourceCollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        {
+            Items.ReplaceAll(ItemsSource);
+            SyncSelectionAfterItemsChanged();
+        }
+
+        private void SyncSelectionAfterItemsChanged()
+        {
+            if (_syncingSelection) return;
+
+            // If SelectedValue was bound before ItemsSource populated, resolve SelectedItem now.
+            if (SelectedItem == null && SelectedValue != null)
+            {
+                SelectByValue(SelectedValue);
+                return;
+            }
+
+            if (SelectedItem != null)
+            {
+                _syncingSelection = true;
+                try
+                {
+                    SetCurrentValue(SelectedIndexProperty, IndexInView(SelectedItem));
+                }
+                finally
+                {
+                    _syncingSelection = false;
+                }
+            }
         }
 
         public static readonly DependencyProperty ItemTemplateProperty = DependencyProperty.Register(
@@ -116,7 +159,19 @@ namespace Antd.Wpf.Controls
         private static void OnSelectedItemChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             var core = (SelectCore)d;
-            core.SetCurrentValue(SelectedIndexProperty, core.Items.IndexOf(e.NewValue));
+            if (core._syncingSelection) return;
+
+            core._syncingSelection = true;
+            try
+            {
+                core.SetCurrentValue(SelectedIndexProperty, core.IndexInView(e.NewValue));
+                core.SetCurrentValue(SelectedValueProperty, core.ExtractValue(e.NewValue));
+            }
+            finally
+            {
+                core._syncingSelection = false;
+            }
+
             core.RaiseSelectionChanged(e.OldValue, e.NewValue);
         }
 
@@ -133,30 +188,172 @@ namespace Antd.Wpf.Controls
         private static void OnSelectedIndexChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             var core = (SelectCore)d;
+            if (core._syncingSelection) return;
+
             int index = (int)e.NewValue;
-            // Index refers to what the user sees, matching ComboBox behaviour under a filter.
-            object item = null;
-            if (index >= 0)
+            object oldItem = core.SelectedItem;
+            object newItem = core.ItemAtViewIndex(index);
+
+            core._syncingSelection = true;
+            try
             {
-                int seen = 0;
-                foreach (object candidate in core.ItemsView)
+                core.SetCurrentValue(SelectedItemProperty, newItem);
+                core.SetCurrentValue(SelectedValueProperty, core.ExtractValue(newItem));
+            }
+            finally
+            {
+                core._syncingSelection = false;
+            }
+
+            if (!Equals(oldItem, newItem))
+            {
+                core.RaiseSelectionChanged(oldItem, newItem);
+            }
+        }
+
+        public static readonly DependencyProperty SelectedValueProperty = DependencyProperty.Register(
+            "SelectedValue", typeof(object), typeof(SelectCore),
+            new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnSelectedValueChanged));
+
+        public object SelectedValue
+        {
+            get { return GetValue(SelectedValueProperty); }
+            set { SetValue(SelectedValueProperty, value); }
+        }
+
+        public static readonly DependencyProperty SelectedValuePathProperty = DependencyProperty.Register(
+            "SelectedValuePath", typeof(string), typeof(SelectCore),
+            new FrameworkPropertyMetadata(null, OnSelectedValuePathChanged));
+
+        public string SelectedValuePath
+        {
+            get { return (string)GetValue(SelectedValuePathProperty); }
+            set { SetValue(SelectedValuePathProperty, value); }
+        }
+
+        private static void OnSelectedValueChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            var core = (SelectCore)d;
+            if (core._syncingSelection) return;
+
+            core.SelectByValue(e.NewValue);
+        }
+
+        private static void OnSelectedValuePathChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            var core = (SelectCore)d;
+            if (core._syncingSelection) return;
+
+            if (core.SelectedItem != null)
+            {
+                core._syncingSelection = true;
+                try
                 {
-                    if (seen++ != index) continue;
-                    item = candidate;
-                    break;
+                    core.SetCurrentValue(SelectedValueProperty, core.ExtractValue(core.SelectedItem));
+                }
+                finally
+                {
+                    core._syncingSelection = false;
+                }
+            }
+            else if (core.SelectedValue != null)
+            {
+                core.SelectByValue(core.SelectedValue);
+            }
+        }
+
+        private void SelectByValue(object targetValue)
+        {
+            object oldItem = SelectedItem;
+            object match = null;
+
+            if (targetValue != null)
+            {
+                for (int i = 0; i < Items.Count; i++)
+                {
+                    object candidate = Items[i];
+                    if (Equals(ExtractValue(candidate), targetValue))
+                    {
+                        match = candidate;
+                        break;
+                    }
                 }
             }
 
-            core.SetCurrentValue(SelectedItemProperty, item);
+            _syncingSelection = true;
+            try
+            {
+                SetCurrentValue(SelectedItemProperty, match);
+                SetCurrentValue(SelectedIndexProperty, IndexInView(match));
+            }
+            finally
+            {
+                _syncingSelection = false;
+            }
+
+            if (!Equals(oldItem, match))
+            {
+                RaiseSelectionChanged(oldItem, match);
+            }
+        }
+
+        internal object ExtractValue(object item)
+        {
+            if (item == null) return null;
+            string path = SelectedValuePath;
+            return string.IsNullOrEmpty(path) ? item : ItemPropertyAccessor.ReadValue(item, path);
+        }
+
+        internal void SyncSelectedIndexToView()
+        {
+            if (_syncingSelection) return;
+
+            _syncingSelection = true;
+            try
+            {
+                SetCurrentValue(SelectedIndexProperty, IndexInView(SelectedItem));
+            }
+            finally
+            {
+                _syncingSelection = false;
+            }
+        }
+
+        internal int IndexInView(object item)
+        {
+            if (item == null) return -1;
+
+            int index = 0;
+            foreach (object candidate in ItemsView)
+            {
+                if (Equals(candidate, item)) return index;
+                index++;
+            }
+            return -1;
+        }
+
+        internal object ItemAtViewIndex(int index)
+        {
+            if (index < 0) return null;
+
+            int seen = 0;
+            foreach (object candidate in ItemsView)
+            {
+                if (seen++ == index) return candidate;
+            }
+            return null;
         }
 
         public event SelectionChangedEventHandler SelectionChanged;
 
         private void RaiseSelectionChanged(object oldItem, object newItem)
         {
+            IList removed = oldItem == null ? (IList)new object[0] : new[] { oldItem };
+            IList added = newItem == null ? (IList)new object[0] : new[] { newItem };
+
             var args = new SelectionChangedEventArgs(
                 System.Windows.Controls.Primitives.Selector.SelectionChangedEvent,
-                new[] { oldItem }, new[] { newItem });
+                removed, added);
 
             OnSelectionChanged(args);
 

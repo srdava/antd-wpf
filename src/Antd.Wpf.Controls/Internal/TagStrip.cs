@@ -1,11 +1,8 @@
 using System;
 using System.Collections.ObjectModel;
-using System.Collections.Specialized;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
 using Antd.Wpf.Theme;
 
 namespace Antd.Wpf.Controls.Internal
@@ -17,7 +14,7 @@ namespace Antd.Wpf.Controls.Internal
     internal static class TagStrip
     {
         public static void Build(Panel host, ObservableCollection<object> items, int maxTagCount,
-            Action<object> onRemove, ThemeSnapshot brushes, double fontSize)
+            Action<object> onRemove, ThemeSnapshot brushes, double fontSize, string displayMemberPath = null)
         {
             if (host == null) return;
 
@@ -27,7 +24,7 @@ namespace Antd.Wpf.Controls.Internal
             int visible = maxTagCount <= 0 ? items.Count : Math.Min(maxTagCount, items.Count);
             for (int i = 0; i < visible; i++)
             {
-                host.Children.Add(CreateChip(items[i], onRemove, brushes, fontSize));
+                host.Children.Add(CreateChip(items[i], onRemove, brushes, fontSize, displayMemberPath));
             }
 
             int overflow = items.Count - visible;
@@ -38,12 +35,12 @@ namespace Antd.Wpf.Controls.Internal
         }
 
         private static FrameworkElement CreateChip(object item, Action<object> onRemove,
-            ThemeSnapshot brushes, double fontSize)
+            ThemeSnapshot brushes, double fontSize, string displayMemberPath)
         {
             var panel = new StackPanel { Orientation = Orientation.Horizontal };
             panel.Children.Add(new TextBlock
             {
-                Text = Describe(item),
+                Text = Describe(item, displayMemberPath),
                 Foreground = brushes.Brush("colorTextHeading"),
                 FontSize = fontSize,
                 VerticalAlignment = VerticalAlignment.Center,
@@ -74,7 +71,7 @@ namespace Antd.Wpf.Controls.Internal
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(4),
                 Padding = new Thickness(6, 0, 6, 0),
-                Margin = new Thickness(0, 0, 4, 0),
+                Margin = new Thickness(0, 1, 4, 1),
                 Height = fontSize + 8,
                 Child = panel
             };
@@ -90,7 +87,7 @@ namespace Antd.Wpf.Controls.Internal
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(4),
                 Padding = new Thickness(6, 0, 6, 0),
-                Margin = new Thickness(0, 0, 4, 0),
+                Margin = new Thickness(0, 1, 4, 1),
                 Height = fontSize + 8,
                 Child = new TextBlock
                 {
@@ -102,11 +99,9 @@ namespace Antd.Wpf.Controls.Internal
             };
         }
 
-        public static string Describe(object item)
+        public static string Describe(object item, string displayMemberPath = null)
         {
-            if (item == null) return string.Empty;
-            string text = item as string;
-            return text ?? item.ToString();
+            return ItemPropertyAccessor.ReadText(item, displayMemberPath);
         }
     }
 }

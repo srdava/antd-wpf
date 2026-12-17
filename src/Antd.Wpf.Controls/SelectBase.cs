@@ -1,9 +1,10 @@
 using System;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
+using System.Text;
 using System.Windows;
-using System.ComponentModel;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -14,31 +15,40 @@ using Antd.Wpf.Tokens;
 namespace Antd.Wpf.Controls
 {
     /// <summary>
-    /// antd Select. Built on ComboBox so ItemsSource, selection, keyboard handling and
-    /// popup placement come from the framework; only the visual tree is antd's.
-    /// Multi-select and remote search are not covered yet (see M2 notes).
+    /// Ant Design select engine: single/multiple selection, tag folding, local and debounced
+    /// remote search with stale-response protection, grouping, paged load-more footer, keyboard
+    /// navigation, and DPI-safe popup placement.
     /// </summary>
     public class SelectBase : SelectCore
     {
-
         public SelectBase()
         {
-            ThemeLink.Attach(this, UpdateVisualState);
-            UpdateVisualState();
-
-
             var selected = new ObservableCollection<object>();
             selected.CollectionChanged += OnSelectedItemsChanged;
             SetValue(SelectedItemsKey, selected);
-        }
 
+            ThemeLink.Attach(this, UpdateVisualState);
+            UpdateVisualState();
+        }
 
         private void ResetSearch()
         {
+            if (_searchTimer != null) _searchTimer.Stop();
+            _pendingSearch = null;
             _searchVersion++;
-            if (_searchBox != null && _searchBox.Text.Length > 0) _searchBox.Text = string.Empty;
+
+            if (_searchBox != null && _searchBox.Text.Length > 0)
+            {
+                _suppressSearchEvent = true;
+                try { _searchBox.Text = string.Empty; }
+                finally { _suppressSearchEvent = false; }
+            }
+
+            if (_searchWatermark != null) _searchWatermark.Visibility = Visibility.Visible;
             ApplyFilter(string.Empty);
         }
+
+        // ---------------------------------------------------------------- properties
 
         public static readonly DependencyProperty CornerRadiusProperty = DependencyProperty.Register(
             "CornerRadius", typeof(CornerRadius), typeof(SelectBase),
@@ -145,7 +155,7 @@ namespace Antd.Wpf.Controls
 
         /// <summary>
         /// antd's showSearch: a search box at the top of the dropdown filters the items by their
-        /// display text (or <see cref="System.Windows.Controls.TextSearch.TextPath"/> when set).
+        /// display text (<see cref="SelectCore.DisplayMemberPath"/> or <see cref="TextSearch.TextPath"/>).
         /// </summary>
         public bool Filterable
         {
@@ -178,7 +188,22 @@ namespace Antd.Wpf.Controls
         private static readonly DependencyPropertyKey SelectedItemsKey = DependencyProperty.RegisterReadOnly(
             "SelectedItems", typeof(ObservableCollection<object>), typeof(SelectBase),
             new FrameworkPropertyMetadata(null));
+
         public static readonly DependencyProperty SelectedItemsProperty = SelectedItemsKey.DependencyProperty;
+
+        /// <summary>Attached state on dropdown ListBoxItem containers indicating active/checked selection.</summary>
+        public static readonly DependencyProperty IsOptionSelectedProperty = DependencyProperty.RegisterAttached(
+            "IsOptionSelected", typeof(bool), typeof(SelectBase), new FrameworkPropertyMetadata(false));
+
+        public static bool GetIsOptionSelected(DependencyObject element)
+        {
+            return element != null && (bool)element.GetValue(IsOptionSelectedProperty);
+        }
+
+        internal static void SetIsOptionSelected(DependencyObject element, bool value)
+        {
+            if (element != null) element.SetValue(IsOptionSelectedProperty, value);
+        }
 
         /// <summary>Tags currently selected in multiple mode, in click order.</summary>
         public ObservableCollection<object> SelectedItems
@@ -186,10 +211,14 @@ namespace Antd.Wpf.Controls
             get { return (ObservableCollection<object>)GetValue(SelectedItemsProperty); }
         }
 
-        private System.Windows.Controls.Panel _tagHost;
+        private Panel _tagHost;
+        private ContentPresenter _selectionHost;
         private string _tagSignature;
         private bool _suppressSelection;
+        private bool _suppressSearchEvent;
         private int _alignPass;
+        private Popup _popup;
+
         public static readonly DependencyProperty FilterLocallyProperty = DependencyProperty.Register(
             "FilterLocally", typeof(bool), typeof(SelectBase), new FrameworkPropertyMetadata(true));
 
@@ -203,7 +232,7 @@ namespace Antd.Wpf.Controls
             set { SetValue(FilterLocallyProperty, value); }
         }
 
-        /// <summary>Raised on every keystroke in the search box (remote search hook).</summary>
+        /// <summary>Raised when the search query changes (debounced by <see cref="SearchDelay"/> when set).</summary>
         public event EventHandler<string> SearchTextChanged;
 
         private int _searchVersion;
@@ -230,9 +259,10 @@ namespace Antd.Wpf.Controls
             SetCurrentValue(ItemsSourceProperty, items);
             return true;
         }
-        private System.Windows.Controls.TextBox _searchBox;
-        private FrameworkElement _searchHost;
-        private System.Windows.Controls.TextBlock _searchWatermark;
+
+        private TextBox _searchBox;
+        private TextBlock _searchWatermark;
+
         private static void OnAppearanceChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             ((SelectBase)d).UpdateVisualState();
@@ -245,8 +275,7 @@ namespace Antd.Wpf.Controls
 
         public static readonly DependencyProperty DisplayItemProperty = DisplayItemKey.DependencyProperty;
 
-        /// <summary>What the field shows for the current selection; the template binds this instead</summary>
-        /// <summary>of the ComboBox-only SelectionBoxItem.</summary>
+        /// <summary>What the field shows for the current selection.</summary>
         public object DisplayItem
         {
             get { return GetValue(DisplayItemProperty); }
@@ -263,9 +292,36 @@ namespace Antd.Wpf.Controls
             set { SetValue(DisplayTemplateProperty, value); }
         }
 
+        private string EffectiveTextPath()
+        {
+            if (!string.IsNullOrEmpty(DisplayMemberPath)) return DisplayMemberPath;
+            return TextSearch.GetTextPath(this);
+        }
+
         private void UpdateDisplayItem()
         {
-            SetValue(DisplayItemKey, IsMultiple ? null : SelectedItem);
+            if (_selectionHost != null)
+            {
+                _selectionHost.ContentTemplate = DisplayTemplate ?? ItemTemplate;
+            }
+
+            if (IsMultiple || SelectedItem == null)
+            {
+                SetValue(DisplayItemKey, null);
+                return;
+            }
+
+            if (DisplayTemplate != null || ItemTemplate != null)
+            {
+                SetValue(DisplayItemKey, SelectedItem);
+                return;
+            }
+
+            string path = EffectiveTextPath();
+            object display = string.IsNullOrEmpty(path)
+                ? SelectedItem
+                : ItemPropertyAccessor.ReadText(SelectedItem, path);
+            SetValue(DisplayItemKey, display);
         }
 
         protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer()
@@ -278,7 +334,7 @@ namespace Antd.Wpf.Controls
             UpdateDisplayItem();
             base.OnSelectionChanged(e);
 
-            // Programmatic or keyboard selection still lands in SelectedItem; in multiple mode it
+            // Programmatic selection still lands in SelectedItem; in multiple mode it
             // becomes a tag and the single-selection slot is cleared again.
             if (IsMultiple && !_suppressSelection && SelectedItem != null)
             {
@@ -290,54 +346,74 @@ namespace Antd.Wpf.Controls
                 if (!SelectedItems.Contains(picked)) SelectedItems.Add(picked);
             }
 
+            SyncOptionChecks();
             UpdateVisualState();
         }
 
-        protected override void OnDropDownOpened(System.EventArgs e)
+        protected override void OnDropDownOpened(EventArgs e)
         {
             base.OnDropDownOpened(e);
             ApplyEdgePlacement();
             UpdateVisualState();
+            _highlightIndex = -1;
+            Dispatcher.BeginInvoke(new Action(SyncOptionChecks), System.Windows.Threading.DispatcherPriority.Loaded);
 
-            if (!Filterable || _searchBox == null) return;
+            if (Filterable && _searchBox != null)
+            {
+                if (_searchBox.Text.Length > 0)
+                {
+                    _suppressSearchEvent = true;
+                    try { _searchBox.Text = string.Empty; }
+                    finally { _suppressSearchEvent = false; }
+                }
+                if (_searchWatermark != null) _searchWatermark.Visibility = Visibility.Visible;
 
-            _searchBox.Text = string.Empty;
-            Dispatcher.BeginInvoke(
-                new Action(delegate { if (IsDropDownOpen) _searchBox.Focus(); }),
-                System.Windows.Threading.DispatcherPriority.Input);
+                Dispatcher.BeginInvoke(
+                    new Action(delegate { if (IsDropDownOpen) _searchBox.Focus(); }),
+                    System.Windows.Threading.DispatcherPriority.Input);
+            }
+
         }
 
-        protected override void OnDropDownClosed(System.EventArgs e)
+        protected override void OnDropDownClosed(EventArgs e)
         {
             base.OnDropDownClosed(e);
-
-            if (_searchBox != null) _searchBox.Text = string.Empty;
-            ApplyFilter(string.Empty);
+            _highlightIndex = -1;
+            ResetSearch();
+            UpdateVisualState();
         }
-
-        private System.Windows.Controls.Primitives.Popup _popup;
 
         private void OnPopupClosedReset(object sender, EventArgs e)
         {
-            if (_searchBox != null && _searchBox.Text.Length > 0) _searchBox.Text = string.Empty;
-            ApplyFilter(string.Empty);
+            if (IsDropDownOpen)
+            {
+                SetCurrentValue(IsDropDownOpenProperty, false);
+                return;
+            }
+
+            ResetSearch();
         }
+
         private static void OnMultipleChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            var select = (Select)d;
+            var select = (SelectBase)d;
 
             if (select.IsMultiple && select.SelectedItem != null)
             {
                 select.ToggleItem(select.SelectedItem);
             }
 
+            select.UpdateDisplayItem();
             select.RebuildTags();
+            select.SyncOptionChecks();
             select.UpdateVisualState();
         }
 
         private void OnSelectedItemsChanged(object sender, NotifyCollectionChangedEventArgs e)
         {
+            _tagSignature = null;
             RebuildTags();
+            SyncOptionChecks();
             UpdateVisualState();
         }
 
@@ -354,13 +430,28 @@ namespace Antd.Wpf.Controls
             if (_tagHost == null) return;
 
             var snapshot = ThemeScope.ResolveSnapshot(this);
-            string signature = SelectedItems.Count + "|" + MaxTagCount + "|" + IsMultiple + "|"
-                               + snapshot.GetHashCode() + "|" + Metrics.FontSize(snapshot.Tokens, Size);
+            string path = EffectiveTextPath();
+            double fontSize = Metrics.FontSize(snapshot.Tokens, Size);
 
+            var sb = new StringBuilder();
+            sb.Append(SelectedItems.Count).Append('|')
+              .Append(MaxTagCount).Append('|')
+              .Append(IsMultiple).Append('|')
+              .Append(snapshot.GetHashCode()).Append('|')
+              .Append(fontSize).Append('|')
+              .Append(path ?? string.Empty);
+
+            int visible = MaxTagCount <= 0 ? SelectedItems.Count : Math.Min(MaxTagCount, SelectedItems.Count);
+            for (int i = 0; i < visible; i++)
+            {
+                sb.Append('|').Append(TagStrip.Describe(SelectedItems[i], path));
+            }
+
+            string signature = sb.ToString();
             if (signature == _tagSignature) return;
             _tagSignature = signature;
 
-            TagStrip.Build(_tagHost, SelectedItems, MaxTagCount, RemoveTag, snapshot, Metrics.FontSize(snapshot.Tokens, Size));
+            TagStrip.Build(_tagHost, SelectedItems, MaxTagCount, RemoveTag, snapshot, fontSize, path);
         }
 
         private void RemoveTag(object item)
@@ -368,14 +459,8 @@ namespace Antd.Wpf.Controls
             if (item != null && SelectedItems.Contains(item)) SelectedItems.Remove(item);
         }
 
-        /// <summary>Clicking a row toggles it and keeps the dropdown open, like antd's multiple mode.</summary>
-        /// <summary>Hooks the popup content once it exists (Child is not ready during ApplyTemplate).</summary>
-        /// <summary>
-        /// The panel reserves 16px on every side for its shadow and WPF's placement ignores that,
-        /// so the panel ends up shifted. Instead of guessing the correction, the first open
-        /// measures the real offset and folds it back into the popup offsets.
-        /// </summary>
-        /// <summary>Flips the panel above the field when there is no room below it.</summary>
+        // ---------------------------------------------------------------- popup alignment
+
         private void ApplyEdgePlacement()
         {
             if (_popup == null) return;
@@ -394,10 +479,8 @@ namespace Antd.Wpf.Controls
             if (panel == null || ActualHeight <= 0) return;
 
             const double targetGap = 4;
-            bool above = _popup.Placement == System.Windows.Controls.Primitives.PlacementMode.Top;
+            bool above = _popup.Placement == PlacementMode.Top;
 
-            // Both sides are read in DIP: PointToScreen answers in physical pixels and would be
-            // off by the display scale against ActualHeight and the popup offsets.
             Point fieldOrigin = ScreenMetrics.ToDipScreen(this, new Point(0, 0));
             Point panelOrigin = ScreenMetrics.ToDipScreen(panel, new Point(0, 0));
 
@@ -412,7 +495,6 @@ namespace Antd.Wpf.Controls
             _popup.HorizontalOffset -= dx;
             _popup.VerticalOffset -= dy;
 
-            // The residual is not linear (the shadow bounds are recomputed), so measure once more.
             if (++_alignPass < 3)
             {
                 Dispatcher.BeginInvoke(new Action(AlignPopupToField), System.Windows.Threading.DispatcherPriority.Render);
@@ -424,6 +506,7 @@ namespace Antd.Wpf.Controls
             _alignPass = 0;
             Dispatcher.BeginInvoke(new Action(AlignPopupToField), System.Windows.Threading.DispatcherPriority.Loaded);
         }
+
         // ---------------------------------------------------------------- grouping
 
         public static readonly DependencyProperty GroupMemberPathProperty = DependencyProperty.Register(
@@ -448,32 +531,12 @@ namespace Antd.Wpf.Controls
         private void ApplyGrouping()
         {
             string path = GroupMemberPath;
-
-            if (ItemsSource != null)
-            {
-                ICollectionView view = ItemsView;
-                if (view != null)
-                {
-                    view.GroupDescriptions.Clear();
-                    if (!string.IsNullOrEmpty(path)) view.GroupDescriptions.Add(new PropertyGroupDescription(path));
-                                        view.Refresh();
-                    
-                                        // The dropdown binds Items, not ItemsSource, so that view needs grouping too.
-                                        ICollectionView itemsView = ItemsView;
-                                        if (itemsView != null)
-                                        {
-                                            itemsView.GroupDescriptions.Clear();
-                                            if (!string.IsNullOrEmpty(path)) itemsView.GroupDescriptions.Add(new PropertyGroupDescription(path));
-                                            itemsView.Refresh();
-                                        }
-                    view.Refresh();
-                }
-            }
+            Items.SetGrouping(path);
 
             GroupStyle.Clear();
             if (string.IsNullOrEmpty(path))
             {
-                GroupStyle.Clear();
+                if (_itemsView != null) _itemsView.GroupStyle.Clear();
                 return;
             }
 
@@ -485,67 +548,46 @@ namespace Antd.Wpf.Controls
             header.SetValue(TextBlock.FontSizeProperty, 12.0);
             header.SetValue(TextBlock.FontWeightProperty, FontWeights.SemiBold);
             header.SetValue(TextBlock.MarginProperty, new Thickness(4, 6, 4, 2));
-            header.SetValue(TextBlock.ForegroundProperty, ThemeScope.ResolveSnapshot(this).Brush("colorTextTertiary"));
+            header.SetResourceReference(TextBlock.ForegroundProperty, "Antd.colorTextTertiary");
 
             var style = new GroupStyle { HeaderTemplate = new DataTemplate { VisualTree = header } };
-                        GroupStyle.Clear();
-                        GroupStyle.Add(style);
-            
-                        if (_itemsView != null)
-                        {
-                            _itemsView.GroupStyle.Clear();
-                            _itemsView.GroupStyle.Add(new GroupStyle { HeaderTemplate = new DataTemplate { VisualTree = header } });
-                        }
-        }
-        private void OnPopupOpenedHookClicks(object sender, EventArgs e)
-        {
-            if (_popup == null) return;
+            GroupStyle.Add(style);
 
-            var child = _popup.Child as UIElement;
-            if (child == null) return;
-
-            child.PreviewMouseLeftButtonDown -= OnPopupItemMouseDown;
-            child.PreviewMouseLeftButtonDown += OnPopupItemMouseDown;
-        }
-
-        private void OnPopupItemMouseDown(object sender, MouseButtonEventArgs e)
-        {
-            if (!IsMultiple) return;
-
-            var container = FindComboBoxItem(e.OriginalSource as DependencyObject);
-            if (container == null) return;
-
-            ToggleItem(container.Content ?? container.DataContext);
-            e.Handled = true;
-        }
-
-        private static ComboBoxItem FindComboBoxItem(DependencyObject node)
-        {
-            while (node != null)
+            if (_itemsView != null)
             {
-                var item = node as ComboBoxItem;
-                if (item != null) return item;
-                node = System.Windows.Media.VisualTreeHelper.GetParent(node);
+                _itemsView.GroupStyle.Clear();
+                _itemsView.GroupStyle.Add(new GroupStyle { HeaderTemplate = new DataTemplate { VisualTree = header } });
             }
-            return null;
         }
+
+        // ---------------------------------------------------------------- keyboard
 
         protected override void OnKeyDown(KeyEventArgs e)
         {
-            if (IsMultiple)
-            {
-                if ((e.Key == Key.Enter || e.Key == Key.Space) && IsDropDownOpen)
-                {
-                    int index = SelectedIndex;
-                    if (index >= 0 && index < Items.Count)
-                    {
-                        ToggleItem(Items[index]);
-                        e.Handled = true;
-                        return;
-                    }
-                }
+            Key key = e.Key == Key.System ? e.SystemKey : e.Key;
 
-                if (e.Key == Key.Back && SelectedItems.Count > 0)
+            if (!IsDropDownOpen)
+            {
+                if (key == Key.Down || key == Key.Up || key == Key.Enter || key == Key.Space)
+                {
+                    SetCurrentValue(IsDropDownOpenProperty, true);
+                    e.Handled = true;
+                    return;
+                }
+            }
+            else if (!Filterable)
+            {
+                if (HandleListKey(key))
+                {
+                    e.Handled = true;
+                    return;
+                }
+            }
+
+            if (IsMultiple && key == Key.Back && SelectedItems.Count > 0)
+            {
+                bool editingSearch = _searchBox != null && _searchBox.IsKeyboardFocusWithin && _searchBox.Text.Length > 0;
+                if (!editingSearch)
                 {
                     SelectedItems.RemoveAt(SelectedItems.Count - 1);
                     e.Handled = true;
@@ -555,15 +597,16 @@ namespace Antd.Wpf.Controls
 
             base.OnKeyDown(e);
         }
-        // ---------------------------------------------------------------- remote search
+
+        // ---------------------------------------------------------------- remote search & paging
 
         public static readonly DependencyProperty SearchDelayProperty = DependencyProperty.Register(
             "SearchDelay", typeof(int), typeof(SelectBase),
             new FrameworkPropertyMetadata(0));
 
         /// <summary>
-        /// Milliseconds to wait before applying a keystroke. Zero filters immediately; set this when
-        /// <see cref="FilterLocally"/> is false so each character does not fire a request.
+        /// Milliseconds to wait before applying a keystroke. Zero filters and notifies immediately;
+        /// set this when <see cref="FilterLocally"/> is false so each character does not fire a request.
         /// </summary>
         public int SearchDelay
         {
@@ -589,14 +632,14 @@ namespace Antd.Wpf.Controls
 
         public static readonly DependencyProperty IsLoadingMoreProperty = IsLoadingMoreKey.DependencyProperty;
 
-        /// <summary>True while the host is fetching the next page; the footer shows a spinner text.</summary>
+        /// <summary>True while the host is fetching the next page; the footer shows a busy state.</summary>
         public bool IsLoadingMore
         {
             get { return (bool)GetValue(IsLoadingMoreProperty); }
             private set { SetValue(IsLoadingMoreKey, value); }
         }
 
-        /// <summary>Raised when the footer button is pressed; the host loads more items and clears IsLoadingMore.</summary>
+        /// <summary>Raised when the footer button is pressed; the host loads more items and calls CompleteLoadMore.</summary>
         public event EventHandler LoadMoreRequested;
 
         internal void RaiseLoadMore()
@@ -604,6 +647,8 @@ namespace Antd.Wpf.Controls
             if (IsLoadingMore) return;
 
             SetValue(IsLoadingMoreKey, true);
+            RefreshLoadMoreUi();
+
             EventHandler handler = LoadMoreRequested;
             if (handler != null) handler(this, EventArgs.Empty);
 
@@ -618,6 +663,7 @@ namespace Antd.Wpf.Controls
                 {
                     _loadMoreReset.Stop();
                     SetValue(IsLoadingMoreKey, false);
+                    RefreshLoadMoreUi();
                 };
             }
 
@@ -630,6 +676,7 @@ namespace Antd.Wpf.Controls
         {
             if (_loadMoreReset != null) _loadMoreReset.Stop();
             SetValue(IsLoadingMoreKey, false);
+            RefreshLoadMoreUi();
         }
 
         private System.Windows.Threading.DispatcherTimer _loadMoreReset;
@@ -637,46 +684,55 @@ namespace Antd.Wpf.Controls
         private void OnLoadMoreClick(object sender, RoutedEventArgs e)
         {
             RaiseLoadMore();
-            UpdateLoadMore(GetTemplateChild("PART_LoadMoreHost") as System.Windows.FrameworkElement,
+        }
+
+        private void RefreshLoadMoreUi()
+        {
+            UpdateLoadMore(GetTemplateChild("PART_LoadMoreHost") as FrameworkElement,
                 GetTemplateChild("PART_LoadMore") as Button);
         }
 
-        private void UpdateLoadMore(System.Windows.FrameworkElement host, Button button)
+        private void UpdateLoadMore(FrameworkElement host, Button button)
         {
             if (host != null) host.Visibility = ShowLoadMore ? Visibility.Visible : Visibility.Collapsed;
             if (button == null) return;
 
-            button.Content = IsLoadingMore ? AntdLocale.Current.Uploading : AntdLocale.Current.LoadMore;
+            button.Content = IsLoadingMore ? AntdLocale.Current.Loading : AntdLocale.Current.LoadMore;
             button.IsEnabled = !IsLoadingMore;
         }
 
         // ---------------------------------------------------------------- dropdown list
 
-        private System.Windows.Controls.ListBox _itemsView;
+        private ListBox _itemsView;
         private bool _suppressViewSync;
 
-        /// <summary>
-        /// The dropdown renders through our own ListBox so filtering, grouping and the pager footer
-        /// all act on one view. ComboBox keeps owning the selection model; this list is a command
-        /// surface that writes back and never holds a selection of its own.
-        /// </summary>
         private void AttachItemsView()
         {
-            var list = GetTemplateChild("PART_ItemsView") as System.Windows.Controls.ListBox;
+            var list = GetTemplateChild("PART_ItemsView") as ListBox;
             if (ReferenceEquals(list, _itemsView))
             {
                 SyncItemsView();
                 return;
             }
 
-            if (_itemsView != null) _itemsView.SelectionChanged -= OnItemsViewSelectionChanged;
+            if (_itemsView != null)
+            {
+                _itemsView.SelectionChanged -= OnItemsViewSelectionChanged;
+                _itemsView.PreviewKeyDown -= OnItemsViewKeyDown;
+                _itemsView.KeyDown -= OnItemsViewKeyDown;
+                _itemsView.ItemContainerGenerator.StatusChanged -= OnContainersStatusChanged;
+                _itemsView.RemoveHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler(OnItemsViewScrolled));
+            }
             _itemsView = list;
 
             if (list == null) return;
 
+            list.IsSynchronizedWithCurrentItem = false;
             list.SelectionChanged += OnItemsViewSelectionChanged;
-            list.KeyDown -= OnItemsViewKeyDown;
+            list.PreviewKeyDown += OnItemsViewKeyDown;
             list.KeyDown += OnItemsViewKeyDown;
+            list.ItemContainerGenerator.StatusChanged += OnContainersStatusChanged;
+            list.AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler(OnItemsViewScrolled));
             SyncItemsView();
         }
 
@@ -685,36 +741,89 @@ namespace Antd.Wpf.Controls
             if (_itemsView == null) return;
 
             _highlightIndex = -1;
-            _itemsView.ItemsSource = ItemsView;
-            // The container style comes from the template: the ComboBoxItem style cannot apply here.
-            _itemsView.ItemTemplate = ItemTemplate;
-            _itemsView.DisplayMemberPath = DisplayMemberPath;
+            _suppressViewSync = true;
+            try
+            {
+                _itemsView.IsSynchronizedWithCurrentItem = false;
+                _itemsView.ItemsSource = ItemsView;
+                _itemsView.ItemTemplate = ItemTemplate;
+                _itemsView.DisplayMemberPath = ItemTemplate == null ? DisplayMemberPath : null;
+
+                if (ItemContainerStyle != null && ItemContainerStyle.TargetType != null
+                    && typeof(ListBoxItem).IsAssignableFrom(ItemContainerStyle.TargetType))
+                {
+                    _itemsView.ItemContainerStyle = ItemContainerStyle;
+                }
+            }
+            finally
+            {
+                _suppressViewSync = false;
+            }
 
             SyncViewSelection();
+            SyncOptionChecks();
         }
 
-        private void OnItemsViewSelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        private void OnContainersStatusChanged(object sender, EventArgs e)
+        {
+            if (_itemsView != null && _itemsView.ItemContainerGenerator.Status == GeneratorStatus.ContainersGenerated)
+            {
+                SyncOptionChecks();
+            }
+        }
+
+        private void OnItemsViewScrolled(object sender, ScrollChangedEventArgs e)
+        {
+            SyncOptionChecks();
+        }
+
+        internal void SyncOptionChecks()
+        {
+            if (_itemsView == null) return;
+
+            int count = _itemsView.Items.Count;
+            for (int i = 0; i < count; i++)
+            {
+                var container = _itemsView.ItemContainerGenerator.ContainerFromIndex(i) as ListBoxItem;
+                if (container == null) continue;
+
+                object data = _itemsView.Items[i];
+                bool isPicked = IsMultiple
+                    ? (data != null && SelectedItems.Contains(data))
+                    : (SelectedItem != null && Equals(data, SelectedItem));
+                SetIsOptionSelected(container, isPicked);
+            }
+        }
+
+        private void OnItemsViewSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (_suppressViewSync || _itemsView == null) return;
 
             object item = _itemsView.SelectedItem;
 
-            // Reset immediately: the list is a command surface, the highlight comes from ComboBox.
+            // Reset immediately: the list acts as a command surface while SelectCore owns selection.
             _suppressViewSync = true;
             try { _itemsView.SelectedItem = null; }
             finally { _suppressViewSync = false; }
 
             if (item == null) return;
 
-            if (IsMultiple) ToggleItem(item);
-            else SetCurrentValue(SelectedItemProperty, item);
+            if (IsMultiple)
+            {
+                ToggleItem(item);
+            }
+            else
+            {
+                SetCurrentValue(SelectedItemProperty, item);
+                SetCurrentValue(IsDropDownOpenProperty, false);
+            }
         }
 
         private void SyncViewSelection()
         {
             if (_itemsView == null) return;
 
-            // A keyboard highlight must survive ComboBox selection churn while the list is open.
+            // A keyboard highlight must survive selection churn while the list is open.
             if (_highlightIndex >= 0 && IsDropDownOpen) return;
 
             _suppressViewSync = true;
@@ -728,51 +837,50 @@ namespace Antd.Wpf.Controls
         private string _typeAhead = string.Empty;
         private System.Windows.Threading.DispatcherTimer _typeAheadTimer;
 
-        /// <summary>
-        /// The dropdown is our own list now, so it owns the keyboard: arrows move a highlight that is
-        /// deliberately kept out of the selection model, Enter commits it, Escape closes, typing jumps.
-        /// </summary>
-        private void OnItemsViewKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        private void OnItemsViewKeyDown(object sender, KeyEventArgs e)
         {
-            if (_itemsView == null) return;
+            if (e.Handled) return;
+            if (HandleListKey(e.Key)) e.Handled = true;
+        }
+
+        private bool HandleListKey(Key key)
+        {
+            if (_itemsView == null) return false;
+
+            if (key == Key.Escape)
+            {
+                SetCurrentValue(IsDropDownOpenProperty, false);
+                return true;
+            }
 
             int count = _itemsView.Items.Count;
-            if (count == 0) return;
+            if (count == 0) return false;
 
-            switch (e.Key)
+            switch (key)
             {
-                case System.Windows.Input.Key.Down:
+                case Key.Down:
                     MoveHighlight(1);
-                    e.Handled = true;
-                    break;
-                case System.Windows.Input.Key.Up:
+                    return true;
+                case Key.Up:
                     MoveHighlight(-1);
-                    e.Handled = true;
-                    break;
-                case System.Windows.Input.Key.Enter:
+                    return true;
+                case Key.Enter:
                     CommitHighlight();
-                    e.Handled = true;
-                    break;
-                case System.Windows.Input.Key.Escape:
-                    SetCurrentValue(IsDropDownOpenProperty, false);
-                    e.Handled = true;
-                    break;
-                case System.Windows.Input.Key.Home:
+                    return true;
+                case Key.Home:
                     SetHighlight(0);
-                    e.Handled = true;
-                    break;
-                case System.Windows.Input.Key.End:
+                    return true;
+                case Key.End:
                     SetHighlight(count - 1);
-                    e.Handled = true;
-                    break;
+                    return true;
                 default:
-                    string text = KeyText(e.Key);
+                    string text = KeyText(key);
                     if (text != null)
                     {
                         JumpTo(text);
-                        e.Handled = true;
+                        return true;
                     }
-                    break;
+                    return false;
             }
         }
 
@@ -796,6 +904,8 @@ namespace Antd.Wpf.Controls
             if (_itemsView == null) return;
 
             int count = _itemsView.Items.Count;
+            if (count == 0) return;
+
             int next = _highlightIndex < 0
                 ? (delta > 0 ? 0 : count - 1)
                 : Math.Max(0, Math.Min(count - 1, _highlightIndex + delta));
@@ -813,11 +923,16 @@ namespace Antd.Wpf.Controls
 
             if (item == null) return;
 
-            if (IsMultiple) ToggleItem(item);
-            else SetCurrentValue(SelectedItemProperty, item);
-
-            _highlightIndex = -1;
-            SetCurrentValue(IsDropDownOpenProperty, false);
+            if (IsMultiple)
+            {
+                ToggleItem(item);
+            }
+            else
+            {
+                SetCurrentValue(SelectedItemProperty, item);
+                _highlightIndex = -1;
+                SetCurrentValue(IsDropDownOpenProperty, false);
+            }
         }
 
         private void JumpTo(string text)
@@ -838,7 +953,7 @@ namespace Antd.Wpf.Controls
             _typeAheadTimer.Stop();
             _typeAheadTimer.Start();
 
-            string path = System.Windows.Controls.TextSearch.GetTextPath(this);
+            string path = EffectiveTextPath();
             for (int i = 0; i < _itemsView.Items.Count; i++)
             {
                 string value = DescribeItem(_itemsView.Items[i], path);
@@ -850,10 +965,10 @@ namespace Antd.Wpf.Controls
             }
         }
 
-        private static string KeyText(System.Windows.Input.Key key)
+        private static string KeyText(Key key)
         {
-            if (key >= System.Windows.Input.Key.A && key <= System.Windows.Input.Key.Z) return key.ToString();
-            if (key >= System.Windows.Input.Key.D0 && key <= System.Windows.Input.Key.D9) return ((char)('0' + (key - System.Windows.Input.Key.D0))).ToString();
+            if (key >= Key.A && key <= Key.Z) return key.ToString();
+            if (key >= Key.D0 && key <= Key.D9) return ((char)('0' + (key - Key.D0))).ToString();
             return null;
         }
 
@@ -864,6 +979,7 @@ namespace Antd.Wpf.Controls
             if (delay <= 0)
             {
                 ApplyFilter(text);
+                RaiseSearchTextChanged(text);
                 return;
             }
 
@@ -873,7 +989,9 @@ namespace Antd.Wpf.Controls
                 _searchTimer.Tick += delegate
                 {
                     _searchTimer.Stop();
-                    ApplyFilter(_pendingSearch == null ? string.Empty : _pendingSearch);
+                    string query = _pendingSearch == null ? string.Empty : _pendingSearch;
+                    ApplyFilter(query);
+                    RaiseSearchTextChanged(query);
                 };
             }
 
@@ -883,22 +1001,30 @@ namespace Antd.Wpf.Controls
             _searchTimer.Start();
         }
 
-        private string _pendingSearch;
-        private void OnSearchTextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        private void RaiseSearchTextChanged(string text)
         {
-            ScheduleFilter(_searchBox.Text);
-
             EventHandler<string> handler = SearchTextChanged;
-            if (handler != null) handler(this, _searchBox.Text);
+            if (handler != null) handler(this, text);
+        }
+
+        private string _pendingSearch;
+
+        private void OnSearchTextChanged(object sender, TextChangedEventArgs e)
+        {
+            string text = _searchBox == null ? string.Empty : _searchBox.Text;
 
             if (_searchWatermark != null)
             {
-                _searchWatermark.Visibility = string.IsNullOrEmpty(_searchBox.Text)
+                _searchWatermark.Visibility = string.IsNullOrEmpty(text)
                     ? Visibility.Visible
                     : Visibility.Collapsed;
             }
 
-            if (!IsDropDownOpen && !string.IsNullOrEmpty(_searchBox.Text)) IsDropDownOpen = true;
+            if (_suppressSearchEvent) return;
+
+            ScheduleFilter(text);
+
+            if (!IsDropDownOpen && !string.IsNullOrEmpty(text)) SetCurrentValue(IsDropDownOpenProperty, true);
         }
 
         /// <summary>Keeps keyboard operation while focus sits in the search box.</summary>
@@ -907,16 +1033,28 @@ namespace Antd.Wpf.Controls
             switch (e.Key)
             {
                 case Key.Down:
-                    MoveSelection(1);
+                    MoveHighlight(1);
                     break;
                 case Key.Up:
-                    MoveSelection(-1);
+                    MoveHighlight(-1);
                     break;
                 case Key.Enter:
-                    SetCurrentValue(IsDropDownOpenProperty, false);
+                    if (_highlightIndex >= 0)
+                    {
+                        CommitHighlight();
+                    }
+                    else if (_itemsView != null && _itemsView.Items.Count > 0)
+                    {
+                        SetHighlight(0);
+                        CommitHighlight();
+                    }
+                    else
+                    {
+                        SetCurrentValue(IsDropDownOpenProperty, false);
+                    }
                     break;
                 case Key.Escape:
-                    _searchBox.Text = string.Empty;
+                    ResetSearch();
                     SetCurrentValue(IsDropDownOpenProperty, false);
                     break;
                 default:
@@ -926,23 +1064,14 @@ namespace Antd.Wpf.Controls
             e.Handled = true;
         }
 
-        private void MoveSelection(int delta)
-        {
-            int count = Items.Count;
-            if (count == 0) return;
-
-            int next = SelectedIndex + delta;
-            if (next < 0) next = 0;
-            if (next >= count) next = count - 1;
-
-            SetCurrentValue(SelectedIndexProperty, next);
-        }
-
         private void ApplyFilter(string text)
         {
+            _highlightIndex = -1;
+
             if (!Filterable)
             {
                 Items.SetFilter(null);
+                SyncSelectedIndexToView();
                 return;
             }
 
@@ -951,55 +1080,68 @@ namespace Antd.Wpf.Controls
             if (needle.Length == 0)
             {
                 Items.SetFilter(null);
+                SyncSelectedIndexToView();
                 return;
             }
 
-            string path = System.Windows.Controls.TextSearch.GetTextPath(this);
+            string path = EffectiveTextPath();
             Items.SetFilter(delegate(object item)
             {
                 string value = DescribeItem(item, path);
                 return value != null && value.IndexOf(needle, StringComparison.CurrentCultureIgnoreCase) >= 0;
             });
+            SyncSelectedIndexToView();
         }
 
         private static string DescribeItem(object item, string path)
         {
             if (item == null) return null;
-            if (string.IsNullOrEmpty(path)) return item.ToString();
-
-            var property = item.GetType().GetProperty(path);
-            if (property == null) return item.ToString();
-            object value = property.GetValue(item, null);
-            return value == null ? string.Empty : value.ToString();
+            return ItemPropertyAccessor.ReadText(item, path);
         }
 
-
         /// <summary>
-        /// ItemsSource usually arrives after GroupMemberPath in XAML, so grouping is re-applied
-        /// whenever the source changes. Reacting to the property itself keeps no entry in the static
-        /// DependencyPropertyDescriptor value-changed table, so a closed Select stays collectable.
+        /// Reacts to dependency property changes without leaving entries in the static
+        /// DependencyPropertyDescriptor table, so closed Selects stay garbage-collectable.
         /// </summary>
         protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
         {
             base.OnPropertyChanged(e);
 
-            if (e.Property == ItemsSourceProperty) ApplyGrouping();
-
-            // DropDownClosed is not raised when the dropdown is closed programmatically, so the
-            // filter is reset from the property itself. Reacting here (instead of the descriptor
-            // value-changed table) keeps no static reference to this instance.
-            if (e.Property == IsDropDownOpenProperty && !(bool)e.NewValue) ResetSearch();
+            if (e.Property == ItemsSourceProperty)
+            {
+                ApplyGrouping();
+                UpdateDisplayItem();
+            }
+            else if (e.Property == DisplayMemberPathProperty)
+            {
+                SyncItemsView();
+                UpdateDisplayItem();
+                _tagSignature = null;
+                RebuildTags();
+            }
+            else if (e.Property == ItemTemplateProperty || e.Property == DisplayTemplateProperty)
+            {
+                SyncItemsView();
+                UpdateDisplayItem();
+            }
+            else if (e.Property == ItemContainerStyleProperty)
+            {
+                SyncItemsView();
+            }
         }
 
-        public override void OnApplyTemplate()        {
+        public override void OnApplyTemplate()
+        {
             base.OnApplyTemplate();
 
-            var popup = AntdMotion.Configure(GetTemplateChild("PART_Popup") as System.Windows.Controls.Primitives.Popup);
+            var popup = AntdMotion.Configure(GetTemplateChild("PART_Popup") as Popup);
 
+            _selectionHost = GetTemplateChild("SelectionHost") as ContentPresenter;
             AttachItemsView();
             ApplyGrouping();
+            UpdateDisplayItem();
 
-            var loadMoreHost = GetTemplateChild("PART_LoadMoreHost") as System.Windows.FrameworkElement;
+            var loadMoreHost = GetTemplateChild("PART_LoadMoreHost") as FrameworkElement;
             var loadMore = GetTemplateChild("PART_LoadMore") as Button;
             if (loadMore != null)
             {
@@ -1010,21 +1152,20 @@ namespace Antd.Wpf.Controls
             UpdateLoadMore(loadMoreHost, loadMore);
             PopupAnchor.Attach(popup, this);
 
-            // The popup closes through several paths (selection, click-away, programmatic). Clearing
-            // the filter on the popup itself is the only hook all of them go through.
-            if (_popup != null) _popup.Closed -= OnPopupClosedReset;
-            _popup = popup;
-            if (_popup != null) _popup.Closed += OnPopupClosedReset;
-
             if (_popup != null)
             {
-                _popup.Opened -= OnPopupOpenedHookClicks;
-                _popup.Opened += OnPopupOpenedHookClicks;
+                _popup.Closed -= OnPopupClosedReset;
                 _popup.Opened -= OnPopupOpenedAlign;
+            }
+            _popup = popup;
+            if (_popup != null)
+            {
+                _popup.Closed += OnPopupClosedReset;
                 _popup.Opened += OnPopupOpenedAlign;
             }
 
-            _tagHost = GetTemplateChild("PART_TagHost") as System.Windows.Controls.Panel;
+            _tagHost = GetTemplateChild("PART_TagHost") as Panel;
+            _tagSignature = null;
             RebuildTags();
 
             if (_searchBox != null)
@@ -1033,14 +1174,16 @@ namespace Antd.Wpf.Controls
                 _searchBox.PreviewKeyDown -= OnSearchKeyDown;
             }
 
-            _searchHost = GetTemplateChild("SearchHost") as FrameworkElement;
-            _searchWatermark = GetTemplateChild("PART_SearchWatermark") as System.Windows.Controls.TextBlock;
-            _searchBox = GetTemplateChild("PART_SearchBox") as System.Windows.Controls.TextBox;
+            _searchWatermark = GetTemplateChild("PART_SearchWatermark") as TextBlock;
+            _searchBox = GetTemplateChild("PART_SearchBox") as TextBox;
             if (_searchBox != null)
             {
+                _suppressSearchEvent = true;
+                try { _searchBox.Text = string.Empty; }
+                finally { _suppressSearchEvent = false; }
+
                 _searchBox.TextChanged += OnSearchTextChanged;
                 _searchBox.PreviewKeyDown += OnSearchKeyDown;
-                _searchBox.Text = string.Empty;
             }
 
             ApplyFilter(string.Empty);
@@ -1082,21 +1225,21 @@ namespace Antd.Wpf.Controls
             else if (IsMouseOver) borderKey = "colorPrimaryHover";
             else borderKey = "colorBorder";
 
-            bool hasSelection = IsMultiple ? SelectedItems.Count > 0 : SelectedIndex >= 0;
+            bool hasSelection = IsMultiple ? SelectedItems.Count > 0 : SelectedItem != null;
 
-            SetCurrentValue(BackgroundProperty, snapshot.Brush(IsEnabled ? "colorBgContainer" : "colorBgContainerDisabled"));
-            SetCurrentValue(ForegroundProperty, snapshot.Brush(IsEnabled ? "colorText" : "colorTextDisabled"));
-            SetCurrentValue(BorderBrushProperty, snapshot.Brush(borderKey));
-            SetCurrentValue(BorderThicknessProperty, new Thickness(t.LineWidth));
-            SetCurrentValue(FontSizeProperty, Metrics.FontSize(t, Size));
-            SetCurrentValue(MinHeightProperty, Metrics.ControlHeight(t, Size));
+            ThemeSetter.SetIfDefault(this, BackgroundProperty, snapshot.Brush(IsEnabled ? "colorBgContainer" : "colorBgContainerDisabled"));
+            ThemeSetter.SetIfDefault(this, ForegroundProperty, snapshot.Brush(IsEnabled ? "colorText" : "colorTextDisabled"));
+            ThemeSetter.SetIfDefault(this, BorderBrushProperty, snapshot.Brush(borderKey));
+            ThemeSetter.SetIfDefault(this, BorderThicknessProperty, new Thickness(t.LineWidth));
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, Metrics.FontSize(t, Size));
+            ThemeSetter.SetIfDefault(this, MinHeightProperty, Metrics.ControlHeight(t, Size));
 
             if (_searchBox != null)
             {
                 _searchBox.FontSize = t.FontSize;
                 _searchBox.Foreground = snapshot.Brush("colorText");
                 _searchBox.CaretBrush = snapshot.Brush("colorPrimary");
-                _searchBox.Background = System.Windows.Media.Brushes.Transparent;
+                _searchBox.Background = Brushes.Transparent;
                 _searchBox.BorderThickness = new Thickness(0);
                 _searchBox.Padding = new Thickness(4, 6, 4, 6);
             }
@@ -1107,9 +1250,9 @@ namespace Antd.Wpf.Controls
                 _searchWatermark.FontSize = t.FontSize;
                 _searchWatermark.Text = AntdLocale.Current.Search;
             }
-            SetCurrentValue(CornerRadiusProperty, new CornerRadius(Metrics.Radius(t, Size)));
+            ThemeSetter.SetIfDefault(this, CornerRadiusProperty, new CornerRadius(Metrics.Radius(t, Size)));
             double block = Size == AntdSize.Large ? 6.5 : (Size == AntdSize.Small ? 0 : 4);
-            SetCurrentValue(PaddingProperty, new Thickness(Metrics.InputPaddingInline(Size), block,
+            ThemeSetter.SetIfDefault(this, PaddingProperty, new Thickness(Metrics.InputPaddingInline(Size), block,
                 Metrics.InputPaddingInline(Size), block));
 
             RebuildTags();
@@ -1118,17 +1261,16 @@ namespace Antd.Wpf.Controls
             SetValue(PlaceholderBrushKey, snapshot.Brush("colorTextPlaceholder"));
             SetValue(ArrowBrushKey, snapshot.Brush(IsEnabled ? "colorTextTertiary" : "colorTextDisabled"));
 
-            UpdateLoadMore(GetTemplateChild("PART_LoadMoreHost") as System.Windows.FrameworkElement,
-                GetTemplateChild("PART_LoadMore") as Button);
+            RefreshLoadMoreUi();
         }
 
-        protected override void OnMouseEnter(System.Windows.Input.MouseEventArgs e)
+        protected override void OnMouseEnter(MouseEventArgs e)
         {
             base.OnMouseEnter(e);
             UpdateVisualState();
         }
 
-        protected override void OnMouseLeave(System.Windows.Input.MouseEventArgs e)
+        protected override void OnMouseLeave(MouseEventArgs e)
         {
             base.OnMouseLeave(e);
             UpdateVisualState();
