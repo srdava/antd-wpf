@@ -141,8 +141,8 @@ namespace Antd.Wpf.Controls
             SetValue(BoxBorderBrushKey, snapshot.Brush(borderKey));
             SetValue(CheckBrushKey, snapshot.Brush(IsEnabled ? "colorTextLightSolid" : "colorTextDisabled"));
             SetValue(BoxSizeKey, Size == AntdSize.Small ? 14.0 : t.ControlInteractiveSize);
-            SetCurrentValue(FontSizeProperty, Metrics.FontSize(t, Size));
-            SetCurrentValue(ForegroundProperty, snapshot.Brush(IsEnabled ? "colorText" : "colorTextDisabled"));
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, Metrics.FontSize(t, Size));
+            ThemeSetter.SetIfDefault(this, ForegroundProperty, snapshot.Brush(IsEnabled ? "colorText" : "colorTextDisabled"));
         }
     }
 
@@ -240,8 +240,8 @@ namespace Antd.Wpf.Controls
             SetValue(RingBrushKey, snapshot.Brush(ringKey));
             SetValue(DotBrushKey, snapshot.Brush(IsEnabled ? "colorPrimary" : "colorTextDisabled"));
             SetValue(RingSizeKey, t.ControlInteractiveSize);
-            SetCurrentValue(FontSizeProperty, t.FontSize);
-            SetCurrentValue(ForegroundProperty, snapshot.Brush(IsEnabled ? "colorText" : "colorTextDisabled"));
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, t.FontSize);
+            ThemeSetter.SetIfDefault(this, ForegroundProperty, snapshot.Brush(IsEnabled ? "colorText" : "colorTextDisabled"));
         }
     }
 
@@ -424,7 +424,7 @@ namespace Antd.Wpf.Controls
             SetValue(ThumbSizeKey, small ? 12.0 : 18.0);
             SetValue(TrackCornerRadiusKey, new CornerRadius(trackHeight / 2));
             SetValue(ActiveTextKey, on ? CheckedText : UncheckedText);
-            SetCurrentValue(FontSizeProperty, snapshot.Tokens.FontSizeSM);
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, snapshot.Tokens.FontSizeSM);
         }
     }
 }

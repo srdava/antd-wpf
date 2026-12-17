@@ -190,7 +190,7 @@ namespace Antd.Wpf.Controls
             SetValue(TagBorderBrushKey, snapshot.Brush(border));
             SetValue(TagFontSizeKey, snapshot.Tokens.FontSizeSM);
             SetValue(TagCornerRadiusKey, new CornerRadius(snapshot.Tokens.BorderRadiusSM));
-            SetCurrentValue(BorderThicknessProperty, new Thickness(Bordered ? snapshot.Tokens.LineWidth : 0));
+            ThemeSetter.SetIfDefault(this, BorderThicknessProperty, new Thickness(Bordered ? snapshot.Tokens.LineWidth : 0));
         }
     }
 }

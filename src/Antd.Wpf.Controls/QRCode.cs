@@ -149,7 +149,7 @@ namespace Antd.Wpf.Controls
         public void UpdateVisualState()
         {
             ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
-            SetCurrentValue(BackgroundProperty, snapshot.Brush("colorBgContainer"));
+            ThemeSetter.SetIfDefault(this, BackgroundProperty, snapshot.Brush("colorBgContainer"));
             SetCurrentValue(ModuleBrushProperty, snapshot.Brush("colorText"));
         }
     }

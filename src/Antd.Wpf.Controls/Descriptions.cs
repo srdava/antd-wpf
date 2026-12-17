@@ -63,9 +63,9 @@ namespace Antd.Wpf.Controls
             ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             AliasToken t = snapshot.Tokens;
 
-            SetCurrentValue(FontSizeProperty, t.FontSize);
-            SetCurrentValue(BackgroundProperty, System.Windows.Media.Brushes.Transparent);
-            SetCurrentValue(BorderBrushProperty, snapshot.Brush("colorBorderSecondary"));
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, t.FontSize);
+            ThemeSetter.SetIfDefault(this, BackgroundProperty, System.Windows.Media.Brushes.Transparent);
+            ThemeSetter.SetIfDefault(this, BorderBrushProperty, snapshot.Brush("colorBorderSecondary"));
         }
     }
 
@@ -123,8 +123,8 @@ namespace Antd.Wpf.Controls
         public void UpdateVisualState()
         {
             AliasToken t = ThemeScope.ResolveSnapshot(this).Tokens;
-            SetCurrentValue(FontSizeProperty, t.FontSize);
-            SetCurrentValue(PaddingProperty, new Thickness(0));
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, t.FontSize);
+            ThemeSetter.SetIfDefault(this, PaddingProperty, new Thickness(0));
         }
     }
 

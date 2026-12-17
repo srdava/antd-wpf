@@ -259,19 +259,19 @@ namespace Antd.Wpf.Controls
             SetValue(CloseVisibilityKey, Closable ? Visibility.Visible : Visibility.Collapsed);
             SetValue(ActionVisibilityKey, Action != null ? Visibility.Visible : Visibility.Collapsed);
 
-            SetCurrentValue(BackgroundProperty, snapshot.Brush(BackgroundToken(Type)));
-            SetCurrentValue(BorderBrushProperty, snapshot.Brush(BorderToken(Type)));
-            SetCurrentValue(BorderThicknessProperty, new Thickness(Banner ? 0 : t.LineWidth));
-            SetCurrentValue(CornerRadiusProperty, new CornerRadius(Banner ? 0 : t.BorderRadiusLG));
+            ThemeSetter.SetIfDefault(this, BackgroundProperty, snapshot.Brush(BackgroundToken(Type)));
+            ThemeSetter.SetIfDefault(this, BorderBrushProperty, snapshot.Brush(BorderToken(Type)));
+            ThemeSetter.SetIfDefault(this, BorderThicknessProperty, new Thickness(Banner ? 0 : t.LineWidth));
+            ThemeSetter.SetIfDefault(this, CornerRadiusProperty, new CornerRadius(Banner ? 0 : t.BorderRadiusLG));
             SetCurrentValue(IconBrushProperty, snapshot.Brush(IconToken(Type)));
             SetCurrentValue(IconGeometryProperty, IconFor(Type));
             SetCurrentValue(IconSizeProperty, described ? 24d : 14d);
             SetCurrentValue(MessageFontSizeProperty, described ? t.FontSizeLG : t.FontSize);
             SetCurrentValue(MessageLineHeightProperty, described ? 25d : t.FontSize * t.LineHeight);
-            SetCurrentValue(FontSizeProperty, t.FontSize);
-            SetCurrentValue(PaddingProperty, described ? new Thickness(24, 20, 24, 20) : new Thickness(12, 8, 12, 8));
-            SetCurrentValue(ForegroundProperty, snapshot.Brush("colorText"));
-            SetCurrentValue(HorizontalContentAlignmentProperty, HorizontalAlignment.Stretch);
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, t.FontSize);
+            ThemeSetter.SetIfDefault(this, PaddingProperty, described ? new Thickness(24, 20, 24, 20) : new Thickness(12, 8, 12, 8));
+            ThemeSetter.SetIfDefault(this, ForegroundProperty, snapshot.Brush("colorText"));
+            ThemeSetter.SetIfDefault(this, HorizontalContentAlignmentProperty, HorizontalAlignment.Stretch);
         }
 
         private static string BackgroundToken(AlertType type)
@@ -534,10 +534,10 @@ namespace Antd.Wpf.Controls
                 ? (Status == ResultStatus.NotFound ? "404" : "500")
                 : string.Empty);
 
-            SetCurrentValue(PaddingProperty, new Thickness(32, 48, 32, 48));
-            SetCurrentValue(FontSizeProperty, t.FontSize);
-            SetCurrentValue(BackgroundProperty, Brushes.Transparent);
-            SetCurrentValue(ForegroundProperty, snapshot.Brush("colorText"));
+            ThemeSetter.SetIfDefault(this, PaddingProperty, new Thickness(32, 48, 32, 48));
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, t.FontSize);
+            ThemeSetter.SetIfDefault(this, BackgroundProperty, Brushes.Transparent);
+            ThemeSetter.SetIfDefault(this, ForegroundProperty, snapshot.Brush("colorText"));
         }
 
         private static string IconToken(ResultStatus status)

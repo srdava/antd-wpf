@@ -65,7 +65,7 @@ namespace Antd.Wpf.Controls
             AliasToken t = ThemeScope.ResolveSnapshot(this).Tokens;
             SetValue(TrackThicknessKey, Size == AntdSize.Small ? 2.0 : 4.0);
             SetValue(ThumbSizeKey, Size == AntdSize.Small ? 10.0 : 14.0);
-            SetCurrentValue(MinHeightProperty, ThumbSize + t.SizeXS);
+            ThemeSetter.SetIfDefault(this, MinHeightProperty, ThumbSize + t.SizeXS);
         }
 
         protected override void OnValueChanged(double oldValue, double newValue)

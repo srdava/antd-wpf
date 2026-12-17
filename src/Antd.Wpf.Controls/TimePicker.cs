@@ -352,14 +352,14 @@ namespace Antd.Wpf.Controls
             string borderKey = !IsEnabled ? "colorBorderDisabled"
                 : (IsDropDownOpen ? "colorPrimary" : "colorBorder");
 
-            SetCurrentValue(BackgroundProperty, snapshot.Brush(IsEnabled ? "colorBgContainer" : "colorBgContainerDisabled"));
-            SetCurrentValue(ForegroundProperty, snapshot.Brush(IsEnabled ? "colorText" : "colorTextDisabled"));
-            SetCurrentValue(BorderBrushProperty, snapshot.Brush(borderKey));
-            SetCurrentValue(BorderThicknessProperty, new Thickness(t.LineWidth));
-            SetCurrentValue(CornerRadiusProperty, new CornerRadius(t.BorderRadius));
-            SetCurrentValue(FontSizeProperty, t.FontSize);
-            SetCurrentValue(MinHeightProperty, t.ControlHeight);
-            SetCurrentValue(PaddingProperty, new Thickness(Metrics.InputPaddingInline(AntdSize.Middle), 4,
+            ThemeSetter.SetIfDefault(this, BackgroundProperty, snapshot.Brush(IsEnabled ? "colorBgContainer" : "colorBgContainerDisabled"));
+            ThemeSetter.SetIfDefault(this, ForegroundProperty, snapshot.Brush(IsEnabled ? "colorText" : "colorTextDisabled"));
+            ThemeSetter.SetIfDefault(this, BorderBrushProperty, snapshot.Brush(borderKey));
+            ThemeSetter.SetIfDefault(this, BorderThicknessProperty, new Thickness(t.LineWidth));
+            ThemeSetter.SetIfDefault(this, CornerRadiusProperty, new CornerRadius(t.BorderRadius));
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, t.FontSize);
+            ThemeSetter.SetIfDefault(this, MinHeightProperty, t.ControlHeight);
+            ThemeSetter.SetIfDefault(this, PaddingProperty, new Thickness(Metrics.InputPaddingInline(AntdSize.Middle), 4,
                 Metrics.InputPaddingInline(AntdSize.Middle), 4));
         }
     }

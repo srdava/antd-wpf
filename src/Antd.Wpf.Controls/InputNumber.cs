@@ -281,20 +281,20 @@ namespace Antd.Wpf.Controls
 
             double height = Metrics.ControlHeight(t, Size);
 
-            SetCurrentValue(BackgroundProperty, snapshot.Brush(IsEnabled ? "colorBgContainer" : "colorBgContainerDisabled"));
-            SetCurrentValue(ForegroundProperty, snapshot.Brush(IsEnabled ? "colorText" : "colorTextDisabled"));
-            SetCurrentValue(BorderBrushProperty, snapshot.Brush(IsFocused ? "colorPrimary" : "colorBorder"));
-            SetCurrentValue(BorderThicknessProperty, new Thickness(t.LineWidth));
-            SetCurrentValue(FontSizeProperty, Metrics.FontSize(t, Size));
-            SetCurrentValue(MinHeightProperty, height);
-            SetCurrentValue(CornerRadiusProperty, new CornerRadius(Metrics.Radius(t, Size)));
+            ThemeSetter.SetIfDefault(this, BackgroundProperty, snapshot.Brush(IsEnabled ? "colorBgContainer" : "colorBgContainerDisabled"));
+            ThemeSetter.SetIfDefault(this, ForegroundProperty, snapshot.Brush(IsEnabled ? "colorText" : "colorTextDisabled"));
+            ThemeSetter.SetIfDefault(this, BorderBrushProperty, snapshot.Brush(IsFocused ? "colorPrimary" : "colorBorder"));
+            ThemeSetter.SetIfDefault(this, BorderThicknessProperty, new Thickness(t.LineWidth));
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, Metrics.FontSize(t, Size));
+            ThemeSetter.SetIfDefault(this, MinHeightProperty, height);
+            ThemeSetter.SetIfDefault(this, CornerRadiusProperty, new CornerRadius(Metrics.Radius(t, Size)));
             // The spinner lives in its own column, so padding only needs the inline component plus
         // antd's vertical 4px (0 for small, 6.5 for large).
         double block = Size == AntdSize.Large ? 6.5 : (Size == AntdSize.Small ? 0 : 4);
-        SetCurrentValue(PaddingProperty, new Thickness(Metrics.InputPaddingInline(Size), block, 0, block));
+        ThemeSetter.SetIfDefault(this, PaddingProperty, new Thickness(Metrics.InputPaddingInline(Size), block, 0, block));
         SetValue(HostHeightKey, height - 2 * t.LineWidth);
         if (_spinner != null) _spinner.Margin = new Thickness(0, block + 1, 1, block + 1);
-            SetCurrentValue(CaretBrushProperty, snapshot.Brush("colorText"));
+            ThemeSetter.SetIfDefault(this, CaretBrushProperty, snapshot.Brush("colorText"));
 
             double? value = Value;
             SetValue(StepUpEnabledKey, !value.HasValue || value.Value < Maximum);

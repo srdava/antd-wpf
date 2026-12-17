@@ -5,7 +5,7 @@
     xmlns:icons="clr-namespace:Antd.Wpf.Icons;assembly=Antd.Wpf.Icons"
     xmlns:theme="clr-namespace:Antd.Wpf.Theme.Markup;assembly=Antd.Wpf.Theme">
     <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="Shared.xaml" />
+        <theme:SharedResourceDictionary Source="pack://application:,,,/Antd.Wpf.Controls;component/Themes/Shared.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
 <!-- Generated region from the original Generic.xaml; kept in source order. -->

@@ -121,7 +121,7 @@ namespace Antd.Wpf.Controls
             // antd Spinner is inline-block: it never fills the available width.
             if (Content == null)
             {
-                SetCurrentValue(HorizontalAlignmentProperty, HorizontalAlignment.Left);
+                ThemeSetter.SetIfDefault(this, HorizontalAlignmentProperty, HorizontalAlignment.Left);
                 SetCurrentValue(VerticalAlignmentProperty, VerticalAlignment.Center);
             }
             SetValue(TipBrushKey, snapshot.Brush("colorPrimary"));

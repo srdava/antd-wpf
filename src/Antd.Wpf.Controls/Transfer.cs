@@ -216,7 +216,7 @@ namespace Antd.Wpf.Controls
 
         private void UpdateVisualState()
         {
-            SetCurrentValue(FontSizeProperty, Antd.Wpf.Controls.ThemeScope.ResolveSnapshot(this).Tokens.FontSize);
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, Antd.Wpf.Controls.ThemeScope.ResolveSnapshot(this).Tokens.FontSize);
         }
     }
 

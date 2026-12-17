@@ -167,11 +167,11 @@ namespace Antd.Wpf.Controls
             AliasToken t = snapshot.Tokens;
 
             SetCurrentValue(MaskBrushProperty, snapshot.Brush("colorBgMask"));
-            SetCurrentValue(BackgroundProperty, snapshot.Brush("colorBgElevated"));
-            SetCurrentValue(ForegroundProperty, snapshot.Brush("colorText"));
-            SetCurrentValue(FontSizeProperty, t.FontSize);
-            SetCurrentValue(PaddingProperty, new Thickness(0));
-            SetCurrentValue(BorderThicknessProperty, new Thickness(0));
+            ThemeSetter.SetIfDefault(this, BackgroundProperty, snapshot.Brush("colorBgElevated"));
+            ThemeSetter.SetIfDefault(this, ForegroundProperty, snapshot.Brush("colorText"));
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, t.FontSize);
+            ThemeSetter.SetIfDefault(this, PaddingProperty, new Thickness(0));
+            ThemeSetter.SetIfDefault(this, BorderThicknessProperty, new Thickness(0));
             OnVisualStateChanged();
         }
 

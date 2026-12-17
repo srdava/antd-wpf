@@ -132,7 +132,7 @@ namespace Antd.Wpf.Controls
             double avatarFont = size >= 40 ? snapshot.Tokens.FontSizeLG
                 : (size <= 24 ? snapshot.Tokens.FontSizeSM : snapshot.Tokens.FontSize);
             SetValue(AvatarFontSizeKey, avatarFont);
-            SetCurrentValue(FontSizeProperty, avatarFont);
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, avatarFont);
             SetValue(HasImageKey, Source != null);
 
             SetCurrentValue(WidthProperty, size);

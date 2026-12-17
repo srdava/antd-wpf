@@ -111,7 +111,7 @@ namespace Antd.Wpf.Controls
         {
             // FontSize is layout state: changing it from OnRender would invalidate layout while
             // painting and could re-arrange this control wider than its parent.
-            SetCurrentValue(FontSizeProperty, ThemeScope.ResolveSnapshot(this).Tokens.FontSize);
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, ThemeScope.ResolveSnapshot(this).Tokens.FontSize);
             InvalidateMeasure();
             InvalidateVisual();
         }

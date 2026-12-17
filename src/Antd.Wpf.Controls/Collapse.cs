@@ -126,10 +126,10 @@ namespace Antd.Wpf.Controls
             ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             AliasToken t = snapshot.Tokens;
 
-            SetCurrentValue(BorderThicknessProperty, new Thickness(Bordered ? t.LineWidth : 0));
-            SetCurrentValue(BorderBrushProperty, snapshot.Brush("colorBorder"));
-            SetCurrentValue(BackgroundProperty, snapshot.Brush("colorBgContainer"));
-            SetCurrentValue(FontSizeProperty, t.FontSize);
+            ThemeSetter.SetIfDefault(this, BorderThicknessProperty, new Thickness(Bordered ? t.LineWidth : 0));
+            ThemeSetter.SetIfDefault(this, BorderBrushProperty, snapshot.Brush("colorBorder"));
+            ThemeSetter.SetIfDefault(this, BackgroundProperty, snapshot.Brush("colorBgContainer"));
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, t.FontSize);
         }
     }
 
@@ -272,9 +272,9 @@ namespace Antd.Wpf.Controls
             ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             AliasToken t = snapshot.Tokens;
 
-            SetCurrentValue(FontSizeProperty, t.FontSize);
-            SetCurrentValue(ForegroundProperty, snapshot.Brush("colorText"));
-            SetCurrentValue(PaddingProperty, new Thickness(0));
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, t.FontSize);
+            ThemeSetter.SetIfDefault(this, ForegroundProperty, snapshot.Brush("colorText"));
+            ThemeSetter.SetIfDefault(this, PaddingProperty, new Thickness(0));
         }
     }
 
@@ -369,11 +369,11 @@ namespace Antd.Wpf.Controls
             ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             AliasToken t = snapshot.Tokens;
 
-            SetCurrentValue(BorderThicknessProperty, new Thickness(Bordered ? t.LineWidth : 0));
-            SetCurrentValue(BorderBrushProperty, snapshot.Brush("colorBorderSecondary"));
-            SetCurrentValue(CornerRadiusProperty, new CornerRadius(t.BorderRadiusLG));
-            SetCurrentValue(BackgroundProperty, Bordered ? snapshot.Brush("colorBgContainer") : Brushes.Transparent);
-            SetCurrentValue(FontSizeProperty, t.FontSize);
+            ThemeSetter.SetIfDefault(this, BorderThicknessProperty, new Thickness(Bordered ? t.LineWidth : 0));
+            ThemeSetter.SetIfDefault(this, BorderBrushProperty, snapshot.Brush("colorBorderSecondary"));
+            ThemeSetter.SetIfDefault(this, CornerRadiusProperty, new CornerRadius(t.BorderRadiusLG));
+            ThemeSetter.SetIfDefault(this, BackgroundProperty, Bordered ? snapshot.Brush("colorBgContainer") : Brushes.Transparent);
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, t.FontSize);
         }
     }
 
@@ -416,9 +416,9 @@ namespace Antd.Wpf.Controls
             ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             AliasToken t = snapshot.Tokens;
 
-            SetCurrentValue(FontSizeProperty, t.FontSize);
-            SetCurrentValue(ForegroundProperty, snapshot.Brush("colorText"));
-            SetCurrentValue(PaddingProperty, new Thickness(t.Padding, t.PaddingSM, t.Padding, t.PaddingSM));
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, t.FontSize);
+            ThemeSetter.SetIfDefault(this, ForegroundProperty, snapshot.Brush("colorText"));
+            ThemeSetter.SetIfDefault(this, PaddingProperty, new Thickness(t.Padding, t.PaddingSM, t.Padding, t.PaddingSM));
         }
     }
 }

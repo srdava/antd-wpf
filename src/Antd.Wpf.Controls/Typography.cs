@@ -112,16 +112,16 @@ namespace Antd.Wpf.Controls
             }
             if (Disabled) colorKey = "colorTextDisabled";
 
-            SetCurrentValue(ForegroundProperty, snapshot.Brush(colorKey));
-            SetCurrentValue(FontSizeProperty, t.FontSize);
-            SetCurrentValue(FontWeightProperty, Strong ? FontWeights.SemiBold : FontWeights.Normal);
-            SetCurrentValue(FontStyleProperty, Italic ? FontStyles.Italic : FontStyles.Normal);
-            SetCurrentValue(FontFamilyProperty, Code ? snapshot.FontFamilyCode : snapshot.FontFamily);
-            SetCurrentValue(BackgroundProperty, Code ? snapshot.Brush("colorFillTertiary") : Brushes.Transparent);
-            SetCurrentValue(PaddingProperty, Code ? new Thickness(2, 0, 2, 0) : new Thickness(0));
+            ThemeSetter.SetIfDefault(this, ForegroundProperty, snapshot.Brush(colorKey));
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, t.FontSize);
+            ThemeSetter.SetIfDefault(this, FontWeightProperty, Strong ? FontWeights.SemiBold : FontWeights.Normal);
+            ThemeSetter.SetIfDefault(this, FontStyleProperty, Italic ? FontStyles.Italic : FontStyles.Normal);
+            ThemeSetter.SetIfDefault(this, FontFamilyProperty, Code ? snapshot.FontFamilyCode : snapshot.FontFamily);
+            ThemeSetter.SetIfDefault(this, BackgroundProperty, Code ? snapshot.Brush("colorFillTertiary") : Brushes.Transparent);
+            ThemeSetter.SetIfDefault(this, PaddingProperty, Code ? new Thickness(2, 0, 2, 0) : new Thickness(0));
 
             TextDecorationCollection decorations = Underline || Code ? System.Windows.TextDecorations.Underline : null;
-            SetCurrentValue(TextDecorationsProperty, decorations);
+            ThemeSetter.SetIfDefault(this, TextDecorationsProperty, decorations);
         }
     }
 
@@ -168,13 +168,13 @@ namespace Antd.Wpf.Controls
                 default: size = t.FontSizeHeading5; lineHeight = t.LineHeightHeading5; break;
             }
 
-            SetCurrentValue(ForegroundProperty, snapshot.Brush("colorTextHeading"));
-            SetCurrentValue(FontSizeProperty, size);
-            SetCurrentValue(LineHeightProperty, size * lineHeight);
-            SetCurrentValue(LineStackingStrategyProperty, LineStackingStrategy.BlockLineHeight);
-            SetCurrentValue(FontWeightProperty, FontWeights.SemiBold);
-            SetCurrentValue(FontFamilyProperty, snapshot.FontFamily);
-            SetCurrentValue(MarginProperty, new Thickness(0, 0, 0, level <= 2 ? t.SizeSM : t.SizeXS));
+            ThemeSetter.SetIfDefault(this, ForegroundProperty, snapshot.Brush("colorTextHeading"));
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, size);
+            ThemeSetter.SetIfDefault(this, LineHeightProperty, size * lineHeight);
+            ThemeSetter.SetIfDefault(this, LineStackingStrategyProperty, LineStackingStrategy.BlockLineHeight);
+            ThemeSetter.SetIfDefault(this, FontWeightProperty, FontWeights.SemiBold);
+            ThemeSetter.SetIfDefault(this, FontFamilyProperty, snapshot.FontFamily);
+            ThemeSetter.SetIfDefault(this, MarginProperty, new Thickness(0, 0, 0, level <= 2 ? t.SizeSM : t.SizeXS));
         }
     }
 
@@ -217,13 +217,13 @@ namespace Antd.Wpf.Controls
                 default: colorKey = "colorText"; break;
             }
 
-            SetCurrentValue(ForegroundProperty, snapshot.Brush(colorKey));
-            SetCurrentValue(FontSizeProperty, t.FontSize);
-            SetCurrentValue(LineHeightProperty, t.FontHeight);
-            SetCurrentValue(LineStackingStrategyProperty, LineStackingStrategy.BlockLineHeight);
-            SetCurrentValue(TextWrappingProperty, TextWrapping.Wrap);
-            SetCurrentValue(MarginProperty, new Thickness(0, 0, 0, t.Size));
-            SetCurrentValue(FontFamilyProperty, snapshot.FontFamily);
+            ThemeSetter.SetIfDefault(this, ForegroundProperty, snapshot.Brush(colorKey));
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, t.FontSize);
+            ThemeSetter.SetIfDefault(this, LineHeightProperty, t.FontHeight);
+            ThemeSetter.SetIfDefault(this, LineStackingStrategyProperty, LineStackingStrategy.BlockLineHeight);
+            ThemeSetter.SetIfDefault(this, TextWrappingProperty, TextWrapping.Wrap);
+            ThemeSetter.SetIfDefault(this, MarginProperty, new Thickness(0, 0, 0, t.Size));
+            ThemeSetter.SetIfDefault(this, FontFamilyProperty, snapshot.FontFamily);
         }
     }
 
@@ -280,11 +280,11 @@ namespace Antd.Wpf.Controls
             ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
 
             string key = Disabled ? "colorTextDisabled" : (IsMouseOver ? "colorLinkHover" : "colorLink");
-            SetCurrentValue(ForegroundProperty, snapshot.Brush(key));
-            SetCurrentValue(FontSizeProperty, snapshot.Tokens.FontSize);
-            SetCurrentValue(FontFamilyProperty, snapshot.FontFamily);
-            SetCurrentValue(CursorProperty, Disabled ? Cursors.Arrow : Cursors.Hand);
-            SetCurrentValue(TextDecorationsProperty, Underline || (IsMouseOver && !Disabled) ? System.Windows.TextDecorations.Underline : null);
+            ThemeSetter.SetIfDefault(this, ForegroundProperty, snapshot.Brush(key));
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, snapshot.Tokens.FontSize);
+            ThemeSetter.SetIfDefault(this, FontFamilyProperty, snapshot.FontFamily);
+            ThemeSetter.SetIfDefault(this, CursorProperty, Disabled ? Cursors.Arrow : Cursors.Hand);
+            ThemeSetter.SetIfDefault(this, TextDecorationsProperty, Underline || (IsMouseOver && !Disabled) ? System.Windows.TextDecorations.Underline : null);
         }
     }
 }

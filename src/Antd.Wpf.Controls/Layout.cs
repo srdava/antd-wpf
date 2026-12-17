@@ -54,7 +54,7 @@ namespace Antd.Wpf.Controls
 
         private void ApplyBackground()
         {
-            SetCurrentValue(BackgroundProperty, ThemeScope.ResolveSnapshot(this).Brush("colorBgLayout"));
+            ThemeSetter.SetIfDefault(this, BackgroundProperty, ThemeScope.ResolveSnapshot(this).Brush("colorBgLayout"));
         }
 
         protected override Size MeasureOverride(Size availableSize)
@@ -213,7 +213,7 @@ namespace Antd.Wpf.Controls
 
         private void ApplyTheme()
         {
-            SetCurrentValue(BackgroundProperty, ThemeScope.ResolveSnapshot(this).Brush("colorBgContainer"));
+            ThemeSetter.SetIfDefault(this, BackgroundProperty, ThemeScope.ResolveSnapshot(this).Brush("colorBgContainer"));
         }
     }
 
@@ -239,9 +239,9 @@ namespace Antd.Wpf.Controls
         private void ApplyTheme()
         {
             AliasToken t = ThemeScope.ResolveSnapshot(this).Tokens;
-            SetCurrentValue(MinHeightProperty, 64.0);
-            SetCurrentValue(PaddingProperty, new Thickness(t.PaddingLG, 0, t.PaddingLG, 0));
-            SetCurrentValue(BackgroundProperty, ThemeScope.ResolveSnapshot(this).Brush("colorBgContainer"));
+            ThemeSetter.SetIfDefault(this, MinHeightProperty, 64.0);
+            ThemeSetter.SetIfDefault(this, PaddingProperty, new Thickness(t.PaddingLG, 0, t.PaddingLG, 0));
+            ThemeSetter.SetIfDefault(this, BackgroundProperty, ThemeScope.ResolveSnapshot(this).Brush("colorBgContainer"));
         }
     }
 
@@ -267,8 +267,8 @@ namespace Antd.Wpf.Controls
         private void ApplyTheme()
         {
             AliasToken t = ThemeScope.ResolveSnapshot(this).Tokens;
-            SetCurrentValue(PaddingProperty, new Thickness(t.PaddingLG));
-            SetCurrentValue(BackgroundProperty, ThemeScope.ResolveSnapshot(this).Brush("colorBgLayout"));
+            ThemeSetter.SetIfDefault(this, PaddingProperty, new Thickness(t.PaddingLG));
+            ThemeSetter.SetIfDefault(this, BackgroundProperty, ThemeScope.ResolveSnapshot(this).Brush("colorBgLayout"));
         }
     }
 
@@ -293,7 +293,7 @@ namespace Antd.Wpf.Controls
 
         private void ApplyTheme()
         {
-            SetCurrentValue(PaddingProperty, new Thickness(ThemeScope.ResolveSnapshot(this).Tokens.PaddingLG));
+            ThemeSetter.SetIfDefault(this, PaddingProperty, new Thickness(ThemeScope.ResolveSnapshot(this).Tokens.PaddingLG));
         }
     }
 }

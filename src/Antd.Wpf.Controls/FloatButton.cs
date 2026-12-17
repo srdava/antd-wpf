@@ -133,12 +133,12 @@ namespace Antd.Wpf.Controls
             bool hover = IsMouseOver && IsEnabled;
             string backgroundKey = hover ? "colorPrimaryHover" : "colorPrimary";
 
-            SetCurrentValue(BackgroundProperty, snapshot.Brush(backgroundKey));
-            SetCurrentValue(ForegroundProperty, snapshot.Brush("colorTextLightSolid"));
-            SetCurrentValue(BorderBrushProperty, snapshot.Brush(backgroundKey));
-            SetCurrentValue(FontFamilyProperty, snapshot.FontFamily);
-            SetCurrentValue(FontSizeProperty, t.FontSize);
-            SetCurrentValue(CursorProperty, IsEnabled ? Cursors.Hand : Cursors.Arrow);
+            ThemeSetter.SetIfDefault(this, BackgroundProperty, snapshot.Brush(backgroundKey));
+            ThemeSetter.SetIfDefault(this, ForegroundProperty, snapshot.Brush("colorTextLightSolid"));
+            ThemeSetter.SetIfDefault(this, BorderBrushProperty, snapshot.Brush(backgroundKey));
+            ThemeSetter.SetIfDefault(this, FontFamilyProperty, snapshot.FontFamily);
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, t.FontSize);
+            ThemeSetter.SetIfDefault(this, CursorProperty, IsEnabled ? Cursors.Hand : Cursors.Arrow);
 
             bool hasDescription = !string.IsNullOrEmpty(Description);
             SetValue(ShowsDescriptionKey, hasDescription);
@@ -146,8 +146,8 @@ namespace Antd.Wpf.Controls
                 Shape == FloatButtonShape.Circle ? (hasDescription ? t.BorderRadiusLG : 24) : t.BorderRadiusLG));
 
             const double extent = 48;
-            SetCurrentValue(MinWidthProperty, hasDescription ? 64.0 : extent);
-            SetCurrentValue(MinHeightProperty, hasDescription ? 56.0 : extent);
+            ThemeSetter.SetIfDefault(this, MinWidthProperty, hasDescription ? 64.0 : extent);
+            ThemeSetter.SetIfDefault(this, MinHeightProperty, hasDescription ? 56.0 : extent);
 
             ApplyPlacement(t);
         }
@@ -158,27 +158,27 @@ namespace Antd.Wpf.Controls
             switch (Placement)
             {
                 case FloatButtonPlacement.TopLeft:
-                    SetCurrentValue(HorizontalAlignmentProperty, HorizontalAlignment.Left);
+                    ThemeSetter.SetIfDefault(this, HorizontalAlignmentProperty, HorizontalAlignment.Left);
                     SetCurrentValue(VerticalAlignmentProperty, VerticalAlignment.Top);
-                    SetCurrentValue(MarginProperty, new Thickness(gap, gap, 0, 0));
+                    ThemeSetter.SetIfDefault(this, MarginProperty, new Thickness(gap, gap, 0, 0));
                     break;
                 case FloatButtonPlacement.TopRight:
-                    SetCurrentValue(HorizontalAlignmentProperty, HorizontalAlignment.Right);
+                    ThemeSetter.SetIfDefault(this, HorizontalAlignmentProperty, HorizontalAlignment.Right);
                     SetCurrentValue(VerticalAlignmentProperty, VerticalAlignment.Top);
-                    SetCurrentValue(MarginProperty, new Thickness(0, gap, gap, 0));
+                    ThemeSetter.SetIfDefault(this, MarginProperty, new Thickness(0, gap, gap, 0));
                     break;
                 case FloatButtonPlacement.BottomLeft:
-                    SetCurrentValue(HorizontalAlignmentProperty, HorizontalAlignment.Left);
+                    ThemeSetter.SetIfDefault(this, HorizontalAlignmentProperty, HorizontalAlignment.Left);
                     SetCurrentValue(VerticalAlignmentProperty, VerticalAlignment.Bottom);
-                    SetCurrentValue(MarginProperty, new Thickness(gap, 0, 0, gap));
+                    ThemeSetter.SetIfDefault(this, MarginProperty, new Thickness(gap, 0, 0, gap));
                     break;
                 case FloatButtonPlacement.BottomRight:
-                    SetCurrentValue(HorizontalAlignmentProperty, HorizontalAlignment.Right);
+                    ThemeSetter.SetIfDefault(this, HorizontalAlignmentProperty, HorizontalAlignment.Right);
                     SetCurrentValue(VerticalAlignmentProperty, VerticalAlignment.Bottom);
-                    SetCurrentValue(MarginProperty, new Thickness(0, 0, gap, gap));
+                    ThemeSetter.SetIfDefault(this, MarginProperty, new Thickness(0, 0, gap, gap));
                     break;
                 default:
-                    SetCurrentValue(MarginProperty, new Thickness(0));
+                    ThemeSetter.SetIfDefault(this, MarginProperty, new Thickness(0));
                     break;
             }
         }

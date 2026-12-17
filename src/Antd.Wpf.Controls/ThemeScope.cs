@@ -103,7 +103,9 @@ namespace Antd.Wpf.Controls
             // One token pass feeds both channels: the C# snapshot and the XAML dictionary.
             ThemeSnapshot snapshot = ThemeManager.CreateSnapshot(config);
             SetValue(SnapshotProperty, snapshot);
-            Resources = ThemeManager.BuildResources(snapshot);
+            var scopedResources = new ResourceDictionary();
+            scopedResources.MergedDictionaries.Add(ThemeManager.BuildResources(snapshot));
+            Resources = scopedResources;
         }
 
         private static ThemeScopeMode Resolve(ThemeScopeMode mode)

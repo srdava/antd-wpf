@@ -71,7 +71,7 @@ namespace Antd.Wpf.Controls
             SetValue(TrackCornerRadiusKey, new CornerRadius(snapshot.Tokens.BorderRadius));
             SetValue(ItemCornerRadiusKey, new CornerRadius(snapshot.Tokens.BorderRadiusSM));
             SetValue(ItemFontSizeKey, snapshot.Tokens.FontSize);
-            SetCurrentValue(HorizontalAlignmentProperty,
+            ThemeSetter.SetIfDefault(this, HorizontalAlignmentProperty,
                 Block ? HorizontalAlignment.Stretch : HorizontalAlignment.Left);
         }
     }

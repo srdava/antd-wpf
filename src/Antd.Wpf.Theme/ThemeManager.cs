@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Globalization;
+using System.Text;
 using System.Windows;
-using System.Windows.Media;
 using Antd.Wpf.Tokens;
 
 namespace Antd.Wpf.Theme
@@ -19,8 +20,15 @@ namespace Antd.Wpf.Theme
     public sealed class ThemeManager : INotifyPropertyChanged
     {
         public const string ResourcePrefix = "Antd.";
+        private const int MaxCachedThemes = 16;
 
+        private static readonly object SnapshotCacheLock = new object();
+        private static readonly Dictionary<string, ThemeSnapshot> SnapshotCache =
+            new Dictionary<string, ThemeSnapshot>(StringComparer.Ordinal);
         private static readonly ThemeManager Instance = new ThemeManager();
+
+        [ThreadStatic]
+        private static Dictionary<ThemeSnapshot, ResourceDictionary> _resourceCache;
 
         private readonly List<Attachment> _attachments = new List<Attachment>();
         private ThemeConfig _config;
@@ -30,7 +38,7 @@ namespace Antd.Wpf.Theme
         private ThemeManager()
         {
             _config = ThemeConfig.CreateDefault();
-            _snapshot = new ThemeSnapshot(TokenBuilder.Build(_config.Seed, _config.Algorithm), _config.Algorithm);
+            _snapshot = CreateSnapshot(_config);
             _resources = BuildResources(_snapshot);
         }
 
@@ -66,8 +74,7 @@ namespace Antd.Wpf.Theme
             if (config == null) throw new ArgumentNullException("config");
 
             _config = config;
-            ThemeSnapshot next = new ThemeSnapshot(
-                TokenBuilder.Build(config.Seed, config.Algorithm), config.Algorithm);
+            ThemeSnapshot next = CreateSnapshot(config);
 
             _snapshot = next;
             _resources = BuildResources(next);
@@ -152,14 +159,29 @@ namespace Antd.Wpf.Theme
         // ---------------------------------------------------------------- resources
 
         /// <summary>
-        /// Builds the token dictionary for a config without touching the global theme. Used by
-        /// subtree scopes (a dark panel inside a light window) and by the system-theme follower.
+        /// Returns an immutable <see cref="ThemeSnapshot"/> for <paramref name="config"/>, reusing
+        /// a bounded cache so multiple <c>ThemeScope</c> panels and repeated Light/Dark toggles do
+        /// not recompute all 536 tokens.
         /// </summary>
         public static ThemeSnapshot CreateSnapshot(ThemeConfig config)
         {
             if (config == null) throw new ArgumentNullException("config");
 
-            return new ThemeSnapshot(TokenBuilder.Build(config.Seed, config.Algorithm), config.Algorithm);
+            string key = Fingerprint(config);
+            lock (SnapshotCacheLock)
+            {
+                ThemeSnapshot cached;
+                if (SnapshotCache.TryGetValue(key, out cached)) return cached;
+            }
+
+            var built = new ThemeSnapshot(TokenBuilder.Build(config.Seed, config.Algorithm), config.Algorithm);
+
+            lock (SnapshotCacheLock)
+            {
+                if (SnapshotCache.Count >= MaxCachedThemes) SnapshotCache.Clear();
+                SnapshotCache[key] = built;
+            }
+            return built;
         }
 
         public static ResourceDictionary ResourcesFor(ThemeConfig config)
@@ -169,6 +191,13 @@ namespace Antd.Wpf.Theme
 
         public static ResourceDictionary BuildResources(ThemeSnapshot snapshot)
         {
+            if (snapshot == null) throw new ArgumentNullException("snapshot");
+
+            if (_resourceCache == null) _resourceCache = new Dictionary<ThemeSnapshot, ResourceDictionary>();
+
+            ResourceDictionary cached;
+            if (_resourceCache.TryGetValue(snapshot, out cached)) return cached;
+
             var dictionary = new ResourceDictionary();
             AliasToken tokens = snapshot.Tokens;
 
@@ -189,7 +218,39 @@ namespace Antd.Wpf.Theme
             dictionary[ResourcePrefix + "FontFamily"] = snapshot.FontFamily;
             dictionary[ResourcePrefix + "FontFamilyCode"] = snapshot.FontFamilyCode;
             dictionary[ResourcePrefix + "IsDark"] = snapshot.IsDark;
+
+            if (_resourceCache.Count >= MaxCachedThemes) _resourceCache.Clear();
+            _resourceCache[snapshot] = dictionary;
             return dictionary;
+        }
+
+        private static string Fingerprint(ThemeConfig config)
+        {
+            SeedToken s = config.Seed ?? new SeedToken();
+            var ic = CultureInfo.InvariantCulture;
+            var sb = new StringBuilder(256);
+            sb.Append((int)config.Algorithm).Append('|')
+              .Append(s.Blue).Append('|').Append(s.Purple).Append('|').Append(s.Cyan).Append('|')
+              .Append(s.Green).Append('|').Append(s.Magenta).Append('|').Append(s.Pink).Append('|')
+              .Append(s.Red).Append('|').Append(s.Orange).Append('|').Append(s.Yellow).Append('|')
+              .Append(s.Volcano).Append('|').Append(s.Geekblue).Append('|').Append(s.Gold).Append('|')
+              .Append(s.Lime).Append('|')
+              .Append(s.ColorPrimary).Append('|').Append(s.ColorSuccess).Append('|')
+              .Append(s.ColorWarning).Append('|').Append(s.ColorError).Append('|').Append(s.ColorInfo).Append('|')
+              .Append(s.ColorLink).Append('|').Append(s.ColorTextBase).Append('|').Append(s.ColorBgBase).Append('|')
+              .Append(s.FontFamily).Append('|').Append(s.FontFamilyCode).Append('|')
+              .Append(s.FontSize.ToString("R", ic)).Append('|')
+              .Append(s.LineWidth.ToString("R", ic)).Append('|').Append(s.LineType).Append('|')
+              .Append(s.MotionUnit.ToString("R", ic)).Append('|').Append(s.MotionBase.ToString("R", ic)).Append('|')
+              .Append(s.Motion).Append('|')
+              .Append(s.BorderRadius.ToString("R", ic)).Append('|')
+              .Append(s.SizeUnit.ToString("R", ic)).Append('|').Append(s.SizeStep.ToString("R", ic)).Append('|')
+              .Append(s.SizePopupArrow.ToString("R", ic)).Append('|')
+              .Append(s.ControlHeight.ToString("R", ic)).Append('|')
+              .Append(s.ZIndexBase.ToString("R", ic)).Append('|').Append(s.ZIndexPopupBase.ToString("R", ic)).Append('|')
+              .Append(s.OpacityImage.ToString("R", ic)).Append('|')
+              .Append(s.Wireframe).Append('|').Append(s.FocusOutline);
+            return sb.ToString();
         }
 
         private void OnPropertyChanged(string propertyName)

@@ -521,7 +521,7 @@ namespace Antd.Wpf.Controls
         {
             ThemeSnapshot snapshot = ThemeScope.ResolveSnapshot(this);
             AliasToken t = snapshot.Tokens;
-            SetCurrentValue(FontSizeProperty, t.FontSize);
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, t.FontSize);
         }
     }
 }

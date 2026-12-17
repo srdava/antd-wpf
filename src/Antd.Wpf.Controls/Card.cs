@@ -96,12 +96,12 @@ namespace Antd.Wpf.Controls
             bool showHeader = Title != null || Extra != null;
             SetValue(HasHeaderKey, showHeader);
 
-            SetCurrentValue(BorderThicknessProperty, new Thickness(Bordered ? t.LineWidth : 0));
-            SetCurrentValue(BorderBrushProperty, snapshot.Brush("colorBorderSecondary"));
-            SetCurrentValue(CornerRadiusProperty, new CornerRadius(t.BorderRadiusLG));
-            SetCurrentValue(BackgroundProperty, snapshot.Brush("colorBgContainer"));
-            SetCurrentValue(FontSizeProperty, t.FontSize);
-            SetCurrentValue(PaddingProperty, new Thickness(0));
+            ThemeSetter.SetIfDefault(this, BorderThicknessProperty, new Thickness(Bordered ? t.LineWidth : 0));
+            ThemeSetter.SetIfDefault(this, BorderBrushProperty, snapshot.Brush("colorBorderSecondary"));
+            ThemeSetter.SetIfDefault(this, CornerRadiusProperty, new CornerRadius(t.BorderRadiusLG));
+            ThemeSetter.SetIfDefault(this, BackgroundProperty, snapshot.Brush("colorBgContainer"));
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, t.FontSize);
+            ThemeSetter.SetIfDefault(this, PaddingProperty, new Thickness(0));
         }
     }
 }

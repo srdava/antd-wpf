@@ -138,8 +138,8 @@ namespace Antd.Wpf.Controls
             double fontSize = PlainText ? snapshot.Tokens.FontSize : snapshot.Tokens.FontSizeLG;
 
             SetValue(TextFontWeightKey, weight);
-            SetCurrentValue(FontWeightProperty, weight);
-            SetCurrentValue(FontSizeProperty, fontSize);
+            ThemeSetter.SetIfDefault(this, FontWeightProperty, weight);
+            ThemeSetter.SetIfDefault(this, FontSizeProperty, fontSize);
             SetValue(TextLineHeightKey, snapshot.Tokens.FontHeight * (fontSize / snapshot.Tokens.FontSize));
         }
     }
