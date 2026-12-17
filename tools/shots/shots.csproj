@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Antd.Wpf.Controls\Antd.Wpf.Controls.csproj" />
+    <ProjectReference Include="..\..\demo\Antd.Wpf.Gallery\Antd.Wpf.Gallery.csproj" />
   </ItemGroup>
 
 </Project>

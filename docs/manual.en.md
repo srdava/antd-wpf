@@ -68,113 +68,114 @@ Reference tokens in XAML (`{DynamicResource Antd.colorPrimary}`); `StaticResourc
 
 **General**
 
-| Component | Purpose |
-|---|---|
-| `Button` | Five variants (default/primary/dashed/text/link) with danger, icon and loading states. |
-| `Icon` | Drawn as Geometry and tinted by Foreground; 847 glyphs via AntdIcons.ByName. |
-| `Text` | Body copy with secondary/success/warning/danger tones. |
-| `Title` | Heading levels 1-5. |
-| `Paragraph` | Multi-line body copy with ellipsis and copy support. |
-| `Link` | Text link with underline and hover states. |
-| `Divider` | Horizontal or vertical rule, optionally with a caption. |
-| `Space` | Even gaps between children without a trailing edge. |
-| `Flex` | One-dimensional layout with alignment, wrapping and gaps. |
-| `Watermark` | Tilted text or image watermark over the content. |
-| `BorderBeam` | Highlight travelling along a card border. |
+| Component | Tier | Purpose |
+|---|---|---|
+| `Button` | Tier 1 · Production | Five variants (default/primary/dashed/text/link) with danger, icon and loading states. |
+| `Icon` | Tier 2 · Standard | Drawn as Geometry and tinted by Foreground; 847 glyphs via AntdIcons.ByName. |
+| `Text` | Tier 2 · Standard | Body copy with secondary/success/warning/danger tones. |
+| `Title` | Tier 2 · Standard | Heading levels 1-5. |
+| `Paragraph` | Tier 2 · Standard | Multi-line body copy with ellipsis and copy support. |
+| `Link` | Tier 2 · Standard | Text link with underline and hover states. |
+| `Divider` | Tier 2 · Standard | Horizontal or vertical rule, optionally with a caption. |
+| `Space` | Tier 2 · Standard | Even gaps between children without a trailing edge. |
+| `Flex` | Tier 2 · Standard | One-dimensional layout with alignment, wrapping and gaps. |
+| `Watermark` | Tier 3 · Experimental | Tilted text or image watermark over the content. |
+| `BorderBeam` | Tier 3 · Experimental | Highlight travelling along a card border. |
 
 **Data Entry**
 
-| Component | Purpose |
-|---|---|
-| `Input` | Single-line input with a clear button and three sizes. |
-| `AutoComplete` | Suggests entries while typing; arrow keys pick. |
-| `Cascader` | Cascading picker, one column per level. |
-| `Checkbox` | Checkbox with an indeterminate state and disabled support. |
-| `ColorPicker` | Preset swatches plus a hue strip in a popup. |
-| `DatePicker` | Single date, or a two-month range with DisabledDate rules. |
-| `Form` | Label layout, required rules and error text; horizontal mode and label width. |
-| `InputNumber` | Stepper input that clamps even when the value is set from code. |
-| `Mentions` | Mention suggestions triggered by @. |
-| `Radio` | Mutually exclusive choice inside a group. |
-| `Rate` | Star rating with half stars; arrow keys adjust. |
-| `Select` | Single or multiple selection with tag folding, local/remote search and virtualisation. |
-| `Slider` | Continuous or stepped value picker. |
-| `Switch` | Immediate two-state toggle. |
-| `TimePicker` | Hour / minute / second panel. |
-| `Transfer` | Move items between two lists. |
-| `TreeSelect` | Tree picker inside a dropdown. |
-| `Upload` | Collects files by drop or pick with a queue, progress and cancel; transport comes from the host. |
-| `Segmented` | Compact multi-option switch. |
+| Component | Tier | Purpose |
+|---|---|---|
+| `Input` | Tier 1 · Production | Single-line input with clear button, prefix/suffix, before/after addons, character count (ShowCount) and three sizes. |
+| `PasswordInput` | Tier 1 · Production | Password field with two-way Password binding, visibility toggle button, clear button, prefix, MaxLength and validation status. |
+| `AutoComplete` | Tier 2 · Standard | Suggests entries while typing; arrow keys pick. |
+| `Cascader` | Tier 2 · Standard | Cascading picker, one column per level. |
+| `Checkbox` | Tier 1 · Production | Checkbox with an indeterminate state and disabled support. |
+| `ColorPicker` | Tier 3 · Experimental | Preset swatches plus a hue strip in a popup. |
+| `DatePicker` | Tier 1 · Production | Single date, or a two-month range with DisabledDate rules. |
+| `Form` | Tier 1 · Production | Label layout, required rules and error text; horizontal mode and label width. |
+| `InputNumber` | Tier 1 · Production | Stepper input that clamps even when the value is set from code. |
+| `Mentions` | Tier 3 · Experimental | Mention suggestions triggered by @. |
+| `Radio` | Tier 1 · Production | Mutually exclusive choice inside a group. |
+| `Rate` | Tier 2 · Standard | Star rating with half stars; arrow keys adjust. |
+| `Select` | Tier 1 · Production | Single or multiple selection with tag folding, local/remote search and virtualisation. |
+| `Slider` | Tier 2 · Standard | Continuous or stepped value picker. |
+| `Switch` | Tier 1 · Production | Immediate two-state toggle. |
+| `TimePicker` | Tier 1 · Production | Hour / minute / second panel. |
+| `Transfer` | Tier 2 · Standard | Move items between two lists. |
+| `TreeSelect` | Tier 2 · Standard | Tree picker inside a dropdown. |
+| `Upload` | Tier 2 · Standard | Collects files by drop or pick with a queue, progress and cancel; transport comes from the host. |
+| `Segmented` | Tier 2 · Standard | Compact multi-option switch. |
 
 **Layout**
 
-| Component | Purpose |
-|---|---|
-| `Layout` | Page shell used with Sider / Header / Footer / Content. |
-| `Sider` | Collapsible side bar that keeps an icon rail when collapsed. |
-| `Header` | Top bar with token-driven height and padding. |
-| `Footer` | Bottom bar. |
-| `Content` | Main content area with token padding. |
-| `Row` | 24-column grid row, used with Col. |
-| `Col` | Grid column with span and offset. |
-| `Masonry` | Multi-column layout that fills the shortest column. |
-| `Splitter` | Draggable divider between two panes. |
-| `Affix` | Pins content to the top after a scroll threshold. |
+| Component | Tier | Purpose |
+|---|---|---|
+| `Layout` | Tier 2 · Standard | Page shell used with Sider / Header / Footer / Content. |
+| `Sider` | Tier 2 · Standard | Collapsible side bar that keeps an icon rail when collapsed. |
+| `Header` | Tier 2 · Standard | Top bar with token-driven height and padding. |
+| `Footer` | Tier 2 · Standard | Bottom bar. |
+| `Content` | Tier 2 · Standard | Main content area with token padding. |
+| `Row` | Tier 2 · Standard | 24-column grid row, used with Col. |
+| `Col` | Tier 2 · Standard | Grid column with span and offset. |
+| `Masonry` | Tier 3 · Experimental | Multi-column layout that fills the shortest column. |
+| `Splitter` | Tier 3 · Experimental | Draggable divider between two panes. |
+| `Affix` | Tier 3 · Experimental | Pins content to the top after a scroll threshold. |
 
 **Navigation**
 
-| Component | Purpose |
-|---|---|
-| `Anchor` | In-page navigation that highlights the current section. |
-| `Breadcrumb` | Hierarchy trail with automatic separators. |
-| `Dropdown` | Click or hover trigger whose rows reuse MenuNode data. |
-| `Menu` | Vertical or horizontal menu with nesting and selection; arrow keys work. |
-| `Pagination` | Page numbers with prev/next and an ellipsis for long ranges. |
-| `Steps` | Process progress with a current step and status colours. |
-| `Tabs` | Horizontal tab strip, line or centred style. |
-| `Tree` | Hierarchical display and selection, keyboard navigable. |
+| Component | Tier | Purpose |
+|---|---|---|
+| `Anchor` | Tier 3 · Experimental | In-page navigation that highlights the current section. |
+| `Breadcrumb` | Tier 2 · Standard | Hierarchy trail with automatic separators. |
+| `Dropdown` | Tier 1 · Production | Click or hover trigger whose rows reuse MenuNode data. |
+| `Menu` | Tier 1 · Production | Vertical or horizontal menu with nesting and selection; arrow keys work. |
+| `Pagination` | Tier 1 · Production | Page numbers with prev/next and an ellipsis for long ranges. |
+| `Steps` | Tier 2 · Standard | Process progress with a current step and status colours. |
+| `Tabs` | Tier 1 · Production | Horizontal tab strip, line or centred style. |
+| `Tree` | Tier 1 · Production | Hierarchical display and selection, keyboard navigable. |
 
 **Data Display**
 
-| Component | Purpose |
-|---|---|
-| `Avatar` | Image, icon or text avatar, groupable. |
-| `Badge` | Dot or numeric badge, standalone too. |
-| `Calendar` | Month grid with keyboard navigation and DisabledDate. |
-| `Card` | Content container with title, extra slot and actions. |
-| `Carousel` | Sliding carousel; autoplay stops under reduced motion. |
-| `Collapse` | Accordion; the header is focusable and toggles with Space or Enter. |
-| `Descriptions` | Key/value pairs in one or more columns. |
-| `Empty` | Placeholder illustration with a caption. |
-| `Image` | Image with a preview overlay. |
-| `List` | Vertical rows with title, description and actions. |
-| `QRCode` | Byte-mode QR symbol with adjustable colour and error correction. |
-| `Statistic` | Large numeric value with prefix and suffix. |
-| `Table` | DataGrid-derived grid: sorting, frozen columns, expandable rows and tree rows. |
-| `Tag` | Status tag, optionally closable. |
-| `Timeline` | Vertical event nodes. |
-| `Tooltip` | Short hint on hover or focus, with a shadow. |
-| `Tour` | Step-by-step spotlight walkthrough. |
+| Component | Tier | Purpose |
+|---|---|---|
+| `Avatar` | Tier 2 · Standard | Image, icon or text avatar, groupable. |
+| `Badge` | Tier 2 · Standard | Dot or numeric badge, standalone too. |
+| `Calendar` | Tier 3 · Experimental | Month grid with keyboard navigation and DisabledDate. |
+| `Card` | Tier 1 · Production | Content container with title, extra slot and actions. |
+| `Carousel` | Tier 3 · Experimental | Sliding carousel; autoplay stops under reduced motion. |
+| `Collapse` | Tier 2 · Standard | Accordion; the header is focusable and toggles with Space or Enter. |
+| `Descriptions` | Tier 2 · Standard | Key/value pairs in one or more columns. |
+| `Empty` | Tier 2 · Standard | Placeholder illustration with a caption. |
+| `Image` | Tier 3 · Experimental | Image with a preview overlay. |
+| `List` | Tier 2 · Standard | Vertical rows with title, description and actions. |
+| `QRCode` | Tier 3 · Experimental | Byte-mode QR symbol with adjustable colour and error correction. |
+| `Statistic` | Tier 2 · Standard | Large numeric value with prefix and suffix. |
+| `Table` | Tier 1 · Production | DataGrid-derived grid: sorting, frozen columns, expandable rows and tree rows. |
+| `Tag` | Tier 1 · Production | Status tag, optionally closable. |
+| `Timeline` | Tier 2 · Standard | Vertical event nodes. |
+| `Tooltip` | Tier 2 · Standard | Short hint on hover or focus, with a shadow. |
+| `Tour` | Tier 3 · Experimental | Step-by-step spotlight walkthrough. |
 
 **Feedback**
 
-| Component | Purpose |
-|---|---|
-| `Alert` | Four semantic types with title, description and close. |
-| `Drawer` | Slides in from any edge with direction-aware motion. |
-| `Modal` | Mask plus card with focus trap, Esc, exit motion and imperative Modal.Confirm. |
-| `Popconfirm` | Inline confirmation bubble with a shadow. |
-| `Popover` | Rich content panel on hover or click. |
-| `Progress` | Linear and circular progress. |
-| `Result` | Full-page outcome screen with five states. |
-| `Skeleton` | Loading placeholder with avatar and paragraph shapes. |
-| `Spin` | Spinner that can wrap its content. |
+| Component | Tier | Purpose |
+|---|---|---|
+| `Alert` | Tier 1 · Production | Four semantic types with title, description and close. |
+| `Drawer` | Tier 1 · Production | Slides in from any edge with direction-aware motion. |
+| `Modal` | Tier 1 · Production | Mask plus card with focus trap, Esc, exit motion and imperative Modal.Confirm. |
+| `Popconfirm` | Tier 1 · Production | Inline confirmation bubble with a shadow. |
+| `Popover` | Tier 2 · Standard | Rich content panel on hover or click. |
+| `Progress` | Tier 2 · Standard | Linear and circular progress. |
+| `Result` | Tier 2 · Standard | Full-page outcome screen with five states. |
+| `Skeleton` | Tier 2 · Standard | Loading placeholder with avatar and paragraph shapes. |
+| `Spin` | Tier 1 · Production | Spinner that can wrap its content. |
 
 ## Component reference
 
 ### Button `Button`
 
-Five variants (default/primary/dashed/text/link) with danger, icon and loading states.
+**Tier 1 · Production** — Five variants (default/primary/dashed/text/link) with danger, icon and loading states.
 
 ```xml
 <antd:Button Content="OK" Variant="Primary" Click="OnOk" />
@@ -200,7 +201,7 @@ Five variants (default/primary/dashed/text/link) with danger, icon and loading s
 
 ### Icon `Icon`
 
-Drawn as Geometry and tinted by Foreground; 847 glyphs via AntdIcons.ByName.
+**Tier 2 · Standard** — Drawn as Geometry and tinted by Foreground; 847 glyphs via AntdIcons.ByName.
 
 ```xml
 <antd:Icon />
@@ -214,22 +215,30 @@ Drawn as Geometry and tinted by Foreground; 847 glyphs via AntdIcons.ByName.
 
 ### Input `Input`
 
-Single-line input with a clear button and three sizes.
+**Tier 1 · Production** — Single-line input with clear button, prefix/suffix, before/after addons, character count (ShowCount) and three sizes.
 
 ```xml
-<antd:Input Width="240" Placeholder="Type here" AllowClear="True"
+<antd:Input Width="240" Placeholder="Type here" AllowClear="True" MaxLength="20" ShowCount="True"
            Text="{Binding Name, Mode=TwoWay}" />
 
-<!-- prefix / suffix / clear -->
-<antd:Input Prefix="https://" Suffix=".com" AllowClear="True" />
+<!-- addons -->
+<antd:Input AddonBefore="https://" AddonAfter=".com" AllowClear="True" />
 ```
 
 | Property | Type | Default |
 |---|---|---|
+| `AddonAfter` | Object | null |
+| `AddonAfterCornerRadius` | CornerRadius | CornerRadius |
+| `AddonBefore` | Object | null |
+| `AddonBeforeCornerRadius` | CornerRadius | CornerRadius |
 | `AllowClear` | Boolean | false |
 | `CanClear` | Boolean | false |
 | `ContentHeight` | Double | 22 |
 | `CornerRadius` | CornerRadius | CornerRadius |
+| `CountText` | String | "0" |
+| `FieldCornerRadius` | CornerRadius | CornerRadius |
+| `HasAddonAfter` | Boolean | false |
+| `HasAddonBefore` | Boolean | false |
 | `HasPrefix` | Boolean | false |
 | `HasSuffix` | Boolean | false |
 | `HostHeight` | Double | 30 |
@@ -238,14 +247,47 @@ Single-line input with a clear button and three sizes.
 | `Placeholder` | String | "" |
 | `PlaceholderBrush` | Brush | theme token |
 | `Prefix` | Object | null |
+| `ShowCount` | Boolean | false |
 | `ShowPlaceholder` | Boolean | false |
 | `Size` | AntdSize | AntdSize |
 | `Status` | AntdStatus | AntdStatus |
 | `Suffix` | Object | null |
 
+### PasswordInput `PasswordInput`
+
+**Tier 1 · Production** — Password field with two-way Password binding, visibility toggle button, clear button, prefix, MaxLength and validation status.
+
+```xml
+<antd:PasswordInput Width="240" Placeholder="Password" AllowClear="True"
+                   Password="{Binding Secret, Mode=TwoWay}" />
+```
+
+| Property | Type | Default |
+|---|---|---|
+| `AllowClear` | Boolean | false |
+| `CanClear` | Boolean | false |
+| `CornerRadius` | CornerRadius | CornerRadius |
+| `HasPrefix` | Boolean | false |
+| `HostHeight` | Double | 30 |
+| `IconBrush` | Brush | theme token |
+| `IsFocusedState` | Boolean | false |
+| `IsPasswordVisible` | Boolean | false |
+| `MaxLength` | Int32 | 0 |
+| `Password` | String | "" |
+| `PasswordChar` | Char | Char |
+| `Placeholder` | String | null |
+| `PlaceholderBrush` | Brush | theme token |
+| `Prefix` | Object | null |
+| `ShowPlaceholder` | Boolean | false |
+| `Size` | AntdSize | AntdSize |
+| `Status` | AntdStatus | AntdStatus |
+| `VisibilityToggle` | Boolean | true |
+
+Events: `PasswordChanged`
+
 ### Text `Text`
 
-Body copy with secondary/success/warning/danger tones.
+**Tier 2 · Standard** — Body copy with secondary/success/warning/danger tones.
 
 ```xml
 <antd:Text />
@@ -262,7 +304,7 @@ Body copy with secondary/success/warning/danger tones.
 
 ### Title `Title`
 
-Heading levels 1-5.
+**Tier 2 · Standard** — Heading levels 1-5.
 
 ```xml
 <antd:Title />
@@ -274,7 +316,7 @@ Heading levels 1-5.
 
 ### Paragraph `Paragraph`
 
-Multi-line body copy with ellipsis and copy support.
+**Tier 2 · Standard** — Multi-line body copy with ellipsis and copy support.
 
 ```xml
 <antd:Paragraph />
@@ -286,7 +328,7 @@ Multi-line body copy with ellipsis and copy support.
 
 ### Link `Link`
 
-Text link with underline and hover states.
+**Tier 2 · Standard** — Text link with underline and hover states.
 
 ```xml
 <antd:Link />
@@ -299,7 +341,7 @@ Text link with underline and hover states.
 
 ### Divider `Divider`
 
-Horizontal or vertical rule, optionally with a caption.
+**Tier 2 · Standard** — Horizontal or vertical rule, optionally with a caption.
 
 ```xml
 <antd:Divider />
@@ -318,7 +360,7 @@ Horizontal or vertical rule, optionally with a caption.
 
 ### Space `Space`
 
-Even gaps between children without a trailing edge.
+**Tier 2 · Standard** — Even gaps between children without a trailing edge.
 
 ```xml
 <antd:Space />
@@ -332,7 +374,7 @@ Even gaps between children without a trailing edge.
 
 ### Flex `Flex`
 
-One-dimensional layout with alignment, wrapping and gaps.
+**Tier 2 · Standard** — One-dimensional layout with alignment, wrapping and gaps.
 
 ```xml
 <antd:Flex />
@@ -348,7 +390,7 @@ One-dimensional layout with alignment, wrapping and gaps.
 
 ### Watermark `Watermark`
 
-Tilted text or image watermark over the content.
+**Tier 3 · Experimental** — Tilted text or image watermark over the content.
 
 ```xml
 <antd:Watermark />
@@ -364,7 +406,7 @@ Tilted text or image watermark over the content.
 
 ### Border beam `BorderBeam`
 
-Highlight travelling along a card border.
+**Tier 3 · Experimental** — Highlight travelling along a card border.
 
 ```xml
 <antd:BorderBeam />
@@ -380,7 +422,7 @@ Highlight travelling along a card border.
 
 ### Layout `Layout`
 
-Page shell used with Sider / Header / Footer / Content.
+**Tier 2 · Standard** — Page shell used with Sider / Header / Footer / Content.
 
 ```xml
 <antd:Layout />
@@ -392,7 +434,7 @@ Page shell used with Sider / Header / Footer / Content.
 
 ### Sider `Sider`
 
-Collapsible side bar that keeps an icon rail when collapsed.
+**Tier 2 · Standard** — Collapsible side bar that keeps an icon rail when collapsed.
 
 ```xml
 <antd:Sider />
@@ -406,7 +448,7 @@ Collapsible side bar that keeps an icon rail when collapsed.
 
 ### Header `Header`
 
-Top bar with token-driven height and padding.
+**Tier 2 · Standard** — Top bar with token-driven height and padding.
 
 ```xml
 <antd:Header />
@@ -414,7 +456,7 @@ Top bar with token-driven height and padding.
 
 ### Footer `Footer`
 
-Bottom bar.
+**Tier 2 · Standard** — Bottom bar.
 
 ```xml
 <antd:Footer />
@@ -422,7 +464,7 @@ Bottom bar.
 
 ### Content `Content`
 
-Main content area with token padding.
+**Tier 2 · Standard** — Main content area with token padding.
 
 ```xml
 <antd:Content />
@@ -430,7 +472,7 @@ Main content area with token padding.
 
 ### Row `Row`
 
-24-column grid row, used with Col.
+**Tier 2 · Standard** — 24-column grid row, used with Col.
 
 ```xml
 <antd:Row />
@@ -445,7 +487,7 @@ Main content area with token padding.
 
 ### Col `Col`
 
-Grid column with span and offset.
+**Tier 2 · Standard** — Grid column with span and offset.
 
 ```xml
 <antd:Col />
@@ -464,7 +506,7 @@ Grid column with span and offset.
 
 ### Masonry `Masonry`
 
-Multi-column layout that fills the shortest column.
+**Tier 3 · Experimental** — Multi-column layout that fills the shortest column.
 
 ```xml
 <antd:Masonry />
@@ -477,7 +519,7 @@ Multi-column layout that fills the shortest column.
 
 ### Splitter `Splitter`
 
-Draggable divider between two panes.
+**Tier 3 · Experimental** — Draggable divider between two panes.
 
 ```xml
 <antd:Splitter />
@@ -490,7 +532,7 @@ Draggable divider between two panes.
 
 ### Affix `Affix`
 
-Pins content to the top after a scroll threshold.
+**Tier 3 · Experimental** — Pins content to the top after a scroll threshold.
 
 ```xml
 <antd:Affix />
@@ -503,7 +545,7 @@ Pins content to the top after a scroll threshold.
 
 ### Anchor `Anchor`
 
-In-page navigation that highlights the current section.
+**Tier 3 · Experimental** — In-page navigation that highlights the current section.
 
 ```xml
 <antd:Anchor />
@@ -516,7 +558,7 @@ In-page navigation that highlights the current section.
 
 ### Breadcrumb `Breadcrumb`
 
-Hierarchy trail with automatic separators.
+**Tier 2 · Standard** — Hierarchy trail with automatic separators.
 
 ```xml
 <antd:Breadcrumb />
@@ -528,7 +570,7 @@ Hierarchy trail with automatic separators.
 
 ### Dropdown `Dropdown`
 
-Click or hover trigger whose rows reuse MenuNode data.
+**Tier 1 · Production** — Click or hover trigger whose rows reuse MenuNode data.
 
 ```xml
 <antd:Dropdown />
@@ -543,7 +585,7 @@ Events: `ItemInvoked`
 
 ### Menu `Menu`
 
-Vertical or horizontal menu with nesting and selection; arrow keys work.
+**Tier 1 · Production** — Vertical or horizontal menu with nesting and selection; arrow keys work.
 
 ```xml
 <antd:Menu SelectedIndex="{Binding MenuIndex, Mode=TwoWay}">
@@ -564,7 +606,7 @@ Events: `ItemSelected`
 
 ### Pagination `Pagination`
 
-Page numbers with prev/next and an ellipsis for long ranges.
+**Tier 1 · Production** — Page numbers with prev/next and an ellipsis for long ranges.
 
 ```xml
 <antd:Pagination Total="{Binding Total}" PageSize="10"
@@ -583,7 +625,7 @@ Events: `PageChanged`
 
 ### Steps `Steps`
 
-Process progress with a current step and status colours.
+**Tier 2 · Standard** — Process progress with a current step and status colours.
 
 ```xml
 <antd:Steps Current="{Binding Step}">
@@ -600,7 +642,7 @@ Process progress with a current step and status colours.
 
 ### Tabs `Tabs`
 
-Horizontal tab strip, line or centred style.
+**Tier 1 · Production** — Horizontal tab strip, line or centred style.
 
 ```xml
 <antd:Tabs SelectedIndex="{Binding TabIndex, Mode=TwoWay}">
@@ -617,7 +659,7 @@ Events: `TabClosed`, `TabClosing`
 
 ### Tree `Tree`
 
-Hierarchical display and selection, keyboard navigable.
+**Tier 1 · Production** — Hierarchical display and selection, keyboard navigable.
 
 ```xml
 <antd:Tree />
@@ -630,7 +672,7 @@ Hierarchical display and selection, keyboard navigable.
 
 ### AutoComplete `AutoComplete`
 
-Suggests entries while typing; arrow keys pick.
+**Tier 2 · Standard** — Suggests entries while typing; arrow keys pick.
 
 ```xml
 <antd:AutoComplete />
@@ -651,7 +693,7 @@ Suggests entries while typing; arrow keys pick.
 
 ### Cascader `Cascader`
 
-Cascading picker, one column per level.
+**Tier 2 · Standard** — Cascading picker, one column per level.
 
 ```xml
 <antd:Cascader />
@@ -671,7 +713,7 @@ Cascading picker, one column per level.
 
 ### Checkbox `Checkbox`
 
-Checkbox with an indeterminate state and disabled support.
+**Tier 1 · Production** — Checkbox with an indeterminate state and disabled support.
 
 ```xml
 <antd:Checkbox />
@@ -687,7 +729,7 @@ Checkbox with an indeterminate state and disabled support.
 
 ### ColorPicker `ColorPicker`
 
-Preset swatches plus a hue strip in a popup.
+**Tier 3 · Experimental** — Preset swatches plus a hue strip in a popup.
 
 ```xml
 <antd:ColorPicker />
@@ -710,7 +752,7 @@ Preset swatches plus a hue strip in a popup.
 
 ### DatePicker `DatePicker`
 
-Single date, or a two-month range with DisabledDate rules.
+**Tier 1 · Production** — Single date, or a two-month range with DisabledDate rules.
 
 ```xml
 <antd:DatePicker Width="220" AllowClear="True"
@@ -747,7 +789,7 @@ picker.DisabledDate = d => d < DateTime.Today;
 
 ### Form `Form`
 
-Label layout, required rules and error text; horizontal mode and label width.
+**Tier 1 · Production** — Label layout, required rules and error text; horizontal mode and label width.
 
 ```xml
 <antd:Form LabelWidth="96">
@@ -769,7 +811,7 @@ if (!await form.ValidateAsync()) return;   // runs async validators too
 
 ### InputNumber `InputNumber`
 
-Stepper input that clamps even when the value is set from code.
+**Tier 1 · Production** — Stepper input that clamps even when the value is set from code.
 
 ```xml
 <antd:InputNumber />
@@ -790,7 +832,7 @@ Stepper input that clamps even when the value is set from code.
 
 ### Mentions `Mentions`
 
-Mention suggestions triggered by @.
+**Tier 3 · Experimental** — Mention suggestions triggered by @.
 
 ```xml
 <antd:Mentions />
@@ -808,7 +850,7 @@ Mention suggestions triggered by @.
 
 ### Radio `Radio`
 
-Mutually exclusive choice inside a group.
+**Tier 1 · Production** — Mutually exclusive choice inside a group.
 
 ```xml
 <antd:Radio />
@@ -822,7 +864,7 @@ Mutually exclusive choice inside a group.
 
 ### Rate `Rate`
 
-Star rating with half stars; arrow keys adjust.
+**Tier 2 · Standard** — Star rating with half stars; arrow keys adjust.
 
 ```xml
 <antd:Rate />
@@ -839,7 +881,7 @@ Star rating with half stars; arrow keys adjust.
 
 ### Select `Select`
 
-Single or multiple selection with tag folding, local/remote search and virtualisation.
+**Tier 1 · Production** — Single or multiple selection with tag folding, local/remote search and virtualisation.
 
 ```xml
 <antd:Select Width="240" Placeholder="Select a state"
@@ -853,7 +895,7 @@ Single or multiple selection with tag folding, local/remote search and virtualis
 
 ### Slider `Slider`
 
-Continuous or stepped value picker.
+**Tier 2 · Standard** — Continuous or stepped value picker.
 
 ```xml
 <antd:Slider />
@@ -867,7 +909,7 @@ Continuous or stepped value picker.
 
 ### Switch `Switch`
 
-Immediate two-state toggle.
+**Tier 1 · Production** — Immediate two-state toggle.
 
 ```xml
 <antd:Switch />
@@ -888,7 +930,7 @@ Immediate two-state toggle.
 
 ### TimePicker `TimePicker`
 
-Hour / minute / second panel.
+**Tier 1 · Production** — Hour / minute / second panel.
 
 ```xml
 <antd:TimePicker />
@@ -911,7 +953,7 @@ Hour / minute / second panel.
 
 ### Transfer `Transfer`
 
-Move items between two lists.
+**Tier 2 · Standard** — Move items between two lists.
 
 ```xml
 <antd:Transfer />
@@ -929,7 +971,7 @@ Events: `Changed`
 
 ### TreeSelect `TreeSelect`
 
-Tree picker inside a dropdown.
+**Tier 2 · Standard** — Tree picker inside a dropdown.
 
 ```xml
 <antd:TreeSelect />
@@ -949,7 +991,7 @@ Tree picker inside a dropdown.
 
 ### Upload `Upload`
 
-Collects files by drop or pick with a queue, progress and cancel; transport comes from the host.
+**Tier 2 · Standard** — Collects files by drop or pick with a queue, progress and cancel; transport comes from the host.
 
 ```xml
 <antd:Upload Accept=".csv,.xlsx" AutoUpload="True"
@@ -973,7 +1015,7 @@ Events: `FileSelected`
 
 ### Segmented `Segmented`
 
-Compact multi-option switch.
+**Tier 2 · Standard** — Compact multi-option switch.
 
 ```xml
 <antd:Segmented />
@@ -988,7 +1030,7 @@ Compact multi-option switch.
 
 ### Avatar `Avatar`
 
-Image, icon or text avatar, groupable.
+**Tier 2 · Standard** — Image, icon or text avatar, groupable.
 
 ```xml
 <antd:Avatar />
@@ -1007,7 +1049,7 @@ Image, icon or text avatar, groupable.
 
 ### Badge `Badge`
 
-Dot or numeric badge, standalone too.
+**Tier 2 · Standard** — Dot or numeric badge, standalone too.
 
 ```xml
 <antd:Badge />
@@ -1028,7 +1070,7 @@ Dot or numeric badge, standalone too.
 
 ### Calendar `Calendar`
 
-Month grid with keyboard navigation and DisabledDate.
+**Tier 3 · Experimental** — Month grid with keyboard navigation and DisabledDate.
 
 ```xml
 <antd:Calendar />
@@ -1047,7 +1089,7 @@ Events: `SelectedDateChanged`
 
 ### Card `Card`
 
-Content container with title, extra slot and actions.
+**Tier 1 · Production** — Content container with title, extra slot and actions.
 
 ```xml
 <antd:Card />
@@ -1063,7 +1105,7 @@ Content container with title, extra slot and actions.
 
 ### Carousel `Carousel`
 
-Sliding carousel; autoplay stops under reduced motion.
+**Tier 3 · Experimental** — Sliding carousel; autoplay stops under reduced motion.
 
 ```xml
 <antd:Carousel />
@@ -1080,7 +1122,7 @@ Sliding carousel; autoplay stops under reduced motion.
 
 ### Collapse `Collapse`
 
-Accordion; the header is focusable and toggles with Space or Enter.
+**Tier 2 · Standard** — Accordion; the header is focusable and toggles with Space or Enter.
 
 ```xml
 <antd:Collapse>
@@ -1098,7 +1140,7 @@ Accordion; the header is focusable and toggles with Space or Enter.
 
 ### Descriptions `Descriptions`
 
-Key/value pairs in one or more columns.
+**Tier 2 · Standard** — Key/value pairs in one or more columns.
 
 ```xml
 <antd:Descriptions />
@@ -1111,7 +1153,7 @@ Key/value pairs in one or more columns.
 
 ### Empty `Empty`
 
-Placeholder illustration with a caption.
+**Tier 2 · Standard** — Placeholder illustration with a caption.
 
 ```xml
 <antd:Empty />
@@ -1126,7 +1168,7 @@ Placeholder illustration with a caption.
 
 ### Image `Image`
 
-Image with a preview overlay.
+**Tier 3 · Experimental** — Image with a preview overlay.
 
 ```xml
 <antd:Image />
@@ -1142,7 +1184,7 @@ Image with a preview overlay.
 
 ### List `List`
 
-Vertical rows with title, description and actions.
+**Tier 2 · Standard** — Vertical rows with title, description and actions.
 
 ```xml
 <antd:List />
@@ -1155,7 +1197,7 @@ Vertical rows with title, description and actions.
 
 ### QRCode `QRCode`
 
-Byte-mode QR symbol with adjustable colour and error correction.
+**Tier 3 · Experimental** — Byte-mode QR symbol with adjustable colour and error correction.
 
 ```xml
 <antd:QRCode />
@@ -1170,7 +1212,7 @@ Byte-mode QR symbol with adjustable colour and error correction.
 
 ### Statistic `Statistic`
 
-Large numeric value with prefix and suffix.
+**Tier 2 · Standard** — Large numeric value with prefix and suffix.
 
 ```xml
 <antd:Statistic />
@@ -1190,7 +1232,7 @@ Large numeric value with prefix and suffix.
 
 ### Table `Table`
 
-DataGrid-derived grid: sorting, frozen columns, expandable rows and tree rows.
+**Tier 1 · Production** — DataGrid-derived grid: sorting, frozen columns, expandable rows and tree rows.
 
 ```xml
 <antd:Table ItemsSource="{Binding Rows}" FrozenColumnCount="2">
@@ -1223,7 +1265,7 @@ Events: `CellEditCommitted`
 
 ### Tag `Tag`
 
-Status tag, optionally closable.
+**Tier 1 · Production** — Status tag, optionally closable.
 
 ```xml
 <antd:Tag />
@@ -1244,7 +1286,7 @@ Events: `Closed`
 
 ### Timeline `Timeline`
 
-Vertical event nodes.
+**Tier 2 · Standard** — Vertical event nodes.
 
 ```xml
 <antd:Timeline />
@@ -1252,7 +1294,7 @@ Vertical event nodes.
 
 ### Tooltip `Tooltip`
 
-Short hint on hover or focus, with a shadow.
+**Tier 2 · Standard** — Short hint on hover or focus, with a shadow.
 
 ```xml
 <antd:Tooltip />
@@ -1264,7 +1306,7 @@ Short hint on hover or focus, with a shadow.
 
 ### Tour `Tour`
 
-Step-by-step spotlight walkthrough.
+**Tier 3 · Experimental** — Step-by-step spotlight walkthrough.
 
 ```xml
 <antd:Tour />
@@ -1284,7 +1326,7 @@ Events: `Finished`
 
 ### Alert `Alert`
 
-Four semantic types with title, description and close.
+**Tier 1 · Production** — Four semantic types with title, description and close.
 
 ```xml
 <antd:Alert Type="Success" Message="Saved"
@@ -1316,7 +1358,7 @@ Events: `Closed`
 
 ### Drawer `Drawer`
 
-Slides in from any edge with direction-aware motion.
+**Tier 1 · Production** — Slides in from any edge with direction-aware motion.
 
 ```xml
 <antd:Drawer />
@@ -1333,7 +1375,7 @@ Slides in from any edge with direction-aware motion.
 
 ### Modal `Modal`
 
-Mask plus card with focus trap, Esc, exit motion and imperative Modal.Confirm.
+**Tier 1 · Production** — Mask plus card with focus trap, Esc, exit motion and imperative Modal.Confirm.
 
 ```xml
 <!-- declarative -->
@@ -1364,7 +1406,7 @@ Events: `Canceled`, `Ok`
 
 ### Popconfirm `Popconfirm`
 
-Inline confirmation bubble with a shadow.
+**Tier 1 · Production** — Inline confirmation bubble with a shadow.
 
 ```xml
 <antd:Popconfirm />
@@ -1388,7 +1430,7 @@ Events: `Canceled`, `Confirmed`
 
 ### Popover `Popover`
 
-Rich content panel on hover or click.
+**Tier 2 · Standard** — Rich content panel on hover or click.
 
 ```xml
 <antd:Popover />
@@ -1402,7 +1444,7 @@ Rich content panel on hover or click.
 
 ### Progress `Progress`
 
-Linear and circular progress.
+**Tier 2 · Standard** — Linear and circular progress.
 
 ```xml
 <antd:Progress />
@@ -1419,7 +1461,7 @@ Linear and circular progress.
 
 ### Result `Result`
 
-Full-page outcome screen with five states.
+**Tier 2 · Standard** — Full-page outcome screen with five states.
 
 ```xml
 <antd:Result />
@@ -1443,7 +1485,7 @@ Full-page outcome screen with five states.
 
 ### Skeleton `Skeleton`
 
-Loading placeholder with avatar and paragraph shapes.
+**Tier 2 · Standard** — Loading placeholder with avatar and paragraph shapes.
 
 ```xml
 <antd:Skeleton />
@@ -1458,7 +1500,7 @@ Loading placeholder with avatar and paragraph shapes.
 
 ### Spin `Spin`
 
-Spinner that can wrap its content.
+**Tier 1 · Production** — Spinner that can wrap its content.
 
 ```xml
 <antd:Spin />

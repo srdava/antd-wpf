@@ -8,9 +8,9 @@ using Antd.Wpf.Theme;
 namespace Verify
 {
     /// <summary>
-    /// Installs the packed Antd.Wpf.Controls 1.0.0, loads its resource dictionary through the pack
-    /// URI and touches the theme, a control and the icon set. If any of that is missing from the
-    /// package, this fails instead of the bug reaching a consumer.
+    /// Installs the packed Antd.Wpf.Controls 2.0.0, loads its resource dictionary through the pack
+    /// URI and exercises the theme, Tier 1 controls (including 2.0 additions), and the icon set.
+    /// If any of that is missing from the package, this fails instead of reaching a consumer.
     /// </summary>
     internal static class Program
     {
@@ -31,12 +31,21 @@ namespace Verify
             ThemeManager.Current.Apply(ThemeConfig.CreateDefault());
 
             var button = new Button { Content = "ok", Variant = ButtonVariant.Primary };
+            var input = new Input { Text = "hello", MaxLength = 20, ShowCount = true, AddonBefore = "https://" };
+            var pwd = new PasswordInput { Password = "secret", AllowClear = true };
+            var select = new Select { IsMultiple = true, SelectedValuePath = "Id" };
+            var scope = new ThemeScope { Mode = ThemeScopeMode.Dark };
             var modal = new Modal { Title = "t" };
             var icons = AntdIcons.Names.Count();
 
             Console.WriteLine("resources: " + app.Resources.MergedDictionaries.Count);
             Console.WriteLine("colorPrimary: " + ThemeManager.Current.Snapshot.Tokens.ColorPrimary);
             Console.WriteLine("button background: " + Describe(button.Background));
+            Console.WriteLine("input countText: " + input.CountText + " addonBefore: " + input.HasAddonBefore);
+            Console.WriteLine("passwordInput: " + pwd.Password.Length + " chars");
+            Console.WriteLine("select decoupled: " + (!typeof(System.Windows.Controls.ComboBox).IsInstanceOfType(select))
+                + " optionCheckDp: " + (SelectBase.IsOptionSelectedProperty != null));
+            Console.WriteLine("themeScope mode: " + scope.Mode);
             Console.WriteLine("modal ok text: " + modal.OkText);
             Console.WriteLine("icons: " + icons);
             Console.WriteLine("icons star-filled: " + (AntdIcons.ByName("star-filled") != null));
@@ -44,6 +53,11 @@ namespace Verify
             bool ok = app.Resources.MergedDictionaries.Count >= 1
                       && !string.IsNullOrEmpty(ThemeManager.Current.Snapshot.Tokens.ColorPrimary.ToString())
                       && button.Background != null
+                      && input.CountText == "5 / 20"
+                      && input.HasAddonBefore
+                      && pwd.Password == "secret"
+                      && !typeof(System.Windows.Controls.ComboBox).IsInstanceOfType(select)
+                      && SelectBase.IsOptionSelectedProperty != null
                       && icons >= 800
                       && AntdIcons.ByName("star-filled") != null;
 

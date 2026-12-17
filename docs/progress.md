@@ -65,7 +65,7 @@ WPF 会把 `TextBox.Padding` 复制到内容宿主上，于是 22px 的文字区
 | 产物 | 位置 | 说明 |
 |---|---|---|
 | NuGet 包 | `artifacts/packages/*.nupkg` | Tokens / Theme / Icons / Controls，各含 net48 + net8-windows 与 snupkg；包内含 README |
-| 组件文档站 | `docs/site/index.html` | 单文件、零外部依赖；73 个组件的属性表由 `tools/docs-gen` 反射程序集生成，不会与代码漂移 |
+| 组件文档站 | `docs/site/index.html` | 单文件、零外部依赖；75 个组件的属性表由 `tools/docs-gen` 反射程序集生成，不会与代码漂移 |
 | 迁移指南 | `docs/migration.md` | antd / AntDesign.WPF / 0.x 三条迁移路线 + 常见坑 |
 
 **发布记录**：2026-11-20 10:05–10:06 推送，10:19 全部索引完成（首次发布走了约 14 分钟校验）。
@@ -96,9 +96,15 @@ Table 的固定列与展开行、Form 的异步校验。下面是**仍然缺**�
 |---|---|---|
 | 内置传输协议实现（FTP/S3 等） | Upload | 队列/并发/进度/取消由库管，传输函数由宿主提供 |
 | 拖拽排序 | Tree / TreeSelect | 静态数据；**异步加载已支持**（`LoadChildren` + `HasUnloadedChildren`） |
-| 输入框 addon、多行、字数统计 | Input | 单行 |
+| 多行文本域（TextArea 自适应行高） | Input | `Input` 已支持 `AddonBefore`/`AddonAfter`、`ShowCount` 字数统计，独立 `PasswordInput` 已提供；多行自增高 TextArea 后续版本补齐 |
 
-统计口径：**基础版本 69 / 71；完整能力的逐项校准尚未开始**，上表每关掉一行才加一。
+统计口径：**基础版本 70 / 71（含 `PasswordInput`）；Tier 1 生产核心（27 项）已在 2.0.0 完成架构加固、MVVM 契约、泄漏排查与双 TFM 回归收口**。
+
+### 组件成熟度分级（2.0.0）
+
+- **Tier 1 · 生产核心（推荐主力使用）**：`Button`、`Input`、`PasswordInput`、`InputNumber`、`Select`、`Checkbox`、`Radio`、`Switch`、`DatePicker`、`TimePicker`、`Form`/`FormItem`、`Table`、`Pagination`、`Tree`、`Tabs`、`Menu`、`Dropdown`、`Modal`、`Drawer`、`Message`、`Notification`、`Popconfirm`、`Card`、`Tag`、`Alert`、`Spin`、`ThemeScope`（已通过 `ThemeSetter` 样式覆写保护、弱事件 GC 泄漏排查、`Select` 完整 MVVM + 多选勾选、`FormItem` 实时 `INotifyDataErrorInfo` 校验、`SharedResourceDictionary` 性能缓存与双 TFM 666 项 SmokeTests + 45 项 FlaUI 验收）。
+- **Tier 2 · 标准展示与容器**：`Layout`/`Sider`/`Header`/`Footer`/`Content`、`Row`/`Col`、`Space`、`Flex`、`Divider`、`Typography`、`Icon`、`Badge`、`Avatar`、`Breadcrumb`、`Steps`、`Collapse`、`List`、`Descriptions`、`Empty`、`Result`、`Skeleton`、`Progress`、`Statistic`、`Timeline`、`Tooltip`、`Popover`、`Segmented`、`Slider`、`Rate`、`AutoComplete`、`Cascader`、`TreeSelect`、`Transfer`、`Upload`。
+- **Tier 3 · 实验性 / 基础可用**：`Calendar`、`ColorPicker`、`Mentions`、`Carousel`、`Image`、`Anchor`、`Tour`、`QRCode`、`Masonry`、`Watermark`、`BorderBeam`、`FloatButton`、`Affix`、`BackTop`。
 
 ## 应用上下文（v2）
 
@@ -184,8 +190,8 @@ Table 的固定列与展开行、Form 的异步校验。下面是**仍然缺**�
 ## 测试
 
 - `tests/Antd.Wpf.TokenParity`：536 token × 10 配置 × 双 TFM 逐值对拍。
-- `tests/Antd.Wpf.SmokeTests`：599 项断言（双 TFM）（控件行为 + 视觉规格 + 架构边界），双 TFM 通过，
+- `tests/Antd.Wpf.SmokeTests`：666 项断言（双 TFM）（控件行为 + 视觉规格 + 架构边界 + Tier 1 收口专项），双 TFM 通过，
   附带渲染截图与 `--metrics` 尺寸导出。
-- `tests/Antd.Wpf.FeedbackTests`：72 项断言（M4 反馈层：配色、尺寸、弹层锚定、焦点陷阱、
+- `tests/Antd.Wpf.FeedbackTests`：76 项断言（M4 反馈层：配色、尺寸、弹层锚定、焦点陷阱、
   Esc/遮罩关闭、toast 队列与自动关闭），双 TFM 通过，`--shot` 输出 `m4-*.png`。
 - `tools/visual-ref`：真实 antd 在 Chrome 中的尺寸基线，用于视觉对拍。

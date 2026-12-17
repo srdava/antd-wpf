@@ -35,10 +35,15 @@ namespace Antd.Wpf.DocsGen
             },
             {
                 "Input",
-                "<antd:Input Width=\"240\" Placeholder=\"请输入\" AllowClear=\"True\"\n" +
+                "<antd:Input Width=\"240\" Placeholder=\"请输入\" AllowClear=\"True\" MaxLength=\"20\" ShowCount=\"True\"\n" +
                 "           Text=\"{Binding Name, Mode=TwoWay}\" />\n\n" +
-                "<!-- 前后缀 / clear -->\n" +
-                "<antd:Input Prefix=\"https://\" Suffix=\".com\" AllowClear=\"True\" />"
+                "<!-- 前置/后置标签 -->\n" +
+                "<antd:Input AddonBefore=\"https://\" AddonAfter=\".com\" AllowClear=\"True\" />"
+            },
+            {
+                "PasswordInput",
+                "<antd:PasswordInput Width=\"240\" Placeholder=\"请输入密码\" AllowClear=\"True\"\n" +
+                "                   Password=\"{Binding Secret, Mode=TwoWay}\" />"
             },
             {
                 "Select",
@@ -165,10 +170,15 @@ namespace Antd.Wpf.DocsGen
             },
             {
                 "Input",
-                "<antd:Input Width=\"240\" Placeholder=\"Type here\" AllowClear=\"True\"\n" +
+                "<antd:Input Width=\"240\" Placeholder=\"Type here\" AllowClear=\"True\" MaxLength=\"20\" ShowCount=\"True\"\n" +
                 "           Text=\"{Binding Name, Mode=TwoWay}\" />\n\n" +
-                "<!-- prefix / suffix / clear -->\n" +
-                "<antd:Input Prefix=\"https://\" Suffix=\".com\" AllowClear=\"True\" />"
+                "<!-- addons -->\n" +
+                "<antd:Input AddonBefore=\"https://\" AddonAfter=\".com\" AllowClear=\"True\" />"
+            },
+            {
+                "PasswordInput",
+                "<antd:PasswordInput Width=\"240\" Placeholder=\"Password\" AllowClear=\"True\"\n" +
+                "                   Password=\"{Binding Secret, Mode=TwoWay}\" />"
             },
             {
                 "Select",
@@ -410,11 +420,12 @@ namespace Antd.Wpf.DocsGen
             {
                 sb.AppendLine("**" + CategoryName(group.Key, en) + "**");
                 sb.AppendLine();
-                sb.AppendLine(en ? "| Component | Purpose |" : "| 组件 | 用途 |");
-                sb.AppendLine("|---|---|");
+                sb.AppendLine(en ? "| Component | Tier | Purpose |" : "| 组件 | 成熟度 | 用途 |");
+                sb.AppendLine("|---|---|---|");
                 foreach (DocInfo doc in group)
                 {
-                    sb.AppendLine("| `" + doc.Name + "` | " + Escape(en ? doc.SummaryEn : doc.Summary) + " |");
+                    string tierText = Program.TierLabel(Program.TierOf(doc.Name), en);
+                    sb.AppendLine("| `" + doc.Name + "` | " + tierText + " | " + Escape(en ? doc.SummaryEn : doc.Summary) + " |");
                 }
                 sb.AppendLine();
             }
@@ -443,7 +454,7 @@ namespace Antd.Wpf.DocsGen
             {
                 sb.AppendLine("### " + (en ? doc.TitleEn : doc.Title) + " `" + doc.Name + "`");
                 sb.AppendLine();
-                sb.AppendLine(en ? doc.SummaryEn : doc.Summary);
+                sb.AppendLine("**" + Program.TierLabel(Program.TierOf(doc.Name), en) + "** — " + (en ? doc.SummaryEn : doc.Summary));
                 sb.AppendLine();
 
                 string sample;

@@ -39,9 +39,18 @@ namespace Antd.Wpf.DocsGen
                 Name = "Input",
                 Title = "输入框", TitleEn = "Input",
                 Category = "数据录入",
-                Summary = "单行输入，带清除按钮与三种尺寸。",
-                SummaryEn = "Single-line input with a clear button and three sizes."
-            },            new DocInfo
+                Summary = "单行输入，支持清除按钮、前后缀、前置/后置标签（AddonBefore/AddonAfter）、字数统计（ShowCount）与三种尺寸。",
+                SummaryEn = "Single-line input with clear button, prefix/suffix, before/after addons, character count (ShowCount) and three sizes."
+            },
+            new DocInfo
+            {
+                Name = "PasswordInput",
+                Title = "密码输入框", TitleEn = "PasswordInput",
+                Category = "数据录入",
+                Summary = "支持双向绑定 Password、明密文切换眼睛按钮、清除按钮、前缀图标、MaxLength 与校验状态。",
+                SummaryEn = "Password field with two-way Password binding, visibility toggle button, clear button, prefix, MaxLength and validation status."
+            },
+            new DocInfo
             {
                 Name = "Text",
                 Title = "文本", TitleEn = "Text",
@@ -646,6 +655,36 @@ namespace Antd.Wpf.DocsGen
             return null;
         }
 
+        private static readonly HashSet<string> Tier1Names = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "Button", "Input", "PasswordInput", "InputNumber", "Select",
+            "Checkbox", "Radio", "Switch", "DatePicker", "TimePicker",
+            "Form", "FormItem", "Table", "Pagination", "Tree", "Tabs",
+            "Menu", "Dropdown", "Modal", "Drawer", "Message", "Notification",
+            "Popconfirm", "Card", "Tag", "Alert", "Spin", "ThemeScope"
+        };
+
+        private static readonly HashSet<string> Tier3Names = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "Calendar", "ColorPicker", "Mentions", "Carousel", "Image",
+            "Anchor", "Tour", "QRCode", "Masonry", "Watermark",
+            "BorderBeam", "FloatButton", "Affix", "BackTop", "Splitter"
+        };
+
+        internal static int TierOf(string name)
+        {
+            if (Tier1Names.Contains(name)) return 1;
+            if (Tier3Names.Contains(name)) return 3;
+            return 2;
+        }
+
+        internal static string TierLabel(int tier, bool en)
+        {
+            if (tier == 1) return en ? "Tier 1 · Production" : "Tier 1 · 生产核心";
+            if (tier == 3) return en ? "Tier 3 · Experimental" : "Tier 3 · 实验性";
+            return en ? "Tier 2 · Standard" : "Tier 2 · 标准";
+        }
+
         private static string Build(string root)
         {
             Assembly assembly = typeof(Button).Assembly;
@@ -667,14 +706,25 @@ namespace Antd.Wpf.DocsGen
             sb.AppendLine("<body>");
 
             sb.AppendLine("<aside class=\"nav\">");
-            sb.AppendLine("<div class=\"brand\"><strong>Ant Design for WPF</strong><span>" + versionText + " · 69 个组件</span></div>");
+            sb.AppendLine("<div class=\"brand\"><strong>Ant Design for WPF</strong><span>" + versionText + " · " + Catalogue.Length + " 个组件</span></div>");
+            sb.AppendLine("<input id=\"nav-search\" class=\"nav-search\" type=\"search\" placeholder=\"搜索组件...\" oninput=\"applyFilter()\">");
+            sb.AppendLine("<div class=\"tier-bar\">"
+                + "<button class=\"tier-btn active\" data-tier=\"0\" onclick=\"setTier(0)\">全部</button>"
+                + "<button class=\"tier-btn\" data-tier=\"1\" onclick=\"setTier(1)\">T1</button>"
+                + "<button class=\"tier-btn\" data-tier=\"2\" onclick=\"setTier(2)\">T2</button>"
+                + "<button class=\"tier-btn\" data-tier=\"3\" onclick=\"setTier(3)\">T3</button>"
+                + "</div>");
             sb.AppendLine("<a class=\"nav-link\" href=\"#start\">快速开始</a>");
             foreach (var group in Catalogue.GroupBy(d => d.Category))
             {
                 sb.AppendLine("<div class=\"nav-group\">" + Escape(group.Key) + "</div>");
                 foreach (DocInfo doc in group)
                 {
-                    sb.AppendLine("<a href=\"#" + doc.Name + "\">" + Escape(doc.Title) + " <em>" + Escape(doc.Name) + "</em></a>");
+                    int tier = TierOf(doc.Name);
+                    sb.AppendLine("<a class=\"nav-item\" data-tier=\"" + tier + "\" data-key=\""
+                        + Escape((doc.Name + " " + doc.Title + " " + doc.TitleEn).ToLowerInvariant())
+                        + "\" href=\"#" + doc.Name + "\"><span>" + Escape(doc.Title) + " <em>" + Escape(doc.Name)
+                        + "</em></span><i class=\"t-pill t" + tier + "\">T" + tier + "</i></a>");
                 }
             }
             sb.AppendLine("<div class=\"nav-group\">参考</div>");
@@ -714,6 +764,7 @@ namespace Antd.Wpf.DocsGen
 
             sb.AppendLine("<footer>由 <code>tools/docs-gen</code> 从程序集反射生成，属性表与代码始终一致。</footer>");
             sb.AppendLine("</main>");
+            sb.AppendLine("<script>let activeTier=0;function setTier(t){activeTier=t;document.querySelectorAll('.tier-btn').forEach(b=>b.classList.toggle('active',Number(b.dataset.tier)===t));applyFilter();}function applyFilter(){const q=(document.getElementById('nav-search').value||'').trim().toLowerCase();document.querySelectorAll('.comp').forEach(el=>{const ok=(activeTier===0||Number(el.dataset.tier)===activeTier)&&(!q||el.dataset.key.indexOf(q)>=0);el.style.display=ok?'':'none';});document.querySelectorAll('.nav-item').forEach(el=>{const ok=(activeTier===0||Number(el.dataset.tier)===activeTier)&&(!q||el.dataset.key.indexOf(q)>=0);el.style.display=ok?'flex':'none';});}</script>");
             sb.AppendLine("</body>");
             sb.AppendLine("</html>");
             return sb.ToString();
@@ -729,8 +780,11 @@ namespace Antd.Wpf.DocsGen
                 return;
             }
 
-            sb.AppendLine("<section class=\"comp\" id=\"" + doc.Name + "\">");
-            sb.AppendLine("<h3>" + Escape(doc.Title) + " <code>" + doc.Name + "</code></h3>");
+            int tier = TierOf(doc.Name);
+            sb.AppendLine("<section class=\"comp\" id=\"" + doc.Name + "\" data-tier=\"" + tier
+                + "\" data-key=\"" + Escape((doc.Name + " " + doc.Title + " " + doc.TitleEn + " " + doc.Summary).ToLowerInvariant()) + "\">");
+            sb.AppendLine("<div class=\"comp-head\"><h3>" + Escape(doc.Title) + " <code>" + doc.Name
+                + "</code></h3><span class=\"tier-badge t" + tier + "\">" + Escape(TierLabel(tier, false)) + "</span></div>");
             sb.AppendLine("<p class=\"summary\">" + Escape(doc.Summary) + "</p>");
             sb.AppendLine("<p class=\"meta\">基类 <code>" + Escape(type.BaseType.Name) + "</code> · 命名空间 <code>" + Escape(type.Namespace) + "</code></p>");
 
@@ -782,15 +836,14 @@ namespace Antd.Wpf.DocsGen
         {
             sb.AppendLine("<section id=\"gaps\">");
             sb.AppendLine("<h2>能力边界</h2>");
-            sb.AppendLine("<p>“已实现”指基础版本：属性、外观与常用交互可用。以下差距已知，接入前请确认：</p>");
-            sb.AppendLine("<table><thead><tr><th>需求</th><th>组件</th><th>现状</th></tr></thead><tbody>");
-            sb.AppendLine("<tr><td>分组 / 搜索节流</td><td>Select</td><td>单选/多选、本地与远程搜索、虚拟化都已支持</td></tr>");
-            sb.AppendLine("<tr><td>周/月/季/年视图</td><td>DatePicker</td><td>单日期、双月区间、禁用日期已支持</td></tr>");
-            sb.AppendLine("<tr><td>树形行 / 可编辑单元格</td><td>Table</td><td>固定列与展开行已可用</td></tr>");
-            sb.AppendLine("<tr><td>跨字段联动 / INotifyDataErrorInfo</td><td>Form</td><td>同步与异步校验都已支持</td></tr>");
-            sb.AppendLine("<tr><td>内置传输实现</td><td>Upload</td><td>队列/并发/进度/取消已由库管，传输函数由宿主提供</td></tr>");
-            sb.AppendLine("<tr><td>树异步加载 / 拖拽</td><td>Tree</td><td>静态数据；表格侧的树形行已支持</td></tr>");
-            sb.AppendLine("<tr><td>双色图标分色渲染</td><td>AntdIcons</td><td>two-tone 合并为单色</td></tr>");
+            sb.AppendLine("<p>2.0.0 将组件显式分为 <strong>Tier 1（生产核心）</strong>、<strong>Tier 2（标准展示与容器）</strong>、<strong>Tier 3（实验性/基础可用）</strong> 三档。以下能力边界已知，接入前请确认：</p>");
+            sb.AppendLine("<table><thead><tr><th>需求</th><th>组件</th><th>现状（2.0.0）</th></tr></thead><tbody>");
+            sb.AppendLine("<tr><td>周/季/年视图</td><td>DatePicker</td><td>单日期、月视图、双月区间、禁用日期均已支持</td></tr>");
+            sb.AppendLine("<tr><td>多行自增高 TextArea</td><td>Input</td><td>单行（含 ShowCount、AddonBefore/AddonAfter）与独立 PasswordInput 已完备</td></tr>");
+            sb.AppendLine("<tr><td>内置传输协议实现</td><td>Upload</td><td>队列/并发/进度/取消已由库管，传输函数由宿主提供</td></tr>");
+            sb.AppendLine("<tr><td>节点拖拽排序</td><td>Tree</td><td>异步加载（LoadChildren）与三态勾选已支持，拖拽排序未做</td></tr>");
+            sb.AppendLine("<tr><td>图片旋转 / 缩放 / 多图切换</td><td>Image</td><td>Tier 3：当前支持基础预览浮层</td></tr>");
+            sb.AppendLine("<tr><td>双色图标分色渲染 / RTL</td><td>AntdIcons / 全局</td><td>two-tone 合并为单色；RTL 布局未做</td></tr>");
             sb.AppendLine("</tbody></table>");
             sb.AppendLine("</section>");
         }
@@ -859,6 +912,17 @@ th{color:var(--muted);font-weight:600}
 .shot img{max-width:100%;border:1px solid var(--line);border-radius:10px}
 figcaption{color:var(--muted);font-size:12px;margin-top:6px}
 .missing{color:#c92a2a}
+.nav-search{width:100%;padding:6px 10px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:8px;background:#fff}
+.tier-bar{display:flex;gap:4px;margin-bottom:10px}
+.tier-btn{flex:1;padding:4px 0;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:12px;cursor:pointer;color:var(--fg)}
+.tier-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.nav a.nav-item{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.t-pill,.tier-badge{display:inline-block;border-radius:999px;font-size:11px;font-weight:600;padding:1px 7px;font-style:normal;white-space:nowrap}
+.t1{background:#f6ffed;color:#389e0d;border:1px solid #b7eb8f}
+.t2{background:#e6f4ff;color:#0958d9;border:1px solid #91caff}
+.t3{background:#fffbe6;color:#d46b08;border:1px solid #ffe58f}
+.comp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.comp-head h3{margin:0}
 footer{margin-top:48px;color:var(--muted);font-size:12px}
 @media (max-width:900px){.nav{position:static;width:auto;border:0}main{margin:0;padding:20px}}
 </style>";

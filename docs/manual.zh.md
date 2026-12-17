@@ -68,113 +68,114 @@ XAML 里引用 token（`{DynamicResource Antd.colorPrimary}`），用 `StaticRes
 
 **通用**
 
-| 组件 | 用途 |
-|---|---|
-| `Button` | 主/默认/虚线/文本/链接五种变体，含危险态、图标与加载态。 |
-| `Icon` | 用 Geometry 绘制，颜色跟随 Foreground；847 个图标可用 AntdIcons.ByName 取。 |
-| `Text` | Typography 的正文，支持次要/成功/警告/危险语义色。 |
-| `Title` | Typography 的标题，1–5 级。 |
-| `Paragraph` | 多行正文，可带省略与复制。 |
-| `Link` | 带下划线与悬停态的文本链接。 |
-| `Divider` | 水平/垂直分割，可带文字。 |
-| `Space` | 统一间距排列子元素，边缘不会多出一份。 |
-| `Flex` | 一维排布，支持对齐、换行与间隔。 |
-| `Watermark` | 在内容上叠加倾斜文字或图片水印。 |
-| `BorderBeam` | 沿边框流动的高亮描边，用于强调卡片。 |
+| 组件 | 成熟度 | 用途 |
+|---|---|---|
+| `Button` | Tier 1 · 生产核心 | 主/默认/虚线/文本/链接五种变体，含危险态、图标与加载态。 |
+| `Icon` | Tier 2 · 标准 | 用 Geometry 绘制，颜色跟随 Foreground；847 个图标可用 AntdIcons.ByName 取。 |
+| `Text` | Tier 2 · 标准 | Typography 的正文，支持次要/成功/警告/危险语义色。 |
+| `Title` | Tier 2 · 标准 | Typography 的标题，1–5 级。 |
+| `Paragraph` | Tier 2 · 标准 | 多行正文，可带省略与复制。 |
+| `Link` | Tier 2 · 标准 | 带下划线与悬停态的文本链接。 |
+| `Divider` | Tier 2 · 标准 | 水平/垂直分割，可带文字。 |
+| `Space` | Tier 2 · 标准 | 统一间距排列子元素，边缘不会多出一份。 |
+| `Flex` | Tier 2 · 标准 | 一维排布，支持对齐、换行与间隔。 |
+| `Watermark` | Tier 3 · 实验性 | 在内容上叠加倾斜文字或图片水印。 |
+| `BorderBeam` | Tier 3 · 实验性 | 沿边框流动的高亮描边，用于强调卡片。 |
 
 **数据录入**
 
-| 组件 | 用途 |
-|---|---|
-| `Input` | 单行输入，带清除按钮与三种尺寸。 |
-| `AutoComplete` | 输入时给出候选，上下键选择。 |
-| `Cascader` | 多级联动选择，逐列展开。 |
-| `Checkbox` | 支持半选（IsThreeState）与禁用。 |
-| `ColorPicker` | 预设色板 + 常用颜色，弹出面板选择。 |
-| `DatePicker` | 单日期选择，面板与输入框联动。 |
-| `Form` | 标签布局、必填校验与错误提示；支持横向布局与标签列宽。 |
-| `InputNumber` | 带步进按钮，外部赋值也会收敛到声明范围。 |
-| `Mentions` | 输入 @ 触发候选。 |
-| `Radio` | 同组互斥选择。 |
-| `Rate` | 星级评分，支持半星；方向键可调。 |
-| `Select` | 单选下拉，支持清除与占位。 |
-| `Slider` | 连续或分段取值。 |
-| `Switch` | 两种状态的即时切换。 |
-| `TimePicker` | 时分秒选择面板。 |
-| `Transfer` | 两栏列表之间移动条目。 |
-| `TreeSelect` | 下拉里的树形选择。 |
-| `Upload` | 拖拽/点选收集文件并列出，传输由宿主完成；拖拽区键盘可操作。 |
-| `Segmented` | 多选项的紧凑切换。 |
+| 组件 | 成熟度 | 用途 |
+|---|---|---|
+| `Input` | Tier 1 · 生产核心 | 单行输入，支持清除按钮、前后缀、前置/后置标签（AddonBefore/AddonAfter）、字数统计（ShowCount）与三种尺寸。 |
+| `PasswordInput` | Tier 1 · 生产核心 | 支持双向绑定 Password、明密文切换眼睛按钮、清除按钮、前缀图标、MaxLength 与校验状态。 |
+| `AutoComplete` | Tier 2 · 标准 | 输入时给出候选，上下键选择。 |
+| `Cascader` | Tier 2 · 标准 | 多级联动选择，逐列展开。 |
+| `Checkbox` | Tier 1 · 生产核心 | 支持半选（IsThreeState）与禁用。 |
+| `ColorPicker` | Tier 3 · 实验性 | 预设色板 + 常用颜色，弹出面板选择。 |
+| `DatePicker` | Tier 1 · 生产核心 | 单日期选择，面板与输入框联动。 |
+| `Form` | Tier 1 · 生产核心 | 标签布局、必填校验与错误提示；支持横向布局与标签列宽。 |
+| `InputNumber` | Tier 1 · 生产核心 | 带步进按钮，外部赋值也会收敛到声明范围。 |
+| `Mentions` | Tier 3 · 实验性 | 输入 @ 触发候选。 |
+| `Radio` | Tier 1 · 生产核心 | 同组互斥选择。 |
+| `Rate` | Tier 2 · 标准 | 星级评分，支持半星；方向键可调。 |
+| `Select` | Tier 1 · 生产核心 | 单选下拉，支持清除与占位。 |
+| `Slider` | Tier 2 · 标准 | 连续或分段取值。 |
+| `Switch` | Tier 1 · 生产核心 | 两种状态的即时切换。 |
+| `TimePicker` | Tier 1 · 生产核心 | 时分秒选择面板。 |
+| `Transfer` | Tier 2 · 标准 | 两栏列表之间移动条目。 |
+| `TreeSelect` | Tier 2 · 标准 | 下拉里的树形选择。 |
+| `Upload` | Tier 2 · 标准 | 拖拽/点选收集文件并列出，传输由宿主完成；拖拽区键盘可操作。 |
+| `Segmented` | Tier 2 · 标准 | 多选项的紧凑切换。 |
 
 **布局**
 
-| 组件 | 用途 |
-|---|---|
-| `Layout` | 页面骨架，配合 Sider / Header / Footer / Content 使用。 |
-| `Sider` | 可折叠侧边栏，折叠后保留图标区。 |
-| `Header` | 顶部条，默认高度与内边距按 token。 |
-| `Footer` | 底部条。 |
-| `Content` | 主内容区，带 token 内边距。 |
-| `Row` | 24 栅格的行容器，配合 Col 使用。 |
-| `Col` | 栅格列，支持 span / offset。 |
-| `Masonry` | 按列高度自动分配的多列布局。 |
-| `Splitter` | 可拖拽调整两栏尺寸。 |
-| `Affix` | 滚动到阈值后把内容固定在顶部。 |
+| 组件 | 成熟度 | 用途 |
+|---|---|---|
+| `Layout` | Tier 2 · 标准 | 页面骨架，配合 Sider / Header / Footer / Content 使用。 |
+| `Sider` | Tier 2 · 标准 | 可折叠侧边栏，折叠后保留图标区。 |
+| `Header` | Tier 2 · 标准 | 顶部条，默认高度与内边距按 token。 |
+| `Footer` | Tier 2 · 标准 | 底部条。 |
+| `Content` | Tier 2 · 标准 | 主内容区，带 token 内边距。 |
+| `Row` | Tier 2 · 标准 | 24 栅格的行容器，配合 Col 使用。 |
+| `Col` | Tier 2 · 标准 | 栅格列，支持 span / offset。 |
+| `Masonry` | Tier 3 · 实验性 | 按列高度自动分配的多列布局。 |
+| `Splitter` | Tier 3 · 实验性 | 可拖拽调整两栏尺寸。 |
+| `Affix` | Tier 3 · 实验性 | 滚动到阈值后把内容固定在顶部。 |
 
 **导航**
 
-| 组件 | 用途 |
-|---|---|
-| `Anchor` | 页面内跳转，滚动时高亮当前段落。 |
-| `Breadcrumb` | 层级路径，自动插入分隔符。 |
-| `Dropdown` | 点击/悬停触发，菜单项复用 MenuNode 数据。 |
-| `Menu` | 垂直或水平菜单，支持多级与选中态；方向键可操作。 |
-| `Pagination` | 页码、上一页/下一页与总数，超出时折叠省略号。 |
-| `Steps` | 流程进度，支持当前步与状态色。 |
-| `Tabs` | 横向切换内容区，支持卡片式与居中。 |
-| `Tree` | 层级数据展示与选择，键盘可导航。 |
+| 组件 | 成熟度 | 用途 |
+|---|---|---|
+| `Anchor` | Tier 3 · 实验性 | 页面内跳转，滚动时高亮当前段落。 |
+| `Breadcrumb` | Tier 2 · 标准 | 层级路径，自动插入分隔符。 |
+| `Dropdown` | Tier 1 · 生产核心 | 点击/悬停触发，菜单项复用 MenuNode 数据。 |
+| `Menu` | Tier 1 · 生产核心 | 垂直或水平菜单，支持多级与选中态；方向键可操作。 |
+| `Pagination` | Tier 1 · 生产核心 | 页码、上一页/下一页与总数，超出时折叠省略号。 |
+| `Steps` | Tier 2 · 标准 | 流程进度，支持当前步与状态色。 |
+| `Tabs` | Tier 1 · 生产核心 | 横向切换内容区，支持卡片式与居中。 |
+| `Tree` | Tier 1 · 生产核心 | 层级数据展示与选择，键盘可导航。 |
 
 **数据展示**
 
-| 组件 | 用途 |
-|---|---|
-| `Avatar` | 图片、图标或文字头像，支持组。 |
-| `Badge` | 红点或数字角标，可独立展示。 |
-| `Calendar` | 月视图，日期格可键盘导航。 |
-| `Card` | 内容容器，带标题、额外操作与操作区。 |
-| `Carousel` | 轮播内容，可自动播放（减动效时停）。 |
-| `Collapse` | 手风琴式展开；头部可聚焦，空格/回车切换。 |
-| `Descriptions` | 键值对信息展示，支持多列。 |
-| `Empty` | 占位插图与说明文案。 |
-| `Image` | 带预览的图片。 |
-| `List` | 纵向条目，支持标题、描述与操作。 |
-| `QRCode` | 生成二维码图形，可设颜色与纠错级别。 |
-| `Statistic` | 大字号数值 + 前缀/后缀。 |
-| `Table` | 基于 DataGrid 重绘，保留排序、列宽与虚拟化。 |
-| `Tag` | 状态色标签，可关闭。 |
-| `Timeline` | 纵向事件节点。 |
-| `Tooltip` | 悬停/聚焦时的简短说明，已带阴影。 |
-| `Tour` | 分步高亮目标元素。 |
+| 组件 | 成熟度 | 用途 |
+|---|---|---|
+| `Avatar` | Tier 2 · 标准 | 图片、图标或文字头像，支持组。 |
+| `Badge` | Tier 2 · 标准 | 红点或数字角标，可独立展示。 |
+| `Calendar` | Tier 3 · 实验性 | 月视图，日期格可键盘导航。 |
+| `Card` | Tier 1 · 生产核心 | 内容容器，带标题、额外操作与操作区。 |
+| `Carousel` | Tier 3 · 实验性 | 轮播内容，可自动播放（减动效时停）。 |
+| `Collapse` | Tier 2 · 标准 | 手风琴式展开；头部可聚焦，空格/回车切换。 |
+| `Descriptions` | Tier 2 · 标准 | 键值对信息展示，支持多列。 |
+| `Empty` | Tier 2 · 标准 | 占位插图与说明文案。 |
+| `Image` | Tier 3 · 实验性 | 带预览的图片。 |
+| `List` | Tier 2 · 标准 | 纵向条目，支持标题、描述与操作。 |
+| `QRCode` | Tier 3 · 实验性 | 生成二维码图形，可设颜色与纠错级别。 |
+| `Statistic` | Tier 2 · 标准 | 大字号数值 + 前缀/后缀。 |
+| `Table` | Tier 1 · 生产核心 | 基于 DataGrid 重绘，保留排序、列宽与虚拟化。 |
+| `Tag` | Tier 1 · 生产核心 | 状态色标签，可关闭。 |
+| `Timeline` | Tier 2 · 标准 | 纵向事件节点。 |
+| `Tooltip` | Tier 2 · 标准 | 悬停/聚焦时的简短说明，已带阴影。 |
+| `Tour` | Tier 3 · 实验性 | 分步高亮目标元素。 |
 
 **反馈**
 
-| 组件 | 用途 |
-|---|---|
-| `Alert` | 四种语义状态，可带标题、描述与关闭。 |
-| `Drawer` | 从四边滑出，入退场带方向滑动。 |
-| `Modal` | 遮罩 + 卡片，焦点循环、Esc 关闭、退场动效。 |
-| `Popconfirm` | 行内二次确认，面板带阴影。 |
-| `Popover` | 悬停/点击浮现的富内容面板。 |
-| `Progress` | 线形与环形进度。 |
-| `Result` | 操作结果的整页反馈，四种状态。 |
-| `Skeleton` | 加载占位，支持头像与段落形态。 |
-| `Spin` | 旋转指示器，可包裹内容。 |
+| 组件 | 成熟度 | 用途 |
+|---|---|---|
+| `Alert` | Tier 1 · 生产核心 | 四种语义状态，可带标题、描述与关闭。 |
+| `Drawer` | Tier 1 · 生产核心 | 从四边滑出，入退场带方向滑动。 |
+| `Modal` | Tier 1 · 生产核心 | 遮罩 + 卡片，焦点循环、Esc 关闭、退场动效。 |
+| `Popconfirm` | Tier 1 · 生产核心 | 行内二次确认，面板带阴影。 |
+| `Popover` | Tier 2 · 标准 | 悬停/点击浮现的富内容面板。 |
+| `Progress` | Tier 2 · 标准 | 线形与环形进度。 |
+| `Result` | Tier 2 · 标准 | 操作结果的整页反馈，四种状态。 |
+| `Skeleton` | Tier 2 · 标准 | 加载占位，支持头像与段落形态。 |
+| `Spin` | Tier 1 · 生产核心 | 旋转指示器，可包裹内容。 |
 
 ## 组件详解
 
 ### 按钮 `Button`
 
-主/默认/虚线/文本/链接五种变体，含危险态、图标与加载态。
+**Tier 1 · 生产核心** — 主/默认/虚线/文本/链接五种变体，含危险态、图标与加载态。
 
 ```xml
 <antd:Button Content="确定" Variant="Primary" Click="OnOk" />
@@ -200,7 +201,7 @@ XAML 里引用 token（`{DynamicResource Antd.colorPrimary}`），用 `StaticRes
 
 ### 图标 `Icon`
 
-用 Geometry 绘制，颜色跟随 Foreground；847 个图标可用 AntdIcons.ByName 取。
+**Tier 2 · 标准** — 用 Geometry 绘制，颜色跟随 Foreground；847 个图标可用 AntdIcons.ByName 取。
 
 ```xml
 <antd:Icon />
@@ -214,22 +215,30 @@ XAML 里引用 token（`{DynamicResource Antd.colorPrimary}`），用 `StaticRes
 
 ### 输入框 `Input`
 
-单行输入，带清除按钮与三种尺寸。
+**Tier 1 · 生产核心** — 单行输入，支持清除按钮、前后缀、前置/后置标签（AddonBefore/AddonAfter）、字数统计（ShowCount）与三种尺寸。
 
 ```xml
-<antd:Input Width="240" Placeholder="请输入" AllowClear="True"
+<antd:Input Width="240" Placeholder="请输入" AllowClear="True" MaxLength="20" ShowCount="True"
            Text="{Binding Name, Mode=TwoWay}" />
 
-<!-- 前后缀 / clear -->
-<antd:Input Prefix="https://" Suffix=".com" AllowClear="True" />
+<!-- 前置/后置标签 -->
+<antd:Input AddonBefore="https://" AddonAfter=".com" AllowClear="True" />
 ```
 
 | 参数 | 类型 | 默认值 |
 |---|---|---|
+| `AddonAfter` | Object | null |
+| `AddonAfterCornerRadius` | CornerRadius | CornerRadius |
+| `AddonBefore` | Object | null |
+| `AddonBeforeCornerRadius` | CornerRadius | CornerRadius |
 | `AllowClear` | Boolean | false |
 | `CanClear` | Boolean | false |
 | `ContentHeight` | Double | 22 |
 | `CornerRadius` | CornerRadius | CornerRadius |
+| `CountText` | String | "0" |
+| `FieldCornerRadius` | CornerRadius | CornerRadius |
+| `HasAddonAfter` | Boolean | false |
+| `HasAddonBefore` | Boolean | false |
 | `HasPrefix` | Boolean | false |
 | `HasSuffix` | Boolean | false |
 | `HostHeight` | Double | 30 |
@@ -238,14 +247,47 @@ XAML 里引用 token（`{DynamicResource Antd.colorPrimary}`），用 `StaticRes
 | `Placeholder` | String | "" |
 | `PlaceholderBrush` | Brush | theme token |
 | `Prefix` | Object | null |
+| `ShowCount` | Boolean | false |
 | `ShowPlaceholder` | Boolean | false |
 | `Size` | AntdSize | AntdSize |
 | `Status` | AntdStatus | AntdStatus |
 | `Suffix` | Object | null |
 
+### 密码输入框 `PasswordInput`
+
+**Tier 1 · 生产核心** — 支持双向绑定 Password、明密文切换眼睛按钮、清除按钮、前缀图标、MaxLength 与校验状态。
+
+```xml
+<antd:PasswordInput Width="240" Placeholder="请输入密码" AllowClear="True"
+                   Password="{Binding Secret, Mode=TwoWay}" />
+```
+
+| 参数 | 类型 | 默认值 |
+|---|---|---|
+| `AllowClear` | Boolean | false |
+| `CanClear` | Boolean | false |
+| `CornerRadius` | CornerRadius | CornerRadius |
+| `HasPrefix` | Boolean | false |
+| `HostHeight` | Double | 30 |
+| `IconBrush` | Brush | theme token |
+| `IsFocusedState` | Boolean | false |
+| `IsPasswordVisible` | Boolean | false |
+| `MaxLength` | Int32 | 0 |
+| `Password` | String | "" |
+| `PasswordChar` | Char | Char |
+| `Placeholder` | String | null |
+| `PlaceholderBrush` | Brush | theme token |
+| `Prefix` | Object | null |
+| `ShowPlaceholder` | Boolean | false |
+| `Size` | AntdSize | AntdSize |
+| `Status` | AntdStatus | AntdStatus |
+| `VisibilityToggle` | Boolean | true |
+
+事件：`PasswordChanged`
+
 ### 文本 `Text`
 
-Typography 的正文，支持次要/成功/警告/危险语义色。
+**Tier 2 · 标准** — Typography 的正文，支持次要/成功/警告/危险语义色。
 
 ```xml
 <antd:Text />
@@ -262,7 +304,7 @@ Typography 的正文，支持次要/成功/警告/危险语义色。
 
 ### 标题 `Title`
 
-Typography 的标题，1–5 级。
+**Tier 2 · 标准** — Typography 的标题，1–5 级。
 
 ```xml
 <antd:Title />
@@ -274,7 +316,7 @@ Typography 的标题，1–5 级。
 
 ### 段落 `Paragraph`
 
-多行正文，可带省略与复制。
+**Tier 2 · 标准** — 多行正文，可带省略与复制。
 
 ```xml
 <antd:Paragraph />
@@ -286,7 +328,7 @@ Typography 的标题，1–5 级。
 
 ### 链接 `Link`
 
-带下划线与悬停态的文本链接。
+**Tier 2 · 标准** — 带下划线与悬停态的文本链接。
 
 ```xml
 <antd:Link />
@@ -299,7 +341,7 @@ Typography 的标题，1–5 级。
 
 ### 分割线 `Divider`
 
-水平/垂直分割，可带文字。
+**Tier 2 · 标准** — 水平/垂直分割，可带文字。
 
 ```xml
 <antd:Divider />
@@ -318,7 +360,7 @@ Typography 的标题，1–5 级。
 
 ### 间距 `Space`
 
-统一间距排列子元素，边缘不会多出一份。
+**Tier 2 · 标准** — 统一间距排列子元素，边缘不会多出一份。
 
 ```xml
 <antd:Space />
@@ -332,7 +374,7 @@ Typography 的标题，1–5 级。
 
 ### 弹性布局 `Flex`
 
-一维排布，支持对齐、换行与间隔。
+**Tier 2 · 标准** — 一维排布，支持对齐、换行与间隔。
 
 ```xml
 <antd:Flex />
@@ -348,7 +390,7 @@ Typography 的标题，1–5 级。
 
 ### 水印 `Watermark`
 
-在内容上叠加倾斜文字或图片水印。
+**Tier 3 · 实验性** — 在内容上叠加倾斜文字或图片水印。
 
 ```xml
 <antd:Watermark />
@@ -364,7 +406,7 @@ Typography 的标题，1–5 级。
 
 ### 边框光效 `BorderBeam`
 
-沿边框流动的高亮描边，用于强调卡片。
+**Tier 3 · 实验性** — 沿边框流动的高亮描边，用于强调卡片。
 
 ```xml
 <antd:BorderBeam />
@@ -380,7 +422,7 @@ Typography 的标题，1–5 级。
 
 ### 布局容器 `Layout`
 
-页面骨架，配合 Sider / Header / Footer / Content 使用。
+**Tier 2 · 标准** — 页面骨架，配合 Sider / Header / Footer / Content 使用。
 
 ```xml
 <antd:Layout />
@@ -392,7 +434,7 @@ Typography 的标题，1–5 级。
 
 ### 侧边栏 `Sider`
 
-可折叠侧边栏，折叠后保留图标区。
+**Tier 2 · 标准** — 可折叠侧边栏，折叠后保留图标区。
 
 ```xml
 <antd:Sider />
@@ -406,7 +448,7 @@ Typography 的标题，1–5 级。
 
 ### 页头 `Header`
 
-顶部条，默认高度与内边距按 token。
+**Tier 2 · 标准** — 顶部条，默认高度与内边距按 token。
 
 ```xml
 <antd:Header />
@@ -414,7 +456,7 @@ Typography 的标题，1–5 级。
 
 ### 页脚 `Footer`
 
-底部条。
+**Tier 2 · 标准** — 底部条。
 
 ```xml
 <antd:Footer />
@@ -422,7 +464,7 @@ Typography 的标题，1–5 级。
 
 ### 内容区 `Content`
 
-主内容区，带 token 内边距。
+**Tier 2 · 标准** — 主内容区，带 token 内边距。
 
 ```xml
 <antd:Content />
@@ -430,7 +472,7 @@ Typography 的标题，1–5 级。
 
 ### 行 `Row`
 
-24 栅格的行容器，配合 Col 使用。
+**Tier 2 · 标准** — 24 栅格的行容器，配合 Col 使用。
 
 ```xml
 <antd:Row />
@@ -445,7 +487,7 @@ Typography 的标题，1–5 级。
 
 ### 列 `Col`
 
-栅格列，支持 span / offset。
+**Tier 2 · 标准** — 栅格列，支持 span / offset。
 
 ```xml
 <antd:Col />
@@ -464,7 +506,7 @@ Typography 的标题，1–5 级。
 
 ### 瀑布流 `Masonry`
 
-按列高度自动分配的多列布局。
+**Tier 3 · 实验性** — 按列高度自动分配的多列布局。
 
 ```xml
 <antd:Masonry />
@@ -477,7 +519,7 @@ Typography 的标题，1–5 级。
 
 ### 分隔面板 `Splitter`
 
-可拖拽调整两栏尺寸。
+**Tier 3 · 实验性** — 可拖拽调整两栏尺寸。
 
 ```xml
 <antd:Splitter />
@@ -490,7 +532,7 @@ Typography 的标题，1–5 级。
 
 ### 固钉 `Affix`
 
-滚动到阈值后把内容固定在顶部。
+**Tier 3 · 实验性** — 滚动到阈值后把内容固定在顶部。
 
 ```xml
 <antd:Affix />
@@ -503,7 +545,7 @@ Typography 的标题，1–5 级。
 
 ### 锚点 `Anchor`
 
-页面内跳转，滚动时高亮当前段落。
+**Tier 3 · 实验性** — 页面内跳转，滚动时高亮当前段落。
 
 ```xml
 <antd:Anchor />
@@ -516,7 +558,7 @@ Typography 的标题，1–5 级。
 
 ### 面包屑 `Breadcrumb`
 
-层级路径，自动插入分隔符。
+**Tier 2 · 标准** — 层级路径，自动插入分隔符。
 
 ```xml
 <antd:Breadcrumb />
@@ -528,7 +570,7 @@ Typography 的标题，1–5 级。
 
 ### 下拉菜单 `Dropdown`
 
-点击/悬停触发，菜单项复用 MenuNode 数据。
+**Tier 1 · 生产核心** — 点击/悬停触发，菜单项复用 MenuNode 数据。
 
 ```xml
 <antd:Dropdown />
@@ -543,7 +585,7 @@ Typography 的标题，1–5 级。
 
 ### 导航菜单 `Menu`
 
-垂直或水平菜单，支持多级与选中态；方向键可操作。
+**Tier 1 · 生产核心** — 垂直或水平菜单，支持多级与选中态；方向键可操作。
 
 ```xml
 <antd:Menu SelectedIndex="{Binding MenuIndex, Mode=TwoWay}">
@@ -564,7 +606,7 @@ Typography 的标题，1–5 级。
 
 ### 分页 `Pagination`
 
-页码、上一页/下一页与总数，超出时折叠省略号。
+**Tier 1 · 生产核心** — 页码、上一页/下一页与总数，超出时折叠省略号。
 
 ```xml
 <antd:Pagination Total="{Binding Total}" PageSize="10"
@@ -583,7 +625,7 @@ Typography 的标题，1–5 级。
 
 ### 步骤条 `Steps`
 
-流程进度，支持当前步与状态色。
+**Tier 2 · 标准** — 流程进度，支持当前步与状态色。
 
 ```xml
 <antd:Steps Current="{Binding Step}">
@@ -600,7 +642,7 @@ Typography 的标题，1–5 级。
 
 ### 标签页 `Tabs`
 
-横向切换内容区，支持卡片式与居中。
+**Tier 1 · 生产核心** — 横向切换内容区，支持卡片式与居中。
 
 ```xml
 <antd:Tabs SelectedIndex="{Binding TabIndex, Mode=TwoWay}">
@@ -617,7 +659,7 @@ Typography 的标题，1–5 级。
 
 ### 树形控件 `Tree`
 
-层级数据展示与选择，键盘可导航。
+**Tier 1 · 生产核心** — 层级数据展示与选择，键盘可导航。
 
 ```xml
 <antd:Tree ItemsSource="{Binding Nodes}" DisplayMemberPath="Name" />
@@ -630,7 +672,7 @@ Typography 的标题，1–5 级。
 
 ### 自动完成 `AutoComplete`
 
-输入时给出候选，上下键选择。
+**Tier 2 · 标准** — 输入时给出候选，上下键选择。
 
 ```xml
 <antd:AutoComplete />
@@ -651,7 +693,7 @@ Typography 的标题，1–5 级。
 
 ### 级联选择 `Cascader`
 
-多级联动选择，逐列展开。
+**Tier 2 · 标准** — 多级联动选择，逐列展开。
 
 ```xml
 <antd:Cascader />
@@ -671,7 +713,7 @@ Typography 的标题，1–5 级。
 
 ### 复选框 `Checkbox`
 
-支持半选（IsThreeState）与禁用。
+**Tier 1 · 生产核心** — 支持半选（IsThreeState）与禁用。
 
 ```xml
 <antd:Checkbox />
@@ -687,7 +729,7 @@ Typography 的标题，1–5 级。
 
 ### 颜色选择 `ColorPicker`
 
-预设色板 + 常用颜色，弹出面板选择。
+**Tier 3 · 实验性** — 预设色板 + 常用颜色，弹出面板选择。
 
 ```xml
 <antd:ColorPicker />
@@ -710,7 +752,7 @@ Typography 的标题，1–5 级。
 
 ### 日期选择 `DatePicker`
 
-单日期选择，面板与输入框联动。
+**Tier 1 · 生产核心** — 单日期选择，面板与输入框联动。
 
 ```xml
 <antd:DatePicker Width="220" AllowClear="True"
@@ -747,7 +789,7 @@ picker.DisabledDate = d => d < DateTime.Today;
 
 ### 表单 `Form`
 
-标签布局、必填校验与错误提示；支持横向布局与标签列宽。
+**Tier 1 · 生产核心** — 标签布局、必填校验与错误提示；支持横向布局与标签列宽。
 
 ```xml
 <antd:Form LabelWidth="96">
@@ -769,7 +811,7 @@ if (!await form.ValidateAsync()) return;   // 含异步校验
 
 ### 数字输入框 `InputNumber`
 
-带步进按钮，外部赋值也会收敛到声明范围。
+**Tier 1 · 生产核心** — 带步进按钮，外部赋值也会收敛到声明范围。
 
 ```xml
 <antd:InputNumber />
@@ -790,7 +832,7 @@ if (!await form.ValidateAsync()) return;   // 含异步校验
 
 ### @提及 `Mentions`
 
-输入 @ 触发候选。
+**Tier 3 · 实验性** — 输入 @ 触发候选。
 
 ```xml
 <antd:Mentions />
@@ -808,7 +850,7 @@ if (!await form.ValidateAsync()) return;   // 含异步校验
 
 ### 单选框 `Radio`
 
-同组互斥选择。
+**Tier 1 · 生产核心** — 同组互斥选择。
 
 ```xml
 <antd:Radio />
@@ -822,7 +864,7 @@ if (!await form.ValidateAsync()) return;   // 含异步校验
 
 ### 评分 `Rate`
 
-星级评分，支持半星；方向键可调。
+**Tier 2 · 标准** — 星级评分，支持半星；方向键可调。
 
 ```xml
 <antd:Rate />
@@ -839,7 +881,7 @@ if (!await form.ValidateAsync()) return;   // 含异步校验
 
 ### 选择器 `Select`
 
-单选下拉，支持清除与占位。
+**Tier 1 · 生产核心** — 单选下拉，支持清除与占位。
 
 ```xml
 <antd:Select Width="240" Placeholder="选择状态"
@@ -853,7 +895,7 @@ if (!await form.ValidateAsync()) return;   // 含异步校验
 
 ### 滑动输入条 `Slider`
 
-连续或分段取值。
+**Tier 2 · 标准** — 连续或分段取值。
 
 ```xml
 <antd:Slider />
@@ -867,7 +909,7 @@ if (!await form.ValidateAsync()) return;   // 含异步校验
 
 ### 开关 `Switch`
 
-两种状态的即时切换。
+**Tier 1 · 生产核心** — 两种状态的即时切换。
 
 ```xml
 <antd:Switch IsChecked="{Binding Enabled, Mode=TwoWay}" />
@@ -888,7 +930,7 @@ if (!await form.ValidateAsync()) return;   // 含异步校验
 
 ### 时间选择 `TimePicker`
 
-时分秒选择面板。
+**Tier 1 · 生产核心** — 时分秒选择面板。
 
 ```xml
 <antd:TimePicker />
@@ -911,7 +953,7 @@ if (!await form.ValidateAsync()) return;   // 含异步校验
 
 ### 穿梭框 `Transfer`
 
-两栏列表之间移动条目。
+**Tier 2 · 标准** — 两栏列表之间移动条目。
 
 ```xml
 <antd:Transfer />
@@ -929,7 +971,7 @@ if (!await form.ValidateAsync()) return;   // 含异步校验
 
 ### 树选择 `TreeSelect`
 
-下拉里的树形选择。
+**Tier 2 · 标准** — 下拉里的树形选择。
 
 ```xml
 <antd:TreeSelect />
@@ -949,7 +991,7 @@ if (!await form.ValidateAsync()) return;   // 含异步校验
 
 ### 上传 `Upload`
 
-拖拽/点选收集文件并列出，传输由宿主完成；拖拽区键盘可操作。
+**Tier 2 · 标准** — 拖拽/点选收集文件并列出，传输由宿主完成；拖拽区键盘可操作。
 
 ```xml
 <antd:Upload Accept=".csv,.xlsx" AutoUpload="True"
@@ -973,7 +1015,7 @@ upload.Uploader = async (file, progress, token) =>
 
 ### 分段控制器 `Segmented`
 
-多选项的紧凑切换。
+**Tier 2 · 标准** — 多选项的紧凑切换。
 
 ```xml
 <antd:Segmented />
@@ -988,7 +1030,7 @@ upload.Uploader = async (file, progress, token) =>
 
 ### 头像 `Avatar`
 
-图片、图标或文字头像，支持组。
+**Tier 2 · 标准** — 图片、图标或文字头像，支持组。
 
 ```xml
 <antd:Avatar />
@@ -1007,7 +1049,7 @@ upload.Uploader = async (file, progress, token) =>
 
 ### 徽标数 `Badge`
 
-红点或数字角标，可独立展示。
+**Tier 2 · 标准** — 红点或数字角标，可独立展示。
 
 ```xml
 <antd:Badge />
@@ -1028,7 +1070,7 @@ upload.Uploader = async (file, progress, token) =>
 
 ### 日历 `Calendar`
 
-月视图，日期格可键盘导航。
+**Tier 3 · 实验性** — 月视图，日期格可键盘导航。
 
 ```xml
 <antd:Calendar />
@@ -1047,7 +1089,7 @@ upload.Uploader = async (file, progress, token) =>
 
 ### 卡片 `Card`
 
-内容容器，带标题、额外操作与操作区。
+**Tier 1 · 生产核心** — 内容容器，带标题、额外操作与操作区。
 
 ```xml
 <antd:Card />
@@ -1063,7 +1105,7 @@ upload.Uploader = async (file, progress, token) =>
 
 ### 走马灯 `Carousel`
 
-轮播内容，可自动播放（减动效时停）。
+**Tier 3 · 实验性** — 轮播内容，可自动播放（减动效时停）。
 
 ```xml
 <antd:Carousel />
@@ -1080,7 +1122,7 @@ upload.Uploader = async (file, progress, token) =>
 
 ### 折叠面板 `Collapse`
 
-手风琴式展开；头部可聚焦，空格/回车切换。
+**Tier 2 · 标准** — 手风琴式展开；头部可聚焦，空格/回车切换。
 
 ```xml
 <antd:Collapse>
@@ -1098,7 +1140,7 @@ upload.Uploader = async (file, progress, token) =>
 
 ### 描述列表 `Descriptions`
 
-键值对信息展示，支持多列。
+**Tier 2 · 标准** — 键值对信息展示，支持多列。
 
 ```xml
 <antd:Descriptions />
@@ -1111,7 +1153,7 @@ upload.Uploader = async (file, progress, token) =>
 
 ### 空状态 `Empty`
 
-占位插图与说明文案。
+**Tier 2 · 标准** — 占位插图与说明文案。
 
 ```xml
 <antd:Empty />
@@ -1126,7 +1168,7 @@ upload.Uploader = async (file, progress, token) =>
 
 ### 图片 `Image`
 
-带预览的图片。
+**Tier 3 · 实验性** — 带预览的图片。
 
 ```xml
 <antd:Image />
@@ -1142,7 +1184,7 @@ upload.Uploader = async (file, progress, token) =>
 
 ### 列表 `List`
 
-纵向条目，支持标题、描述与操作。
+**Tier 2 · 标准** — 纵向条目，支持标题、描述与操作。
 
 ```xml
 <antd:List />
@@ -1155,7 +1197,7 @@ upload.Uploader = async (file, progress, token) =>
 
 ### 二维码 `QRCode`
 
-生成二维码图形，可设颜色与纠错级别。
+**Tier 3 · 实验性** — 生成二维码图形，可设颜色与纠错级别。
 
 ```xml
 <antd:QRCode />
@@ -1170,7 +1212,7 @@ upload.Uploader = async (file, progress, token) =>
 
 ### 统计数值 `Statistic`
 
-大字号数值 + 前缀/后缀。
+**Tier 2 · 标准** — 大字号数值 + 前缀/后缀。
 
 ```xml
 <antd:Statistic />
@@ -1190,7 +1232,7 @@ upload.Uploader = async (file, progress, token) =>
 
 ### 表格 `Table`
 
-基于 DataGrid 重绘，保留排序、列宽与虚拟化。
+**Tier 1 · 生产核心** — 基于 DataGrid 重绘，保留排序、列宽与虚拟化。
 
 ```xml
 <antd:Table ItemsSource="{Binding Rows}" FrozenColumnCount="2">
@@ -1223,7 +1265,7 @@ upload.Uploader = async (file, progress, token) =>
 
 ### 标签 `Tag`
 
-状态色标签，可关闭。
+**Tier 1 · 生产核心** — 状态色标签，可关闭。
 
 ```xml
 <antd:Tag />
@@ -1244,7 +1286,7 @@ upload.Uploader = async (file, progress, token) =>
 
 ### 时间轴 `Timeline`
 
-纵向事件节点。
+**Tier 2 · 标准** — 纵向事件节点。
 
 ```xml
 <antd:Timeline />
@@ -1252,7 +1294,7 @@ upload.Uploader = async (file, progress, token) =>
 
 ### 文字提示 `Tooltip`
 
-悬停/聚焦时的简短说明，已带阴影。
+**Tier 2 · 标准** — 悬停/聚焦时的简短说明，已带阴影。
 
 ```xml
 <antd:Tooltip />
@@ -1264,7 +1306,7 @@ upload.Uploader = async (file, progress, token) =>
 
 ### 漫游式引导 `Tour`
 
-分步高亮目标元素。
+**Tier 3 · 实验性** — 分步高亮目标元素。
 
 ```xml
 <antd:Tour />
@@ -1284,7 +1326,7 @@ upload.Uploader = async (file, progress, token) =>
 
 ### 警告提示 `Alert`
 
-四种语义状态，可带标题、描述与关闭。
+**Tier 1 · 生产核心** — 四种语义状态，可带标题、描述与关闭。
 
 ```xml
 <antd:Alert Type="Success" Message="保存成功"
@@ -1316,7 +1358,7 @@ upload.Uploader = async (file, progress, token) =>
 
 ### 抽屉 `Drawer`
 
-从四边滑出，入退场带方向滑动。
+**Tier 1 · 生产核心** — 从四边滑出，入退场带方向滑动。
 
 ```xml
 <antd:Drawer />
@@ -1333,7 +1375,7 @@ upload.Uploader = async (file, progress, token) =>
 
 ### 对话框 `Modal`
 
-遮罩 + 卡片，焦点循环、Esc 关闭、退场动效。
+**Tier 1 · 生产核心** — 遮罩 + 卡片，焦点循环、Esc 关闭、退场动效。
 
 ```xml
 <!-- 声明式 -->
@@ -1364,7 +1406,7 @@ Modal.Info("提示", "保存成功");
 
 ### 气泡确认 `Popconfirm`
 
-行内二次确认，面板带阴影。
+**Tier 1 · 生产核心** — 行内二次确认，面板带阴影。
 
 ```xml
 <antd:Popconfirm />
@@ -1388,7 +1430,7 @@ Modal.Info("提示", "保存成功");
 
 ### 气泡卡片 `Popover`
 
-悬停/点击浮现的富内容面板。
+**Tier 2 · 标准** — 悬停/点击浮现的富内容面板。
 
 ```xml
 <antd:Popover />
@@ -1402,7 +1444,7 @@ Modal.Info("提示", "保存成功");
 
 ### 进度条 `Progress`
 
-线形与环形进度。
+**Tier 2 · 标准** — 线形与环形进度。
 
 ```xml
 <antd:Progress Percent="{Binding Percent}" />
@@ -1419,7 +1461,7 @@ Modal.Info("提示", "保存成功");
 
 ### 结果页 `Result`
 
-操作结果的整页反馈，四种状态。
+**Tier 2 · 标准** — 操作结果的整页反馈，四种状态。
 
 ```xml
 <antd:Result />
@@ -1443,7 +1485,7 @@ Modal.Info("提示", "保存成功");
 
 ### 骨架屏 `Skeleton`
 
-加载占位，支持头像与段落形态。
+**Tier 2 · 标准** — 加载占位，支持头像与段落形态。
 
 ```xml
 <antd:Skeleton />
@@ -1458,7 +1500,7 @@ Modal.Info("提示", "保存成功");
 
 ### 加载中 `Spin`
 
-旋转指示器，可包裹内容。
+**Tier 1 · 生产核心** — 旋转指示器，可包裹内容。
 
 ```xml
 <antd:Spin />

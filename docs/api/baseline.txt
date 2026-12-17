@@ -9,6 +9,7 @@ E:Antd.Wpf.Controls.Menu.ItemSelected
 E:Antd.Wpf.Controls.Modal.Canceled
 E:Antd.Wpf.Controls.Modal.Ok
 E:Antd.Wpf.Controls.Pagination.PageChanged
+E:Antd.Wpf.Controls.PasswordInput.PasswordChanged
 E:Antd.Wpf.Controls.Popconfirm.Canceled
 E:Antd.Wpf.Controls.Popconfirm.Confirmed
 E:Antd.Wpf.Controls.SelectBase.LoadMoreRequested
@@ -336,10 +337,18 @@ F:Antd.Wpf.Controls.Image.IsPreviewVisibleProperty : System.Windows.DependencyPr
 F:Antd.Wpf.Controls.Image.PreviewProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Image.SourceProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Image.StretchProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.AddonAfterCornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.AddonAfterProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.AddonBeforeCornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.AddonBeforeProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Input.AllowClearProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Input.CanClearProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Input.ContentHeightProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Input.CornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.CountTextProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.FieldCornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.HasAddonAfterProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.HasAddonBeforeProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Input.HasPrefixProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Input.HasSuffixProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Input.HostHeightProperty : System.Windows.DependencyProperty
@@ -348,6 +357,7 @@ F:Antd.Wpf.Controls.Input.IsMultilineProperty : System.Windows.DependencyPropert
 F:Antd.Wpf.Controls.Input.PlaceholderBrushProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Input.PlaceholderProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Input.PrefixProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.Input.ShowCountProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Input.ShowPlaceholderProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Input.SizeProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Input.StatusProperty : System.Windows.DependencyProperty
@@ -430,6 +440,24 @@ F:Antd.Wpf.Controls.Pagination.TotalProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.PaginationPageButton.IsActiveProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.PaginationPageButton.IsEllipsisProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Paragraph.TypeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.PasswordInput.AllowClearProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.PasswordInput.CanClearProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.PasswordInput.CornerRadiusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.PasswordInput.HasPrefixProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.PasswordInput.HostHeightProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.PasswordInput.IconBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.PasswordInput.IsFocusedStateProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.PasswordInput.IsPasswordVisibleProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.PasswordInput.MaxLengthProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.PasswordInput.PasswordCharProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.PasswordInput.PasswordProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.PasswordInput.PlaceholderBrushProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.PasswordInput.PlaceholderProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.PasswordInput.PrefixProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.PasswordInput.ShowPlaceholderProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.PasswordInput.SizeProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.PasswordInput.StatusProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.PasswordInput.VisibilityToggleProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Popconfirm.CancelTextProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Popconfirm.ConfirmTextProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Popconfirm.DescriptionProperty : System.Windows.DependencyProperty
@@ -502,6 +530,7 @@ F:Antd.Wpf.Controls.SelectBase.GroupMemberPathProperty : System.Windows.Dependen
 F:Antd.Wpf.Controls.SelectBase.HasSelectionProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.SelectBase.IsLoadingMoreProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.SelectBase.IsMultipleProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectBase.IsOptionSelectedProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.SelectBase.MaxTagCountProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.SelectBase.PlaceholderBrushProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.SelectBase.PlaceholderProperty : System.Windows.DependencyProperty
@@ -518,6 +547,8 @@ F:Antd.Wpf.Controls.SelectCore.ItemsSourceProperty : System.Windows.DependencyPr
 F:Antd.Wpf.Controls.SelectCore.MaxDropDownHeightProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.SelectCore.SelectedIndexProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.SelectCore.SelectedItemProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectCore.SelectedValuePathProperty : System.Windows.DependencyProperty
+F:Antd.Wpf.Controls.SelectCore.SelectedValueProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Sider.CollapsedProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Sider.CollapsedWidthProperty : System.Windows.DependencyProperty
 F:Antd.Wpf.Controls.Sider.SiderWidthProperty : System.Windows.DependencyProperty
@@ -781,6 +812,8 @@ M:Antd.Wpf.Controls.OverlayBase.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Pagination.OnApplyTemplate() -> System.Void
 M:Antd.Wpf.Controls.Pagination.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Paragraph.UpdateVisualState() -> System.Void
+M:Antd.Wpf.Controls.PasswordInput.OnApplyTemplate() -> System.Void
+M:Antd.Wpf.Controls.PasswordInput.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Popconfirm.OnApplyTemplate() -> System.Void
 M:Antd.Wpf.Controls.Popconfirm.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.QRCode.UpdateVisualState() -> System.Void
@@ -789,6 +822,7 @@ M:Antd.Wpf.Controls.Result.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.Row.BreakpointFor(System.Double) -> Antd.Wpf.Controls.Breakpoint
 M:Antd.Wpf.Controls.Segmented.UpdateVisualState() -> System.Void
 M:Antd.Wpf.Controls.SelectBase.CompleteLoadMore() -> System.Void
+M:Antd.Wpf.Controls.SelectBase.GetIsOptionSelected(System.Windows.DependencyObject) -> System.Boolean
 M:Antd.Wpf.Controls.SelectBase.OnApplyTemplate() -> System.Void
 M:Antd.Wpf.Controls.SelectBase.TryApplyRemoteResults(System.Int32, System.Collections.IEnumerable) -> System.Boolean
 M:Antd.Wpf.Controls.SelectBase.UpdateVisualState() -> System.Void
@@ -1173,10 +1207,18 @@ P:Antd.Wpf.Controls.Image.IsPreviewVisible : System.Boolean [get;set]
 P:Antd.Wpf.Controls.Image.Preview : System.Boolean [get;set]
 P:Antd.Wpf.Controls.Image.Source : System.Windows.Media.ImageSource [get;set]
 P:Antd.Wpf.Controls.Image.Stretch : System.Windows.Media.Stretch [get;set]
+P:Antd.Wpf.Controls.Input.AddonAfter : System.Object [get;set]
+P:Antd.Wpf.Controls.Input.AddonAfterCornerRadius : System.Windows.CornerRadius [get]
+P:Antd.Wpf.Controls.Input.AddonBefore : System.Object [get;set]
+P:Antd.Wpf.Controls.Input.AddonBeforeCornerRadius : System.Windows.CornerRadius [get]
 P:Antd.Wpf.Controls.Input.AllowClear : System.Boolean [get;set]
 P:Antd.Wpf.Controls.Input.CanClear : System.Boolean [get]
 P:Antd.Wpf.Controls.Input.ContentHeight : System.Double [get]
 P:Antd.Wpf.Controls.Input.CornerRadius : System.Windows.CornerRadius [get;set]
+P:Antd.Wpf.Controls.Input.CountText : System.String [get]
+P:Antd.Wpf.Controls.Input.FieldCornerRadius : System.Windows.CornerRadius [get]
+P:Antd.Wpf.Controls.Input.HasAddonAfter : System.Boolean [get]
+P:Antd.Wpf.Controls.Input.HasAddonBefore : System.Boolean [get]
 P:Antd.Wpf.Controls.Input.HasPrefix : System.Boolean [get]
 P:Antd.Wpf.Controls.Input.HasSuffix : System.Boolean [get]
 P:Antd.Wpf.Controls.Input.HostHeight : System.Double [get]
@@ -1185,6 +1227,7 @@ P:Antd.Wpf.Controls.Input.IsMultiline : System.Boolean [get;set]
 P:Antd.Wpf.Controls.Input.Placeholder : System.String [get;set]
 P:Antd.Wpf.Controls.Input.PlaceholderBrush : System.Windows.Media.Brush [get]
 P:Antd.Wpf.Controls.Input.Prefix : System.Object [get;set]
+P:Antd.Wpf.Controls.Input.ShowCount : System.Boolean [get;set]
 P:Antd.Wpf.Controls.Input.ShowPlaceholder : System.Boolean [get]
 P:Antd.Wpf.Controls.Input.Size : Antd.Wpf.Controls.AntdSize [get;set]
 P:Antd.Wpf.Controls.Input.Status : Antd.Wpf.Controls.AntdStatus [get;set]
@@ -1264,6 +1307,24 @@ P:Antd.Wpf.Controls.Pagination.Total : System.Int32 [get;set]
 P:Antd.Wpf.Controls.PaginationPageButton.IsActive : System.Boolean [get;set]
 P:Antd.Wpf.Controls.PaginationPageButton.IsEllipsis : System.Boolean [get;set]
 P:Antd.Wpf.Controls.Paragraph.Type : Antd.Wpf.Controls.TextType [get;set]
+P:Antd.Wpf.Controls.PasswordInput.AllowClear : System.Boolean [get;set]
+P:Antd.Wpf.Controls.PasswordInput.CanClear : System.Boolean [get]
+P:Antd.Wpf.Controls.PasswordInput.CornerRadius : System.Windows.CornerRadius [get;set]
+P:Antd.Wpf.Controls.PasswordInput.HasPrefix : System.Boolean [get]
+P:Antd.Wpf.Controls.PasswordInput.HostHeight : System.Double [get]
+P:Antd.Wpf.Controls.PasswordInput.IconBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.PasswordInput.IsFocusedState : System.Boolean [get]
+P:Antd.Wpf.Controls.PasswordInput.IsPasswordVisible : System.Boolean [get;set]
+P:Antd.Wpf.Controls.PasswordInput.MaxLength : System.Int32 [get;set]
+P:Antd.Wpf.Controls.PasswordInput.Password : System.String [get;set]
+P:Antd.Wpf.Controls.PasswordInput.PasswordChar : System.Char [get;set]
+P:Antd.Wpf.Controls.PasswordInput.Placeholder : System.String [get;set]
+P:Antd.Wpf.Controls.PasswordInput.PlaceholderBrush : System.Windows.Media.Brush [get]
+P:Antd.Wpf.Controls.PasswordInput.Prefix : System.Object [get;set]
+P:Antd.Wpf.Controls.PasswordInput.ShowPlaceholder : System.Boolean [get]
+P:Antd.Wpf.Controls.PasswordInput.Size : Antd.Wpf.Controls.AntdSize [get;set]
+P:Antd.Wpf.Controls.PasswordInput.Status : Antd.Wpf.Controls.AntdStatus [get;set]
+P:Antd.Wpf.Controls.PasswordInput.VisibilityToggle : System.Boolean [get;set]
 P:Antd.Wpf.Controls.Popconfirm.CancelText : System.String [get;set]
 P:Antd.Wpf.Controls.Popconfirm.ConfirmAction : System.Func<System.Threading.Tasks.Task> [get;set]
 P:Antd.Wpf.Controls.Popconfirm.ConfirmText : System.String [get;set]
@@ -1351,6 +1412,8 @@ P:Antd.Wpf.Controls.SelectCore.ItemsView : System.ComponentModel.ICollectionView
 P:Antd.Wpf.Controls.SelectCore.MaxDropDownHeight : System.Double [get;set]
 P:Antd.Wpf.Controls.SelectCore.SelectedIndex : System.Int32 [get;set]
 P:Antd.Wpf.Controls.SelectCore.SelectedItem : System.Object [get;set]
+P:Antd.Wpf.Controls.SelectCore.SelectedValue : System.Object [get;set]
+P:Antd.Wpf.Controls.SelectCore.SelectedValuePath : System.String [get;set]
 P:Antd.Wpf.Controls.SelectCore.VisibleCount : System.Int32 [get]
 P:Antd.Wpf.Controls.SelectItemCollection.Count : System.Int32 [get]
 P:Antd.Wpf.Controls.SelectItemCollection.IsFixedSize : System.Boolean [get]
@@ -2389,6 +2452,7 @@ P:Antd.Wpf.Theme.HighContrastTheme.IsActive : System.Boolean [get]
 P:Antd.Wpf.Theme.Markup.BrushExtension.Name : System.String [get;set]
 P:Antd.Wpf.Theme.Markup.CornerRadiusExtension.Token : System.String [get;set]
 P:Antd.Wpf.Theme.Markup.RatioConverter.Ratio : System.Double [get;set]
+P:Antd.Wpf.Theme.Markup.SharedResourceDictionary.Source : System.Uri [get;set]
 P:Antd.Wpf.Theme.Markup.TokenExtension.Path : System.String [get;set]
 P:Antd.Wpf.Theme.ThemeConfig.Algorithm : Antd.Wpf.Tokens.ThemeAlgorithm [get;set]
 P:Antd.Wpf.Theme.ThemeConfig.IsDark : System.Boolean [get]
@@ -2665,6 +2729,7 @@ T:Antd.Wpf.Controls.OverlayBase
 T:Antd.Wpf.Controls.Pagination
 T:Antd.Wpf.Controls.PaginationPageButton
 T:Antd.Wpf.Controls.Paragraph
+T:Antd.Wpf.Controls.PasswordInput
 T:Antd.Wpf.Controls.Popconfirm
 T:Antd.Wpf.Controls.Popover
 T:Antd.Wpf.Controls.Progress
@@ -2729,6 +2794,7 @@ T:Antd.Wpf.Theme.Markup.CornerRadiusExtension
 T:Antd.Wpf.Theme.Markup.DoubleToCornerRadiusConverter
 T:Antd.Wpf.Theme.Markup.FontFamilyExtension
 T:Antd.Wpf.Theme.Markup.RatioConverter
+T:Antd.Wpf.Theme.Markup.SharedResourceDictionary
 T:Antd.Wpf.Theme.Markup.TokenExtension
 T:Antd.Wpf.Theme.ThemeConfig
 T:Antd.Wpf.Theme.ThemeManager

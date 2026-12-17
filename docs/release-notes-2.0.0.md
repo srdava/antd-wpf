@@ -50,7 +50,11 @@
 | `SystemTheme` | 读取 Windows 应用深浅色 |
 | `HighContrastTheme` | token → 系统色显式映射，`Apply(Application)` 并入资源 |
 | `AntdApp` | 提示落点上下文：`Owner` / `Use(window)`，解析顺序为 显式 → 激活窗口 → MainWindow |
-| 键盘与无障碍 | Dropdown 可 Tab 聚焦、Enter/空格打开、方向键高亮、Enter 选中、Esc 关闭；Modal 关闭后焦点回到触发元素；FormItem 不再占用 Tab 位 |
+| `Input` / `PasswordInput` | `Input` 新增 `ShowCount` / `CountText`、`AddonBefore` / `AddonAfter`（自动压平相邻圆角）；新增独立 `PasswordInput`（双向 `Password`、`VisibilityToggle` 明密文切换、`AllowClear`、`Prefix`、`MaxLength`、`AutomationPeer`） |
+| `Select` MVVM 与多选体验 | 补齐 `SelectedValue` / `SelectedValuePath`、`ObservableCollection` 弱事件实时同步、过滤下选中项保活、真实 `SearchDelay` 防抖、多选下拉勾选对号（`IsOptionSelected`）、修复 `ListBox` 绑定 `ICollectionView` 隐式自动选中首项、修复加载更多文案为 `Loading` |
+| `Form` / `FormItem` 校验加固 | 递归收集嵌套在 `Grid`/`Row`/`Col` 内的 `FormItem`，支持非 `FormItem` 子布局；实时监听 `Validation.ErrorEvent` 与失焦同步 `INotifyDataErrorInfo` / `IDataErrorInfo` / `ValidationRule`；补全多选 `Select`、`PasswordInput`、`InputNumber`、`DatePicker`、`TimePicker`、`TreeSelect`、`Cascader` 判空 |
+| 架构与稳定性加固 | 引入 `ThemeSetter.SetIfDefault` 保护宿主 XAML/Style 覆写不被主题刷新覆盖；引入 `SharedResourceDictionary` 与 `ThemeManager` 缓存消除多字典重复解析；修复 `PopupShadow`/`Button`/`Table`/`Calendar` 4 处静态内存泄漏，修复 `Menu` 水平浮层 `InvalidCastException`、`Tabs` `ItemsSource` 关闭异常与 `Tree` 异步异常未观察 |
+| 键盘与无障碍 | Dropdown 可 Tab 聚焦、Enter/空格打开、方向键高亮、Enter 选中、Esc 关闭；Modal 关闭后焦点回到触发元素；FormItem 不再占用 Tab 位；93 个可构造控件 100% 覆盖 AutomationPeer |
 
 ## 已知限制（请在选型时确认）
 
@@ -64,8 +68,10 @@
 ## 验证基线
 
 ```
-SmokeTests     599 断言 · net48 + net8 双通过
+SmokeTests     666 断言 · net48 + net8 双通过
 FeedbackTests   76 断言
+Integration     28 项真实业务页面自检
 UiTests         45 项真实交互（点击 / 双击 / 键盘）
-TokenParity    536 token × 8 组配置逐值相等
+TokenParity    536 token × 10 组配置 · net48 + net8 双通过
+API Baseline  2810 公开成员（较 2.0 初始基线 +60 / -0，零移除）
 ```
