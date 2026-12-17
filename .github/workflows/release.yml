@@ -1,0 +1,176 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing git tag to pack and publish (e.g. v2.0.0)'
+        required: true
+        default: 'v2.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  pack-and-release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Resolve release tag
+        id: meta
+        shell: pwsh
+        run: |
+          $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ inputs.tag }}" } else { "${{ github.ref_name }}" }
+          if ($tag -notmatch '^v(\d+\.\d+\.\d+.*)$') {
+            throw "Release tag must start with 'v' followed by a SemVer version (got '$tag')."
+          }
+          $ver = $Matches[1]
+          "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "version=$ver" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          Write-Host "Releasing tag=$tag version=$ver"
+
+      - name: Checkout target tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.meta.outputs.tag }}
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Verify package version matches tag
+        shell: pwsh
+        run: |
+          $props = Get-Content "src/Directory.Build.props" -Raw
+          if ($props -notmatch '<Version>([^<]+)</Version>') {
+            throw "Could not find <Version> in src/Directory.Build.props"
+          }
+          $fileVer = $Matches[1].Trim()
+          $tagVer = "${{ steps.meta.outputs.version }}"
+          Write-Host "Directory.Build.props Version=$fileVer, Tag Version=$tagVer"
+          if ($fileVer -ne $tagVer) {
+            throw "Version mismatch: src/Directory.Build.props has '$fileVer' but tag is 'v$tagVer'."
+          }
+
+      - name: Build (net48 + net8.0-windows)
+        run: dotnet build Antd.Wpf.sln -c Release --nologo
+
+      - name: Token parity (net8.0 + net48)
+        shell: pwsh
+        run: |
+          dotnet run --project tests/Antd.Wpf.TokenParity -c Release -f net8.0 --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet run --project tests/Antd.Wpf.TokenParity -c Release -f net48 --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Public API baseline
+        run: dotnet run --project tools/api-baseline -c Release --no-build -- --check --config Release
+
+      - name: Pack NuGet libraries
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path "artifacts/packages" -Force | Out-Null
+          foreach ($proj in @(
+            "src/Antd.Wpf.Tokens/Antd.Wpf.Tokens.csproj",
+            "src/Antd.Wpf.Theme/Antd.Wpf.Theme.csproj",
+            "src/Antd.Wpf.Icons/Antd.Wpf.Icons.csproj",
+            "src/Antd.Wpf.Controls/Antd.Wpf.Controls.csproj"
+          )) {
+            dotnet pack $proj -c Release -o artifacts/packages --nologo --no-build
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Generate SHA256SUMS.txt
+        shell: pwsh
+        run: |
+          $lines = Get-ChildItem "artifacts/packages/*.nupkg" | Sort-Object Name | ForEach-Object {
+            $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $($_.Name)"
+          }
+          $lines | Set-Content -Path "artifacts/packages/SHA256SUMS.txt" -Encoding utf8
+          Get-Content "artifacts/packages/SHA256SUMS.txt"
+
+      - name: Consumer package check (net8.0-windows + net48)
+        shell: pwsh
+        run: |
+          dotnet build tools/package-check/package-check.csproj -c Release --force --nologo
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet run --project tools/package-check/package-check.csproj -c Release -f net8.0-windows --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet run --project tools/package-check/package-check.csproj -c Release -f net48 --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Prepare Release notes
+        shell: pwsh
+        run: |
+          $ver = "${{ steps.meta.outputs.version }}"
+          $notesFile = "docs/release-notes-$ver.md"
+          $outFile = "artifacts/release-body.md"
+          $sb = New-Object System.Text.StringBuilder
+          [void]$sb.AppendLine("## 安装 / Install")
+          [void]$sb.AppendLine("")
+          [void]$sb.AppendLine('```bash')
+          [void]$sb.AppendLine("dotnet add package Antd.Wpf.Controls --version $ver")
+          [void]$sb.AppendLine('```')
+          [void]$sb.AppendLine("")
+          if (Test-Path $notesFile) {
+            [void]$sb.AppendLine((Get-Content $notesFile -Raw))
+            [void]$sb.AppendLine("")
+          }
+          [void]$sb.AppendLine("## NuGet 包 SHA-256")
+          [void]$sb.AppendLine("")
+          [void]$sb.AppendLine('```text')
+          [void]$sb.AppendLine((Get-Content "artifacts/packages/SHA256SUMS.txt" -Raw).TrimEnd())
+          [void]$sb.AppendLine('```')
+          [IO.File]::WriteAllText($outFile, $sb.ToString(), [Text.UTF8Encoding]::new($false))
+
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ steps.meta.outputs.tag }}"
+          $title = "Antd.Wpf $tag"
+          $isPrerelease = $tag -match '-'
+          $assets = @(Get-ChildItem "artifacts/packages/*" -File | Select-Object -ExpandProperty FullName)
+
+          $exists = $false
+          gh release view $tag --repo "${{ github.repository }}" *> $null
+          if ($LASTEXITCODE -eq 0) { $exists = $true }
+
+          if ($exists) {
+            gh release edit $tag --repo "${{ github.repository }}" --title $title --notes-file "artifacts/release-body.md"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            gh release upload $tag @assets --repo "${{ github.repository }}" --clobber
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } else {
+            $ghArgs = @("release", "create", $tag) + $assets + @("--repo", "${{ github.repository }}", "--title", $title, "--notes-file", "artifacts/release-body.md")
+            if ($isPrerelease) { $ghArgs += "--prerelease" } else { $ghArgs += "--latest" }
+            & gh @ghArgs
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Push to NuGet.org (when NUGET_API_KEY secret is set)
+        shell: pwsh
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:NUGET_API_KEY)) {
+            Write-Host "NUGET_API_KEY secret is not configured; skipping NuGet push."
+            exit 0
+          }
+          $src = "https://api.nuget.org/v3/index.json"
+          foreach ($pkg in @(
+            "artifacts/packages/Antd.Wpf.Tokens.${{ steps.meta.outputs.version }}.nupkg",
+            "artifacts/packages/Antd.Wpf.Theme.${{ steps.meta.outputs.version }}.nupkg",
+            "artifacts/packages/Antd.Wpf.Icons.${{ steps.meta.outputs.version }}.nupkg",
+            "artifacts/packages/Antd.Wpf.Controls.${{ steps.meta.outputs.version }}.nupkg"
+          )) {
+            dotnet nuget push $pkg -k $env:NUGET_API_KEY -s $src --skip-duplicate
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
