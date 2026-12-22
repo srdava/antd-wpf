@@ -29,7 +29,19 @@ namespace Antd.Wpf.UiTests
         [DllImport("user32.dll")]
         private static extern IntPtr SetForegroundWindow(IntPtr hWnd);
 
+        [DllImport("user32.dll")]
+        private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId);
+
         public static IntPtr Foreground() { return GetForegroundWindow(); }
+
+        public static uint ForegroundProcessId()
+        {
+            IntPtr hwnd = GetForegroundWindow();
+            if (hwnd == IntPtr.Zero) return 0;
+            uint pid;
+            GetWindowThreadProcessId(hwnd, out pid);
+            return pid;
+        }
 
         public static void SetForeground(IntPtr handle) { SetForegroundWindow(handle); }
 
@@ -379,9 +391,16 @@ namespace Antd.Wpf.UiTests
             Check("clicking an async tree child selects it", text == "node:async-child-2", text);
         }
 
+        private static bool EnsureTargetForeground(Application app)
+        {
+            return app != null && Native.ForegroundProcessId() == (uint)app.ProcessId;
+        }
+
         private static void CheckKeyboardFlow(Window window, UIA3Automation automation, Application app)
         {
-            Check("window is foreground again before keyboard input", Activate(window, app), "not foreground");
+            bool activated = Activate(window, app) && EnsureTargetForeground(app);
+            Check("window is foreground again before keyboard input", activated, activated ? "ok" : "not foreground");
+            if (!activated) return;
 
             // Only the starting focus is set programmatically; everything after is real key input.
             AutomationElement input = window.FindFirstDescendant(cf => cf.ByAutomationId("KeyInput"));
@@ -393,16 +412,21 @@ namespace Antd.Wpf.UiTests
                 input.Focus();
                 Thread.Sleep(250);
             }
-            Check("form field takes keyboard focus", FocusedId(automation) == "KeyInput", FocusedId(automation));
+            bool keyInputFocused = EnsureTargetForeground(app) && FocusedId(automation) == "KeyInput";
+            Check("form field takes keyboard focus", keyInputFocused, FocusedId(automation));
+            if (!keyInputFocused) return;
 
             Native.TypeText("hello");
             Thread.Sleep(250);
             string typed = input.Patterns.Value.Pattern.Value.Value;
             Check("typing fills the form field", typed == "hello", typed);
 
+            if (!EnsureTargetForeground(app)) { Check("Tab moves to the next form field", false, "lost foreground"); return; }
             Native.PressKey(0x09);
             Thread.Sleep(250);
-            Check("Tab moves to the next form field", FocusedId(automation) == "KeyNote", FocusedId(automation));
+            bool keyNoteFocused = EnsureTargetForeground(app) && FocusedId(automation) == "KeyNote";
+            Check("Tab moves to the next form field", keyNoteFocused, FocusedId(automation));
+            if (!keyNoteFocused) return;
 
             Native.TypeText("world");
             Thread.Sleep(250);
@@ -410,9 +434,12 @@ namespace Antd.Wpf.UiTests
             string noteText = note == null ? "<missing>" : note.Patterns.Value.Pattern.Value.Value;
             Check("typing fills the second form field", noteText == "world", noteText);
 
+            if (!EnsureTargetForeground(app)) { Check("Tab reaches the form submit button", false, "lost foreground"); return; }
             Native.PressKey(0x09);
             Thread.Sleep(250);
-            Check("Tab reaches the form submit button", FocusedId(automation) == "KeyModalButton", FocusedId(automation));
+            bool modalBtnFocused = EnsureTargetForeground(app) && FocusedId(automation) == "KeyModalButton";
+            Check("Tab reaches the form submit button", modalBtnFocused, FocusedId(automation));
+            if (!modalBtnFocused) return;
 
             Native.PressKey(0x0D);
             AutomationElement ok = WaitForElement(delegate
@@ -596,11 +623,18 @@ namespace Antd.Wpf.UiTests
         {
             if (args.Length > 0 && File.Exists(args[0])) return args[0];
 
+            string preferredConfig = AppContext.BaseDirectory.IndexOf(
+                Path.DirectorySeparatorChar + "Release" + Path.DirectorySeparatorChar,
+                StringComparison.OrdinalIgnoreCase) >= 0 ? "Release" : "Debug";
+            string fallbackConfig = preferredConfig == "Release" ? "Debug" : "Release";
+
             DirectoryInfo dir = new DirectoryInfo(AppContext.BaseDirectory);
             for (int i = 0; i < 6 && dir != null; i++)
             {
-                string candidate = Path.Combine(dir.FullName, "tests", "Antd.Wpf.UiHost", "bin", "Debug", "net8.0-windows", "Antd.Wpf.UiHost.exe");
-                if (File.Exists(candidate)) return candidate;
+                string preferred = Path.Combine(dir.FullName, "tests", "Antd.Wpf.UiHost", "bin", preferredConfig, "net8.0-windows", "Antd.Wpf.UiHost.exe");
+                if (File.Exists(preferred)) return preferred;
+                string fallback = Path.Combine(dir.FullName, "tests", "Antd.Wpf.UiHost", "bin", fallbackConfig, "net8.0-windows", "Antd.Wpf.UiHost.exe");
+                if (File.Exists(fallback)) return fallback;
                 dir = dir.Parent;
             }
             return null;
