@@ -7,9 +7,14 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Existing git tag to pack and publish (e.g. v2.0.0)'
+        description: 'Existing git tag to pack and verify (e.g. v2.0.1)'
         required: true
-        default: 'v2.0.0'
+        default: 'v2.0.1'
+      dry_run:
+        description: 'Verify build, manifests, and isolated local consumption without publishing'
+        type: boolean
+        required: true
+        default: true
 
 permissions:
   contents: write
@@ -19,18 +24,21 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - name: Resolve release tag
+      - name: Resolve release metadata
         id: meta
         shell: pwsh
         run: |
-          $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ inputs.tag }}" } else { "${{ github.ref_name }}" }
+          $isDispatch = "${{ github.event_name }}" -eq "workflow_dispatch"
+          $tag = if ($isDispatch) { "${{ inputs.tag }}" } else { "${{ github.ref_name }}" }
+          $dryRun = if ($isDispatch) { "${{ inputs.dry_run }}" -eq "true" } else { $false }
           if ($tag -notmatch '^v(\d+\.\d+\.\d+.*)$') {
             throw "Release tag must start with 'v' followed by a SemVer version (got '$tag')."
           }
           $ver = $Matches[1]
           "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "version=$ver" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-          Write-Host "Releasing tag=$tag version=$ver"
+          "dry_run=$($dryRun.ToString().ToLowerInvariant())" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          Write-Host "Releasing tag=$tag version=$ver dry_run=$dryRun"
 
       - name: Checkout target tag
         uses: actions/checkout@v4
@@ -43,19 +51,28 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
-      - name: Verify package version matches tag
+      - name: Record exact commit SHA
+        id: git
         shell: pwsh
         run: |
-          $props = Get-Content "src/Directory.Build.props" -Raw
-          if ($props -notmatch '<Version>([^<]+)</Version>') {
-            throw "Could not find <Version> in src/Directory.Build.props"
+          $sha = (git rev-parse HEAD).Trim()
+          "sha=$sha" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          Write-Host "Target commit SHA: $sha"
+
+      - name: Preflight version, tag, clean tree, and credentials
+        shell: pwsh
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          $params = @{
+            Mode             = "preflight"
+            Version          = "${{ steps.meta.outputs.version }}"
+            ExpectedTag      = "${{ steps.meta.outputs.tag }}"
+            RequireCleanTree = $true
           }
-          $fileVer = $Matches[1].Trim()
-          $tagVer = "${{ steps.meta.outputs.version }}"
-          Write-Host "Directory.Build.props Version=$fileVer, Tag Version=$tagVer"
-          if ($fileVer -ne $tagVer) {
-            throw "Version mismatch: src/Directory.Build.props has '$fileVer' but tag is 'v$tagVer'."
-          }
+          if ("${{ steps.meta.outputs.dry_run }}" -eq "true") { $params.DryRun = $true }
+          & .\tools\verify-release.ps1 @params
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Build (net48 + net8.0-windows)
         run: dotnet build Antd.Wpf.sln -c Release --nologo
@@ -71,9 +88,18 @@ jobs:
       - name: Public API baseline
         run: dotnet run --project tools/api-baseline -c Release --no-build -- --check --config Release
 
-      - name: Pack NuGet libraries
+      - name: Documentation is in sync
         shell: pwsh
         run: |
+          dotnet run --project tools/docs-gen -c Release --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git diff --exit-code -- docs/
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Pack single-build NuGet libraries
+        shell: pwsh
+        run: |
+          if (Test-Path "artifacts/packages") { Remove-Item "artifacts/packages" -Recurse -Force }
           New-Item -ItemType Directory -Path "artifacts/packages" -Force | Out-Null
           foreach ($proj in @(
             "src/Antd.Wpf.Tokens/Antd.Wpf.Tokens.csproj",
@@ -85,30 +111,33 @@ jobs:
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
 
-      - name: Generate SHA256SUMS.txt
+      - name: Generate and verify package + 7-DLL manifests
         shell: pwsh
         run: |
-          $lines = Get-ChildItem "artifacts/packages/*.nupkg" | Sort-Object Name | ForEach-Object {
-            $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
-            "$hash  $($_.Name)"
-          }
-          $lines | Set-Content -Path "artifacts/packages/SHA256SUMS.txt" -Encoding utf8
-          Get-Content "artifacts/packages/SHA256SUMS.txt"
+          & .\tools\verify-release.ps1 `
+            -Mode manifest `
+            -Version "${{ steps.meta.outputs.version }}" `
+            -ExpectedCommit "${{ steps.git.outputs.sha }}" `
+            -PackagesDir "artifacts\packages"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Consumer package check (net8.0-windows + net48)
+      - name: Isolated local consumer check (net8.0-windows + net48)
         shell: pwsh
         run: |
-          dotnet build tools/package-check/package-check.csproj -c Release --force --nologo
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          dotnet run --project tools/package-check/package-check.csproj -c Release -f net8.0-windows --no-build
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          dotnet run --project tools/package-check/package-check.csproj -c Release -f net48 --no-build
+          & .\tools\verify-release.ps1 `
+            -Mode consume `
+            -SourceMode local `
+            -Version "${{ steps.meta.outputs.version }}" `
+            -ExpectedCommit "${{ steps.git.outputs.sha }}" `
+            -PackagesDir "artifacts\packages" `
+            -ExpectedDllManifest "artifacts\packages\DLL-SHA256SUMS.txt"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Prepare Release notes
         shell: pwsh
         run: |
           $ver = "${{ steps.meta.outputs.version }}"
+          $sha = "${{ steps.git.outputs.sha }}"
           $notesFile = "docs/release-notes-$ver.md"
           $outFile = "artifacts/release-body.md"
           $sb = New-Object System.Text.StringBuilder
@@ -118,18 +147,35 @@ jobs:
           [void]$sb.AppendLine("dotnet add package Antd.Wpf.Controls --version $ver")
           [void]$sb.AppendLine('```')
           [void]$sb.AppendLine("")
+          [void]$sb.AppendLine("> 单源封存提交：``$sha``（NuGet 与 GitHub Release 共享同一批构建产物，7/7 DLL SHA-256 已交叉核对）。")
+          [void]$sb.AppendLine("")
           if (Test-Path $notesFile) {
             [void]$sb.AppendLine((Get-Content $notesFile -Raw))
             [void]$sb.AppendLine("")
           }
-          [void]$sb.AppendLine("## NuGet 包 SHA-256")
+          [void]$sb.AppendLine("## 包摘要 SHA-256")
           [void]$sb.AppendLine("")
           [void]$sb.AppendLine('```text')
           [void]$sb.AppendLine((Get-Content "artifacts/packages/SHA256SUMS.txt" -Raw).TrimEnd())
           [void]$sb.AppendLine('```')
+          [void]$sb.AppendLine("")
+          [void]$sb.AppendLine("## 包内 7 个 DLL 摘要 SHA-256")
+          [void]$sb.AppendLine("")
+          [void]$sb.AppendLine('```text')
+          [void]$sb.AppendLine((Get-Content "artifacts/packages/DLL-SHA256SUMS.txt" -Raw).TrimEnd())
+          [void]$sb.AppendLine('```')
           [IO.File]::WriteAllText($outFile, $sb.ToString(), [Text.UTF8Encoding]::new($false))
 
-      - name: Publish GitHub Release
+      - name: Upload sealed artifacts to workflow run
+        uses: actions/upload-artifact@v4
+        with:
+          name: packages-${{ steps.meta.outputs.tag }}
+          path: |
+            artifacts/packages/*
+            artifacts/release-body.md
+
+      - name: Create Draft GitHub Release
+        if: steps.meta.outputs.dry_run != 'true'
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -139,38 +185,138 @@ jobs:
           $isPrerelease = $tag -match '-'
           $assets = @(Get-ChildItem "artifacts/packages/*" -File | Select-Object -ExpandProperty FullName)
 
-          $exists = $false
-          gh release view $tag --repo "${{ github.repository }}" *> $null
-          if ($LASTEXITCODE -eq 0) { $exists = $true }
-
-          if ($exists) {
+          $releaseJson = gh release view $tag --repo "${{ github.repository }}" --json isDraft 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            $relObj = $releaseJson | ConvertFrom-Json
+            if (-not $relObj.isDraft) {
+              throw "Release '$tag' is already published; refusing to overwrite a published release."
+            }
             gh release edit $tag --repo "${{ github.repository }}" --title $title --notes-file "artifacts/release-body.md"
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             gh release upload $tag @assets --repo "${{ github.repository }}" --clobber
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           } else {
-            $ghArgs = @("release", "create", $tag) + $assets + @("--repo", "${{ github.repository }}", "--title", $title, "--notes-file", "artifacts/release-body.md")
-            if ($isPrerelease) { $ghArgs += "--prerelease" } else { $ghArgs += "--latest" }
+            $ghArgs = @("release", "create", $tag) + $assets + @("--repo", "${{ github.repository }}", "--title", $title, "--notes-file", "artifacts/release-body.md", "--draft")
+            if ($isPrerelease) { $ghArgs += "--prerelease" }
             & gh @ghArgs
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
 
-      - name: Push to NuGet.org (when NUGET_API_KEY secret is set)
+      - name: Push sealed packages sequentially to NuGet.org with conflict guard
+        if: steps.meta.outputs.dry_run != 'true'
         shell: pwsh
         env:
           NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
         run: |
-          if ([string]::IsNullOrWhiteSpace($env:NUGET_API_KEY)) {
-            Write-Host "NUGET_API_KEY secret is not configured; skipping NuGet push."
-            exit 0
-          }
+          Add-Type -AssemblyName System.IO.Compression
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $ver = "${{ steps.meta.outputs.version }}"
           $src = "https://api.nuget.org/v3/index.json"
-          foreach ($pkg in @(
-            "artifacts/packages/Antd.Wpf.Tokens.${{ steps.meta.outputs.version }}.nupkg",
-            "artifacts/packages/Antd.Wpf.Theme.${{ steps.meta.outputs.version }}.nupkg",
-            "artifacts/packages/Antd.Wpf.Icons.${{ steps.meta.outputs.version }}.nupkg",
-            "artifacts/packages/Antd.Wpf.Controls.${{ steps.meta.outputs.version }}.nupkg"
-          )) {
-            dotnet nuget push $pkg -k $env:NUGET_API_KEY -s $src --skip-duplicate
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $ids = @("Antd.Wpf.Tokens", "Antd.Wpf.Theme", "Antd.Wpf.Icons", "Antd.Wpf.Controls")
+
+          $expectedDlls = @{}
+          foreach ($line in (Get-Content "artifacts/packages/DLL-SHA256SUMS.txt")) {
+            if ($line -match '^([0-9a-fA-F]{64})\s+(.+)$') { $expectedDlls[$Matches[2].Trim()] = $Matches[1].ToLowerInvariant() }
           }
+
+          function Wait-NuGetAvailable([string]$id, [string]$version) {
+            $lower = $id.ToLowerInvariant()
+            $url = "https://api.nuget.org/v3-flatcontainer/$lower/$version/$lower.$version.nupkg"
+            for ($attempt = 1; $attempt -le 45; $attempt++) {
+              try {
+                $r = Invoke-WebRequest -Uri $url -Method Head -TimeoutSec 15 -ErrorAction Stop
+                if ($r.StatusCode -eq 200) {
+                  Write-Host "NuGet indexed: $id $version (attempt $attempt)"
+                  return $url
+                }
+              } catch { }
+              Write-Host "Waiting for NuGet index of $id $version (attempt $attempt/45)..."
+              Start-Sleep -Seconds 20
+            }
+            throw "Timed out waiting for $id $version to become restorable on nuget.org."
+          }
+
+          foreach ($id in $ids) {
+            $lower = $id.ToLowerInvariant()
+            $pkgPath = "artifacts/packages/$id.$ver.nupkg"
+            $checkUrl = "https://api.nuget.org/v3-flatcontainer/$lower/$ver/$lower.$ver.nupkg"
+            $alreadyExists = $false
+            try {
+              $head = Invoke-WebRequest -Uri $checkUrl -Method Head -TimeoutSec 15 -ErrorAction Stop
+              if ($head.StatusCode -eq 200) { $alreadyExists = $true }
+            } catch { }
+
+            if ($alreadyExists) {
+              Write-Host "Package $id $ver already exists on nuget.org; auditing inner DLL hashes before continuing..."
+              $tmp = Join-Path ([System.IO.Path]::GetTempPath()) "existing-$id-$ver.nupkg"
+              Invoke-WebRequest -Uri $checkUrl -OutFile $tmp -TimeoutSec 30
+              $zip = [System.IO.Compression.ZipFile]::OpenRead($tmp)
+              try {
+                foreach ($entry in ($zip.Entries | Where-Object { $_.FullName -match '^lib/.+\.dll$' })) {
+                  $key = "$id/$($entry.FullName)"
+                  $s = $entry.Open()
+                  $sha = [System.Security.Cryptography.SHA256]::Create()
+                  try {
+                    $actual = ([BitConverter]::ToString($sha.ComputeHash($s)).Replace("-", "")).ToLowerInvariant()
+                  } finally { $sha.Dispose(); $s.Dispose() }
+                  if ($expectedDlls[$key] -ne $actual) {
+                    throw "CONFLICT: existing nuget.org $key ($actual) != candidate ($($expectedDlls[$key])). Aborting — bump patch version!"
+                  }
+                }
+              } finally { $zip.Dispose(); Remove-Item $tmp -Force -ErrorAction SilentlyContinue }
+              Write-Host "Existing $id $ver matches candidate DLLs 100%; skipping nupkg re-push."
+            } else {
+              dotnet nuget push $pkgPath -k $env:NUGET_API_KEY -s $src
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+              Wait-NuGetAvailable $id $ver | Out-Null
+            }
+          }
+
+      - name: Public NuGet verification (fresh cache, signature, 7 DLLs, dual TFM)
+        if: steps.meta.outputs.dry_run != 'true'
+        shell: pwsh
+        run: |
+          & .\tools\verify-release.ps1 `
+            -Mode consume `
+            -SourceMode nuget `
+            -Version "${{ steps.meta.outputs.version }}" `
+            -ExpectedCommit "${{ steps.git.outputs.sha }}" `
+            -ExpectedDllManifest "artifacts\packages\DLL-SHA256SUMS.txt" `
+            -VerifySignature
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Verify Draft GitHub Release attachments match sealed manifests
+        if: steps.meta.outputs.dry_run != 'true'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ steps.meta.outputs.tag }}"
+          $dlDir = Join-Path ([System.IO.Path]::GetTempPath()) ("gh-draft-" + [Guid]::NewGuid().ToString("N").Substring(0, 8))
+          New-Item -ItemType Directory -Path $dlDir -Force | Out-Null
+          try {
+            gh release download $tag --repo "${{ github.repository }}" --dir $dlDir
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            & .\tools\verify-release.ps1 `
+              -Mode compare-dir `
+              -Version "${{ steps.meta.outputs.version }}" `
+              -CompareDir $dlDir `
+              -ExpectedPkgManifest "artifacts\packages\SHA256SUMS.txt" `
+              -ExpectedDllManifest "artifacts\packages\DLL-SHA256SUMS.txt"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } finally {
+            if (Test-Path $dlDir) { Remove-Item $dlDir -Recurse -Force -ErrorAction SilentlyContinue }
+          }
+
+      - name: Publish verified GitHub Release
+        if: steps.meta.outputs.dry_run != 'true'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ steps.meta.outputs.tag }}"
+          $isPrerelease = $tag -match '-'
+          $ghArgs = @("release", "edit", $tag, "--repo", "${{ github.repository }}", "--draft=false")
+          if (-not $isPrerelease) { $ghArgs += "--latest" }
+          & gh @ghArgs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

@@ -7,11 +7,12 @@
     <UseWPF>true</UseWPF>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
-    <RestoreSources>$(MSBuildThisFileDirectory)..\..\artifacts\packages;https://api.nuget.org/v3/index.json</RestoreSources>
+    <AntdVersion Condition="'$(AntdVersion)' == ''">2.0.1</AntdVersion>
+    <RestoreSources Condition="'$(RestoreSources)' == '' and '$(RestoreConfigFile)' == ''">$(MSBuildThisFileDirectory)..\..\artifacts\packages;https://api.nuget.org/v3/index.json</RestoreSources>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Antd.Wpf.Controls" Version="2.0.0" />
+    <PackageReference Include="Antd.Wpf.Controls" Version="[$(AntdVersion)]" />
   </ItemGroup>
 
 </Project>
