@@ -24,7 +24,7 @@
 | 组件 | 计划 71 项中完成 **70 项**（含 `PasswordInput`，分级成熟度矩阵见下） |
 | 设计 token | **536 个**，与 antd `theme.getDesignToken()` 逐值对拍 × 10 组配置 |
 | 图标 | **847 个**（outlined / filled / twotone），懒加载 + 缓存 |
-| 断言 | 组件 666 + 反馈层 76 + 真实页面 28 + FlaUI 45，net48 与 net8 双跑 |
+| 断言 | 组件 689 + 反馈层 76 + 真实页面 28 + FlaUI 45，net48 与 net8 双跑 |
 | 无障碍 | 93 个可构造控件 100% 有 AutomationPeer，统一焦点环，键盘可达 |
 
 ## 截图
@@ -50,7 +50,7 @@
 ## 安装
 
 ```bash
-dotnet add package Antd.Wpf.Controls --version 2.0.0
+dotnet add package Antd.Wpf.Controls --version 2.0.1
 ```
 
 `Antd.Wpf.Controls` 会自动带上 `Antd.Wpf.Theme` / `Antd.Wpf.Icons` / `Antd.Wpf.Tokens`。
@@ -186,7 +186,7 @@ dotnet pack src/Antd.Wpf.Controls -c Release -o artifacts/packages   # 其余三
 dotnet nuget push "artifacts/packages/*.nupkg" -k $env:NUGET_API_KEY -s https://api.nuget.org/v3/index.json
 ```
 
-最新版本为 `2.0.0`（本地全量门禁与双 TFM 消费者校验已通过，待推 nuget.org；1.0.0–1.2.0 已发布）。2.0 变更见 [2.0.0 发布说明](docs/release-notes-2.0.0.md)；1.0.0 发布记录：[Controls](https://www.nuget.org/packages/Antd.Wpf.Controls) · [Theme](https://www.nuget.org/packages/Antd.Wpf.Theme) · [Icons](https://www.nuget.org/packages/Antd.Wpf.Icons) · [Tokens](https://www.nuget.org/packages/Antd.Wpf.Tokens)；
+最新版本为 `2.0.1`（详见 [2.0.1 发布说明](docs/release-notes-2.0.1.md) 与 [2.0.0 发布说明](docs/release-notes-2.0.0.md)）；1.0.0 发布记录：[Controls](https://www.nuget.org/packages/Antd.Wpf.Controls) · [Theme](https://www.nuget.org/packages/Antd.Wpf.Theme) · [Icons](https://www.nuget.org/packages/Antd.Wpf.Icons) · [Tokens](https://www.nuget.org/packages/Antd.Wpf.Tokens)；
 发行版附件（含 SHA-256）见 [Gitee Releases](https://gitee.com/davva/antd.-wpf.-tokens/releases/tag/v1.0.0)。
 
 ## 许可证

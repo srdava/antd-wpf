@@ -64,16 +64,15 @@ WPF 会把 `TextBox.Padding` 复制到内容宿主上，于是 22px 的文字区
 
 | 产物 | 位置 | 说明 |
 |---|---|---|
-| NuGet 包 | `artifacts/packages/*.nupkg` | Tokens / Theme / Icons / Controls，各含 net48 + net8-windows 与 snupkg；包内含 README |
+| NuGet 包 | `artifacts/packages/*.nupkg` | Tokens 面向 netstandard2.0，Theme / Icons / Controls 面向 net48 和 net8.0-windows。每包附带 README 和独立符号包 |
 | 组件文档站 | `docs/site/index.html` | 单文件、零外部依赖；75 个组件的属性表由 `tools/docs-gen` 反射程序集生成，不会与代码漂移 |
 | 迁移指南 | `docs/migration.md` | antd / AntDesign.WPF / 0.x 三条迁移路线 + 常见坑 |
 
 **发布记录**：2026-11-20 10:05–10:06 推送，10:19 全部索引完成（首次发布走了约 14 分钟校验）。
-线上验证方式：清空本地包缓存后，用 `-p:RestoreSources=https://api.nuget.org/v3/index.json`
-让 `tools/package-check` 只从 nuget.org 还原，输出 `VERIFY: PASS`。
-**下一步**：`2.0.0` 已通过本地全量门禁与打包校验，待人工多 DPI / 讲述人走查并持有 nuget.org API Key 后执行 `dotnet nuget push` 与 `v2.0.0` tag；2.1 与桌面扩展层（`Antd.Wpf.Desktop`）见 `docs/optimization-plan.md`。许可证为 MIT：仓库根 `LICENSE` + 包内 `license type="expression"`；`tools/package-check` 会从 `artifacts/packages` 还原并验证包可用。
 
-四个包 ID 已核查：`Antd.Wpf.Tokens` / `.Theme` / `.Icons` / `.Controls` 在 nuget.org 上均未被占用（flatcontainer 返回 404），可直接上传。
+**2.0.0 已发布**　[GitHub Release](https://github.com/srdava/antd-wpf/releases/tag/v2.0.0) 与 [NuGet](https://www.nuget.org/packages/Antd.Wpf.Controls/2.0.0) 均可获取四个包。两渠道的源码提交记录和包内 DLL 哈希存在差异。九项复现场景、临时应对措施和下一版本验收条件见 [2.0.1 稳定性优化方案](optimization-plan-2.0.1.md)。
+
+公网验证使用独立缓存和 `-p:RestoreSources=https://api.nuget.org/v3/index.json`，核对四包版本和 DLL 后，确认 `tools/package-check` 在两个目标上均输出 `VERIFY: PASS`。许可证为 [MIT](../LICENSE)。
 
 打包命令：
 

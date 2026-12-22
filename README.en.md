@@ -24,7 +24,7 @@ Ant Design's **token computation ported to C#**, so WPF controls read colours an
 | Components | **70 of 71** planned (including `PasswordInput` — see the maturity tiers below) |
 | Design tokens | **536**, value-compared against antd's `theme.getDesignToken()` across 10 configurations |
 | Icons | **847** (outlined / filled / two-tone), lazily parsed and cached |
-| Assertions | 666 component + 76 feedback + 28 real-page + 45 FlaUI checks, on both TFMs |
+| Assertions | 689 component + 76 feedback + 28 real-page + 45 FlaUI checks, on both TFMs |
 | Accessibility | AutomationPeer on all 93 constructible controls, shared focus ring, keyboard paths |
 
 ## Screenshots
@@ -50,7 +50,7 @@ All screenshots below are rendered directly from the live controls and Gallery w
 ## Install
 
 ```bash
-dotnet add package Antd.Wpf.Controls --version 2.0.0
+dotnet add package Antd.Wpf.Controls --version 2.0.1
 ```
 
 `Antd.Wpf.Controls` brings `Antd.Wpf.Theme` / `Antd.Wpf.Icons` / `Antd.Wpf.Tokens` along.
