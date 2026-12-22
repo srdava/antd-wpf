@@ -80,6 +80,8 @@ namespace Antd.Wpf.Controls
             ((ThemeScope)d).Rebuild();
         }
 
+        private ResourceDictionary _managedThemeDict;
+
         public ThemeScope()
         {
             Rebuild();
@@ -92,7 +94,11 @@ namespace Antd.Wpf.Controls
             if (mode == ThemeScopeMode.Inherit)
             {
                 ClearValue(SnapshotProperty);
-                Resources = null;
+                if (_managedThemeDict != null && Resources != null)
+                {
+                    Resources.MergedDictionaries.Remove(_managedThemeDict);
+                    _managedThemeDict = null;
+                }
                 return;
             }
 
@@ -103,9 +109,26 @@ namespace Antd.Wpf.Controls
             // One token pass feeds both channels: the C# snapshot and the XAML dictionary.
             ThemeSnapshot snapshot = ThemeManager.CreateSnapshot(config);
             SetValue(SnapshotProperty, snapshot);
-            var scopedResources = new ResourceDictionary();
-            scopedResources.MergedDictionaries.Add(ThemeManager.BuildResources(snapshot));
-            Resources = scopedResources;
+
+            ResourceDictionary nextDict = ThemeManager.BuildResources(snapshot);
+            ResourceDictionary hostResources = Resources;
+            if (hostResources == null)
+            {
+                hostResources = new ResourceDictionary();
+                Resources = hostResources;
+            }
+
+            int idx = _managedThemeDict != null ? hostResources.MergedDictionaries.IndexOf(_managedThemeDict) : -1;
+            if (idx >= 0)
+            {
+                hostResources.MergedDictionaries[idx] = nextDict;
+            }
+            else
+            {
+                // Insert at index 0 so host-merged dictionaries and local keys always win.
+                hostResources.MergedDictionaries.Insert(0, nextDict);
+            }
+            _managedThemeDict = nextDict;
         }
 
         private static ThemeScopeMode Resolve(ThemeScopeMode mode)

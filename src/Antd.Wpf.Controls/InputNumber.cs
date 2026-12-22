@@ -27,7 +27,7 @@ namespace Antd.Wpf.Controls
 
         public static readonly DependencyProperty ValueProperty = DependencyProperty.Register(
             "Value", typeof(double?), typeof(InputNumber),
-            new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnValueChanged));
+            new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnValueChanged, CoerceValueCallbackImpl));
 
         public double? Value
         {
@@ -139,6 +139,21 @@ namespace Antd.Wpf.Controls
         }
         private bool _syncing;
 
+        internal bool HasInvalidText { get; private set; }
+
+        private static bool IsFiniteNumber(double value)
+        {
+            return !double.IsNaN(value) && !double.IsInfinity(value);
+        }
+
+        private static object CoerceValueCallbackImpl(DependencyObject d, object baseValue)
+        {
+            if (baseValue == null) return null;
+            double v = (double)baseValue;
+            if (!IsFiniteNumber(v)) return null;
+            return ((InputNumber)d).Clamp(v);
+        }
+
         private static void OnAppearanceChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             ((InputNumber)d).UpdateVisualState();
@@ -151,20 +166,27 @@ namespace Antd.Wpf.Controls
             // Re-entrancy: coercing the value below fires this callback again. Sync once, then stop.
             if (input._syncing) return;
 
+            input.HasInvalidText = false;
             input.CoerceToLimits();
             input.SyncTextFromValue();
             input.UpdateVisualState();
         }
 
         /// <summary>
-        /// Pulls <see cref="Value"/> back inside [Minimum, Maximum]. Runs for every change of Value,
-        /// Minimum or Maximum, so a bound view model cannot leave the field showing 100 while the
-        /// page declared Maximum=20.
+        /// Pulls <see cref="Value"/> back inside [Minimum, Maximum] and drops non-finite numbers.
         /// </summary>
         private void CoerceToLimits()
         {
             double? current = Value;
             if (!current.HasValue) return;
+
+            if (!IsFiniteNumber(current.Value))
+            {
+                _syncing = true;
+                try { SetCurrentValue(ValueProperty, null); }
+                finally { _syncing = false; }
+                return;
+            }
 
             double clamped = Clamp(current.Value);
             if (clamped == current.Value) return;
@@ -191,11 +213,19 @@ namespace Antd.Wpf.Controls
             {
                 if (string.IsNullOrWhiteSpace(Text))
                 {
+                    HasInvalidText = false;
                     SetCurrentValue(ValueProperty, null);
                 }
-                else if (double.TryParse(Text, NumberStyles.Float, CultureInfo.CurrentCulture, out parsed))
+                else if (double.TryParse(Text, NumberStyles.Float, CultureInfo.CurrentCulture, out parsed)
+                         && IsFiniteNumber(parsed))
                 {
+                    HasInvalidText = false;
                     SetCurrentValue(ValueProperty, Clamp(parsed));
+                }
+                else
+                {
+                    HasInvalidText = true;
+                    SetCurrentValue(ValueProperty, null);
                 }
             }
             finally
@@ -228,7 +258,8 @@ namespace Antd.Wpf.Controls
         private void StepBy(double delta)
         {
             if (!IsEnabled) return;
-            double current = Value ?? 0;
+            HasInvalidText = false;
+            double current = (Value.HasValue && IsFiniteNumber(Value.Value)) ? Value.Value : 0;
             SetCurrentValue(ValueProperty, Clamp(current + delta));
             SyncTextFromValue();
             CaretIndex = Text == null ? 0 : Text.Length;

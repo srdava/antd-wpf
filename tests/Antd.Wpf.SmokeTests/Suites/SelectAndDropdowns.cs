@@ -808,6 +808,48 @@ namespace Antd.Wpf.SmokeTests
             DoEvents();
             Check("Down key opens closed Select dropdown", kb.IsDropDownOpen, kb.IsDropDownOpen.ToString());
             host5.Close();
+
+            // 9) 2.0.1 #05: removing selected item from local source clears SelectedItem/SelectedValue and fails Required
+            var localSource = new System.Collections.ObjectModel.ObservableCollection<string> { "alpha", "beta", "gamma" };
+            var localSel = new Select { ItemsSource = localSource, SelectedItem = "beta" };
+            var selFormItem = new FormItem { Label = "Pick", Required = true, Content = localSel };
+            localSource.Remove("beta");
+            Check("[2.0.1-#05] removing selected item clears SelectedItem, SelectedValue, and fails Required",
+                localSel.SelectedIndex == -1 && localSel.SelectedItem == null && localSel.SelectedValue == null && !selFormItem.Validate(),
+                localSel.SelectedIndex + "/" + localSel.SelectedItem + "/" + localSel.SelectedValue);
+
+            // Same-key object replacement rebinds SelectedItem to the new instance
+            var oldObj = new SelectModel { Id = 2, Name = "Bob", Group = "A" };
+            var newObj = new SelectModel { Id = 2, Name = "Bob v2", Group = "A" };
+            var objSrc = new System.Collections.ObjectModel.ObservableCollection<SelectModel>
+            {
+                new SelectModel { Id = 1, Name = "Alice", Group = "A" },
+                oldObj
+            };
+            var keyedSel = new Select { ItemsSource = objSrc, SelectedValuePath = "Id", SelectedValue = 2 };
+            objSrc[1] = newObj;
+            Check("[2.0.1-#05] same-key object replacement rebinds SelectedItem to new instance",
+                ReferenceEquals(keyedSel.SelectedItem, newObj) && Equals(keyedSel.SelectedValue, 2),
+                keyedSel.SelectedItem == null ? "null" : ((SelectModel)keyedSel.SelectedItem).Name);
+
+            // Multi-select removes deleted items and Clear empties selection
+            var multiSrc = new System.Collections.ObjectModel.ObservableCollection<string> { "x", "y", "z" };
+            var multiDelSel = new Select { IsMultiple = true, ItemsSource = multiSrc };
+            multiDelSel.SelectedItems.Add("x");
+            multiDelSel.SelectedItems.Add("y");
+            multiSrc.Remove("y");
+            bool afterOneDel = multiDelSel.SelectedItems.Count == 1 && Equals(multiDelSel.SelectedItems[0], "x");
+            multiSrc.Clear();
+            Check("[2.0.1-#05] multi-select drops removed items and clears on collection Clear",
+                afterOneDel && multiDelSel.SelectedItems.Count == 0,
+                afterOneDel + "/" + multiDelSel.SelectedItems.Count);
+
+            // Remote paging (FilterLocally = false) preserves current selection when page swaps
+            var remoteSel = new Select { FilterLocally = false, ItemsSource = new[] { "p1-a", "p1-b" }, SelectedItem = "p1-b" };
+            remoteSel.ItemsSource = new[] { "p2-a", "p2-b" };
+            Check("[2.0.1-#05] remote page swap preserves existing selection",
+                Equals(remoteSel.SelectedItem, "p1-b"),
+                "" + remoteSel.SelectedItem);
         }
 
         private static string ReadFirstText(DependencyObject root)

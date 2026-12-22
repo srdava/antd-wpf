@@ -25,8 +25,10 @@ namespace Antd.Wpf.Controls
             DefaultStyleKeyProperty.OverrideMetadata(typeof(Table), new FrameworkPropertyMetadata(typeof(Table)));
 
             // ItemsSourceChanged is not an event on DataGrid: hook the DP metadata instead.
+            // CoerceItemsSource wraps non-view enumerables in a Table-owned CollectionViewSource so
+            // RowFilter and paging never mutate CollectionViewSource.GetDefaultView(source).
             ItemsControl.ItemsSourceProperty.OverrideMetadata(typeof(Table),
-                new FrameworkPropertyMetadata(null, OnSourceReplaced));
+                new FrameworkPropertyMetadata(null, OnSourceReplaced, CoerceItemsSource));
         }
 
         public Table()
@@ -102,7 +104,73 @@ namespace Antd.Wpf.Controls
             set { SetValue(PageIndexProperty, value); }
         }
 
-        /// <summary>Pages the current source can fill at <see cref="PageSize"/>; one when paging is off.</summary>
+        private IEnumerable _rawSource;
+        private ICollectionView _isolatedView;
+        private ICollectionView _observedDefaultView;
+        private INotifyCollectionChanged _observedDefaultSorts;
+        private bool _updatingPaging;
+
+        private static object CoerceItemsSource(DependencyObject d, object baseValue)
+        {
+            var table = (Table)d;
+            if (table._rebuildingTree) return baseValue;
+
+            if (baseValue == null)
+            {
+                table._rawSource = null;
+                table._isolatedView = null;
+                return null;
+            }
+
+            var incomingView = baseValue as ICollectionView;
+            if (incomingView != null)
+            {
+                if (!ReferenceEquals(incomingView, table._isolatedView))
+                {
+                    table._isolatedView = incomingView;
+                    table._rawSource = incomingView.SourceCollection ?? incomingView;
+                }
+                return incomingView;
+            }
+
+            var enumerable = baseValue as IEnumerable;
+            if (enumerable == null) return baseValue;
+
+            if (ReferenceEquals(enumerable, table._rawSource) && table._isolatedView != null)
+            {
+                return table._isolatedView;
+            }
+
+            table._rawSource = enumerable;
+            var cvs = new CollectionViewSource { Source = enumerable };
+            table._isolatedView = cvs.View;
+            return table._isolatedView;
+        }
+
+        private int GetFilteredCount()
+        {
+            IEnumerable source = _rawSource ?? ItemsSource;
+            if (source == null) return 0;
+
+            Predicate<object> rowFilter = RowFilter;
+            if (rowFilter == null)
+            {
+                var col = source as ICollection;
+                if (col != null) return col.Count;
+                int n = 0;
+                foreach (object _ in source) n++;
+                return n;
+            }
+
+            int count = 0;
+            foreach (object item in source)
+            {
+                if (rowFilter(item)) count++;
+            }
+            return count;
+        }
+
+        /// <summary>Pages the current filtered source can fill at <see cref="PageSize"/>; one when paging is off.</summary>
         public int PageCount
         {
             get
@@ -110,18 +178,23 @@ namespace Antd.Wpf.Controls
                 int size = PageSize;
                 if (size <= 0) return 1;
 
-                int total = TotalCount;
-                return Math.Max(1, (total + size - 1) / size);
+                int filtered = GetFilteredCount();
+                return Math.Max(1, (filtered + size - 1) / size);
             }
         }
 
-        /// <summary>Rows in the source, regardless of which page is shown.</summary>
+        /// <summary>Rows in the original source, regardless of filtering or which page is shown.</summary>
         public int TotalCount
         {
             get
             {
-                var collection = ItemsSource as System.Collections.ICollection;
-                return collection == null ? 0 : collection.Count;
+                IEnumerable source = _rawSource ?? ItemsSource;
+                var collection = source as System.Collections.ICollection;
+                if (collection != null) return collection.Count;
+                if (source == null) return 0;
+                int count = 0;
+                foreach (object _ in source) count++;
+                return count;
             }
         }
 
@@ -138,24 +211,40 @@ namespace Antd.Wpf.Controls
 
         private static void OnPagingChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            ((Table)d).ApplyPaging();
+            var table = (Table)d;
+            if (table._updatingPaging) return;
+
+            table._updatingPaging = true;
+            try
+            {
+                if (e.Property == PageSizeProperty || e.Property == RowFilterProperty)
+                {
+                    table.CoerceValue(PageIndexProperty);
+                }
+                table.ApplyPaging();
+            }
+            finally
+            {
+                table._updatingPaging = false;
+            }
         }
 
         /// <summary>
-        /// Paging is a filter on the default view, so the host keeps one ItemsSource and just moves
-        /// <see cref="PageIndex"/>. Kept out of the template on purpose: a DataGrid has nowhere to
-        /// host a footer, and the Pagination control already exists.
+        /// Paging and RowFilter run exclusively on the Table's own isolated view so sibling controls
+        /// bound to the same collection keep their default view untouched.
         /// </summary>
         private static void OnSourceReplaced(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             var table = (Table)d;
             if (table._rebuildingTree) return;
 
-            table.ObserveSource(e.NewValue as System.Collections.Specialized.INotifyCollectionChanged);
+            IEnumerable raw = table._rawSource ?? (e.NewValue as IEnumerable);
+            table.ObserveSource(raw as System.Collections.Specialized.INotifyCollectionChanged);
+            table.ObserveDefaultViewSorts(raw);
             table.CoerceValue(PageIndexProperty);
             table.ApplyPaging();
 
-            table._treeSource = e.NewValue as IEnumerable;
+            table._treeSource = raw;
             table.RebuildTree();
         }
 
@@ -170,6 +259,52 @@ namespace Antd.Wpf.Controls
             if (_observedSource != null) CollectionChangedEventManager.AddHandler(_observedSource, OnSourceCollectionChanged);
         }
 
+        private void ObserveDefaultViewSorts(IEnumerable raw)
+        {
+            ICollectionView defView = (raw == null || raw is ICollectionView)
+                ? null
+                : CollectionViewSource.GetDefaultView(raw);
+
+            if (ReferenceEquals(_observedDefaultView, defView)) return;
+
+            if (_observedDefaultSorts != null)
+            {
+                CollectionChangedEventManager.RemoveHandler(_observedDefaultSorts, OnDefaultViewSortsChanged);
+                _observedDefaultSorts = null;
+            }
+
+            _observedDefaultView = defView;
+            if (defView != null)
+            {
+                _observedDefaultSorts = defView.SortDescriptions as INotifyCollectionChanged;
+                if (_observedDefaultSorts != null)
+                {
+                    CollectionChangedEventManager.AddHandler(_observedDefaultSorts, OnDefaultViewSortsChanged);
+                }
+                MirrorDefaultViewSorts();
+            }
+        }
+
+        private void OnDefaultViewSortsChanged(object sender, NotifyCollectionChangedEventArgs e)
+        {
+            MirrorDefaultViewSorts();
+            ApplyPaging();
+        }
+
+        private void MirrorDefaultViewSorts()
+        {
+            if (_observedDefaultView == null || _isolatedView == null || ReferenceEquals(_observedDefaultView, _isolatedView))
+            {
+                return;
+            }
+
+            _isolatedView.SortDescriptions.Clear();
+            for (int i = 0; i < _observedDefaultView.SortDescriptions.Count; i++)
+            {
+                _isolatedView.SortDescriptions.Add(_observedDefaultView.SortDescriptions[i]);
+            }
+        }
+
         private void OnSourceCollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             CoerceValue(PageIndexProperty);
@@ -178,10 +313,11 @@ namespace Antd.Wpf.Controls
 
         internal void ApplyPaging()
         {
-            var view = ItemsSource == null
-                ? null
-                : System.Windows.Data.CollectionViewSource.GetDefaultView(ItemsSource);
-
+            ICollectionView view = _isolatedView;
+            if (view == null && ItemsSource != null)
+            {
+                view = ItemsSource as ICollectionView;
+            }
             if (view == null) return;
 
             int size = PageSize;
@@ -191,13 +327,14 @@ namespace Antd.Wpf.Controls
             {
                 view.Filter = rowFilter;
                 view.Refresh();
+                UpdateHasRows();
                 return;
             }
 
             // Paging follows the sorted order, not the source order: source indices put unrelated
             // rows on page two once a sort is applied. Order first, then filter by a precomputed
             // window so the predicate stays pure.
-            var source = ItemsSource as IEnumerable;
+            IEnumerable source = _rawSource ?? view.SourceCollection ?? ItemsSource;
             if (source == null) return;
 
             var ordered = new List<object>();
@@ -218,6 +355,8 @@ namespace Antd.Wpf.Controls
             }
 
             int page = PageIndex < 1 ? 1 : PageIndex;
+            int maxPage = Math.Max(1, (ordered.Count + size - 1) / size);
+            if (page > maxPage) page = maxPage;
             int skip = (page - 1) * size;
 
             var window = new HashSet<object>(new RowKeyComparer());
@@ -225,6 +364,7 @@ namespace Antd.Wpf.Controls
 
             view.Filter = delegate(object item) { return window.Contains(item); };
             view.Refresh();
+            UpdateHasRows();
         }
 
         /// <summary>Orders two rows by the view's sort descriptions.</summary>
@@ -497,23 +637,32 @@ namespace Antd.Wpf.Controls
                 _treeExpanded.Clear();
                 _flatRows.Clear();
 
-                if (ItemsSource != _flatRows) _treeSource = ItemsSource;
+                if (!ReferenceEquals(ItemsSource, _flatRows) && !ReferenceEquals(ItemsSource, _treeView))
+                {
+                    _treeSource = _rawSource ?? ItemsSource;
+                }
 
                 if (string.IsNullOrEmpty(TreeChildrenPath) || _treeSource == null)
                 {
                     RemoveTreeColumn();
-                    Items.Filter = null;
                     if (_treeView != null) { _treeView.Filter = null; _treeView.Refresh(); _treeView = null; }
-                    ItemsSource = _treeSource;
+                    if (_isolatedView != null)
+                    {
+                        if (!ReferenceEquals(ItemsSource, _isolatedView)) ItemsSource = _isolatedView;
+                    }
+                    else if (!ReferenceEquals(ItemsSource, _treeSource))
+                    {
+                        ItemsSource = _treeSource;
+                    }
                     return;
                 }
 
                 foreach (object root in _treeSource) IndexNode(root, null, 0);
 
                 EnsureTreeColumn();
-                ItemsSource = _flatRows;
+                _treeView = new CollectionViewSource { Source = _flatRows }.View;
+                ItemsSource = _treeView;
 
-                _treeView = CollectionViewSource.GetDefaultView(_flatRows);
                 if (_treeView != null)
                 {
                     _treeView.Filter = FilterNode;

@@ -324,6 +324,45 @@ namespace Antd.Wpf.Controls
             SetValue(DisplayItemKey, display);
         }
 
+        internal override bool ShouldPruneMissingSelection
+        {
+            get { return FilterLocally; }
+        }
+
+        internal override void OnItemsSynced()
+        {
+            if (IsMultiple && FilterLocally && SelectedItems != null && SelectedItems.Count > 0)
+            {
+                bool hasValuePath = !string.IsNullOrEmpty(SelectedValuePath);
+                for (int i = SelectedItems.Count - 1; i >= 0; i--)
+                {
+                    object picked = SelectedItems[i];
+                    if (Items.Contains(picked)) continue;
+
+                    object replacement = null;
+                    if (hasValuePath && picked != null)
+                    {
+                        object key = ExtractValue(picked);
+                        for (int j = 0; j < Items.Count; j++)
+                        {
+                            if (Equals(ExtractValue(Items[j]), key))
+                            {
+                                replacement = Items[j];
+                                break;
+                            }
+                        }
+                    }
+
+                    if (replacement != null) SelectedItems[i] = replacement;
+                    else SelectedItems.RemoveAt(i);
+                }
+            }
+
+            UpdateDisplayItem();
+            SyncOptionChecks();
+            UpdateVisualState();
+        }
+
         protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer()
         {
             return new SelectAutomationPeer(this);

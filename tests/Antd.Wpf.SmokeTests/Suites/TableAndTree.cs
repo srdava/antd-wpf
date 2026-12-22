@@ -385,6 +385,38 @@ namespace Antd.Wpf.SmokeTests
             Check("all remaining rows are visible", table.Items.Count == 3, table.Items.Count.ToString());
 
             host.Close();
+
+            // 2.0.1 #07: Table RowFilter + paging must isolate from sibling ListBox sharing the same ObservableCollection
+            var shared = new System.Collections.ObjectModel.ObservableCollection<int>();
+            for (int i = 1; i <= 30; i++) shared.Add(i);
+
+            var sharedTable = new Antd.Wpf.Controls.Table { Width = 360, Height = 220, ItemsSource = shared, PageSize = 10, PageIndex = 3 };
+            var siblingList = new ListBox { Width = 160, Height = 220, ItemsSource = shared };
+            var hostShared = new Window
+            {
+                Width = 600, Height = 300, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                Content = new StackPanel { Orientation = Orientation.Horizontal, Children = { sharedTable, siblingList } }
+            };
+            hostShared.Show();
+            DoEvents();
+            hostShared.UpdateLayout();
+            Pump(120);
+
+            sharedTable.RowFilter = delegate(object o) { return (int)o <= 2; };
+            DoEvents();
+            Pump(120);
+            Check("[2.0.1-#07] RowFilter recomputes PageCount=1, coerces PageIndex=1, shows 2 rows without affecting sibling ListBox",
+                sharedTable.PageCount == 1 && sharedTable.PageIndex == 1 && sharedTable.Items.Count == 2 && siblingList.Items.Count == 30,
+                "t=" + sharedTable.PageIndex + "/" + sharedTable.PageCount + " rows=" + sharedTable.Items.Count + " list=" + siblingList.Items.Count);
+
+            sharedTable.RowFilter = null;
+            DoEvents();
+            Pump(120);
+            Check("[2.0.1-#07] clearing RowFilter restores PageCount=3 and preserves sibling ListBox count=30",
+                sharedTable.PageCount == 3 && sharedTable.PageIndex >= 1 && sharedTable.PageIndex <= 3 && sharedTable.Items.Count == 10 && siblingList.Items.Count == 30,
+                "t=" + sharedTable.PageIndex + "/" + sharedTable.PageCount + " rows=" + sharedTable.Items.Count + " list=" + siblingList.Items.Count);
+
+            hostShared.Close();
         }
 
         private static void CheckTableSortHardening()

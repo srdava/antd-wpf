@@ -463,6 +463,8 @@ namespace Antd.Wpf.Controls
 
         public void ClearError()
         {
+            _validationToken++;
+            SetValue(IsValidatingKey, false);
             _errorFromBinding = false;
             SetCurrentValue(ErrorProperty, null);
         }
@@ -495,16 +497,34 @@ namespace Antd.Wpf.Controls
             if (ContextValidator == null) return null;
             return ContextValidator(Content, ResolveContext());
         }
-        /// <summary>Runs the built-in required check plus the optional custom validator.</summary>
+        private static string ValidateBuiltInControl(object content)
+        {
+            var number = content as InputNumber;
+            if (number != null)
+            {
+                if (number.HasInvalidText
+                    || (number.Value.HasValue && (double.IsNaN(number.Value.Value) || double.IsInfinity(number.Value.Value))))
+                {
+                    bool zh = AntdLocale.Current.RequiredField != null && AntdLocale.Current.RequiredField.IndexOf('请') >= 0;
+                    return zh ? "请输入有效数字" : "Please enter a valid number";
+                }
+            }
+            return null;
+        }
+
+        /// <summary>Runs the built-in checks plus the optional custom validator.</summary>
         public bool Validate()
         {
-            string message = null;
+            _validationToken++;
+            SetValue(IsValidatingKey, false);
 
-            if (Required && IsEmpty(Content))
+            string message = ValidateBuiltInControl(Content);
+
+            if (message == null && Required && IsEmpty(Content))
             {
                 message = AntdLocale.Current.RequiredField;
             }
-            else if (Validator != null)
+            else if (message == null && Validator != null)
             {
                 message = Validator(Content);
             }
@@ -523,29 +543,35 @@ namespace Antd.Wpf.Controls
         }
 
         /// <summary>
-        /// Synchronous rules first, then the optional async validator. A newer call supersedes an
-        /// older in-flight one, so fast typing cannot leave a stale error behind.
+        /// Synchronous rules first, then the optional async validator. A newer call, sync
+        /// <see cref="Validate"/>, or <see cref="ClearError"/> supersedes an older in-flight check.
         /// </summary>
         public async Task<bool> ValidateAsync()
         {
-            string message = null;
+            string message = ValidateBuiltInControl(Content);
 
-            if (Required && IsEmpty(Content))
+            if (message == null && Required && IsEmpty(Content))
             {
                 message = AntdLocale.Current.RequiredField;
             }
-            else if (Validator != null)
+            else if (message == null && Validator != null)
             {
                 message = Validator(Content);
             }
 
             if (message == null) message = RunContextRule();
-            if (message == null) message = ReadBindingValidationError(Content);
+            bool fromBinding = false;
+            if (message == null)
+            {
+                message = ReadBindingValidationError(Content);
+                fromBinding = message != null;
+            }
 
             if (message != null || AsyncValidator == null)
             {
                 _validationToken++;
                 SetValue(IsValidatingKey, false);
+                _errorFromBinding = fromBinding;
                 SetCurrentValue(ErrorProperty, message);
                 return message == null;
             }
@@ -565,6 +591,7 @@ namespace Antd.Wpf.Controls
             if (token != _validationToken) return false;
 
             SetValue(IsValidatingKey, false);
+            _errorFromBinding = false;
             SetCurrentValue(ErrorProperty, message);
             return message == null;
         }
@@ -599,7 +626,13 @@ namespace Antd.Wpf.Controls
             if (content == null) return true;
 
             var number = content as InputNumber;
-            if (number != null) return !number.Value.HasValue;
+            if (number != null)
+            {
+                return number.HasInvalidText
+                    || !number.Value.HasValue
+                    || double.IsNaN(number.Value.Value)
+                    || double.IsInfinity(number.Value.Value);
+            }
 
             var password = content as PasswordInput;
             if (password != null) return string.IsNullOrEmpty(password.Password);

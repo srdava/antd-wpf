@@ -126,6 +126,24 @@ namespace Antd.Wpf.SmokeTests
             bool darkMode = Antd.Wpf.Controls.SystemTheme.IsDarkMode;
             Check("system mode reads a boolean setting", darkMode || !darkMode, darkMode.ToString());
 
+            // 2.0.1 #08: switching ThemeScope modes must preserve host-owned local resources
+            scope.Resources["HostCustomKey"] = "keep-me";
+            scope.Mode = Antd.Wpf.Controls.ThemeScopeMode.Dark;
+            DoEvents();
+            bool keptDark = scope.Resources != null && Equals(scope.Resources["HostCustomKey"], "keep-me");
+            scope.Mode = Antd.Wpf.Controls.ThemeScopeMode.Light;
+            DoEvents();
+            bool keptLight = scope.Resources != null && Equals(scope.Resources["HostCustomKey"], "keep-me");
+            scope.Mode = Antd.Wpf.Controls.ThemeScopeMode.Inherit;
+            DoEvents();
+            bool keptInherit = scope.Resources != null && Equals(scope.Resources["HostCustomKey"], "keep-me");
+            scope.Mode = Antd.Wpf.Controls.ThemeScopeMode.System;
+            DoEvents();
+            bool keptSystem = scope.Resources != null && Equals(scope.Resources["HostCustomKey"], "keep-me");
+            Check("[2.0.1-#08] ThemeScope preserves host local resources across mode switches",
+                keptDark && keptLight && keptInherit && keptSystem,
+                keptDark + "/" + keptLight + "/" + keptInherit + "/" + keptSystem);
+
             host.Close();
         }
 
@@ -531,6 +549,45 @@ namespace Antd.Wpf.SmokeTests
             Check("a swapped range stays bounded instead of throwing",
                 number.Value.HasValue && number.Value.Value >= 20 && number.Value.Value <= 30,
                 number.Value.ToString());
+
+            // 2.0.1 #03-#04: InputNumber invalid text & NaN/Infinity must fail FormItem validation
+            var numVal = new Antd.Wpf.Controls.InputNumber { Minimum = 0, Maximum = 100, Value = 5 };
+            var numItem = new FormItem { Label = "Count", Required = true, Content = numVal };
+            numVal.Text = "abc";
+            bool abcSync = numItem.Validate();
+            Task<bool> abcAsync = numItem.ValidateAsync();
+            PumpUntil(delegate { return abcAsync.IsCompleted; }, 1000);
+            Check("[2.0.1-#03] InputNumber invalid text 'abc' fails sync and async FormItem validation",
+                !abcSync && !abcAsync.Result && !string.IsNullOrEmpty(numItem.Error),
+                abcSync + "/" + abcAsync.Result + "/" + numItem.Error);
+
+            numVal.Text = "8";
+            bool fixedSync = numItem.Validate();
+            Check("[2.0.1-#03] correcting InputNumber to '8' clears error and updates Value",
+                fixedSync && numItem.Error == null && numVal.Value.HasValue && Math.Abs(numVal.Value.Value - 8) < 1e-9,
+                fixedSync + "/" + numItem.Error + "/" + numVal.Value);
+
+            numVal.Text = string.Empty;
+            Check("[2.0.1-#03] blank InputNumber fails Required check",
+                !numItem.Validate() && !numVal.Value.HasValue,
+                numVal.Value.ToString());
+
+            numVal.Text = double.NaN.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            bool nanValid = numItem.Validate();
+            Check("[2.0.1-#04] culture-formatted NaN text is rejected and never stored as NaN",
+                !nanValid && (!numVal.Value.HasValue || !double.IsNaN(numVal.Value.Value)),
+                nanValid + "/" + numVal.Value);
+
+            numVal.Text = double.PositiveInfinity.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            bool infValid = numItem.Validate();
+            Check("[2.0.1-#04] Infinity text is rejected and never stored as Infinity",
+                !infValid && (!numVal.Value.HasValue || !double.IsInfinity(numVal.Value.Value)),
+                infValid + "/" + numVal.Value);
+
+            numVal.Value = double.NaN;
+            Check("[2.0.1-#04] direct Value = double.NaN is rejected",
+                !numVal.Value.HasValue || (!double.IsNaN(numVal.Value.Value) && !double.IsInfinity(numVal.Value.Value)),
+                "" + numVal.Value);
 
             // Form: Layout / LabelWidth are not decoration, they change the item layout.
             var form = new Form { Layout = FormLayout.Horizontal, LabelWidth = 120, Width = 460 };
@@ -1062,6 +1119,9 @@ namespace Antd.Wpf.SmokeTests
                 innerPwd != null && innerPwd.Password == "s3cr3t", innerPwd == null ? "missing" : innerPwd.Password);
             Check("PasswordInput hides plain TextBox by default",
                 innerTxt != null && innerTxt.Visibility == Visibility.Collapsed, innerTxt == null ? "missing" : innerTxt.Visibility.ToString());
+            Check("[2.0.1-#09] masked PasswordInput keeps collapsed plain TextBox empty",
+                innerTxt != null && string.IsNullOrEmpty(innerTxt.Text),
+                innerTxt == null ? "missing" : "len=" + innerTxt.Text.Length);
 
             if (revealBtn != null) revealBtn.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
             DoEvents();
@@ -1075,10 +1135,18 @@ namespace Antd.Wpf.SmokeTests
                 pwdInput.Password == "updated" && innerPwd != null && innerPwd.Password == "updated",
                 pwdInput.Password);
 
+            if (revealBtn != null) revealBtn.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+            DoEvents();
+            Check("[2.0.1-#09] re-hiding PasswordInput scrubs plain TextBox and undo stack while keeping Password",
+                !pwdInput.IsPasswordVisible && pwdInput.Password == "updated"
+                && innerTxt != null && string.IsNullOrEmpty(innerTxt.Text) && !innerTxt.CanUndo,
+                pwdInput.IsPasswordVisible + "/" + (innerTxt == null ? "null" : ("len=" + innerTxt.Text.Length + ",undo=" + innerTxt.CanUndo)));
+
             if (clearBtn != null) clearBtn.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
             DoEvents();
             Check("PasswordInput clear button empties Password",
-                string.IsNullOrEmpty(pwdInput.Password), pwdInput.Password);
+                string.IsNullOrEmpty(pwdInput.Password) && (innerTxt == null || string.IsNullOrEmpty(innerTxt.Text)),
+                pwdInput.Password);
             host2.Close();
 
             // 4) Input ShowCount + AddonBefore + AddonAfter

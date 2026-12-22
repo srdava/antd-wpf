@@ -24,7 +24,30 @@ namespace Antd.Wpf.Controls
         protected SelectCore()
         {
             Items = new SelectItemCollection();
+            Items.CollectionChanged += OnDirectItemsChanged;
             GroupStyle = new System.Collections.ObjectModel.ObservableCollection<GroupStyle>();
+        }
+
+        private bool _replacingItems;
+
+        /// <summary>
+        /// True when local collection edits should clear/rebind removed selections; remote paging
+        /// overrides this to false so switching pages keeps the user's pick intact.
+        /// </summary>
+        internal virtual bool ShouldPruneMissingSelection
+        {
+            get { return true; }
+        }
+
+        /// <summary>Notifies subclasses (e.g. SelectBase multi-select tags) after source items change.</summary>
+        internal virtual void OnItemsSynced()
+        {
+        }
+
+        private void OnDirectItemsChanged(object sender, NotifyCollectionChangedEventArgs e)
+        {
+            if (_replacingItems) return;
+            SyncSelectionAfterItemsChanged();
         }
 
         // ---------------------------------------------------------------- items
@@ -70,13 +93,17 @@ namespace Antd.Wpf.Controls
             var newNotify = e.NewValue as INotifyCollectionChanged;
             if (newNotify != null) CollectionChangedEventManager.AddHandler(newNotify, core.OnSourceCollectionChanged);
 
-            core.Items.ReplaceAll(e.NewValue as IEnumerable);
+            core._replacingItems = true;
+            try { core.Items.ReplaceAll(e.NewValue as IEnumerable); }
+            finally { core._replacingItems = false; }
             core.SyncSelectionAfterItemsChanged();
         }
 
         private void OnSourceCollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
         {
-            Items.ReplaceAll(ItemsSource);
+            _replacingItems = true;
+            try { Items.ReplaceAll(ItemsSource); }
+            finally { _replacingItems = false; }
             SyncSelectionAfterItemsChanged();
         }
 
@@ -88,21 +115,74 @@ namespace Antd.Wpf.Controls
             if (SelectedItem == null && SelectedValue != null)
             {
                 SelectByValue(SelectedValue);
+                OnItemsSynced();
                 return;
             }
 
             if (SelectedItem != null)
             {
-                _syncingSelection = true;
-                try
+                if (Items.Contains(SelectedItem))
                 {
-                    SetCurrentValue(SelectedIndexProperty, IndexInView(SelectedItem));
+                    _syncingSelection = true;
+                    try
+                    {
+                        SetCurrentValue(SelectedIndexProperty, IndexInView(SelectedItem));
+                    }
+                    finally
+                    {
+                        _syncingSelection = false;
+                    }
                 }
-                finally
+                else if (ShouldPruneMissingSelection)
                 {
-                    _syncingSelection = false;
+                    object oldItem = SelectedItem;
+                    object replacement = null;
+
+                    if (!string.IsNullOrEmpty(SelectedValuePath) && SelectedValue != null)
+                    {
+                        for (int i = 0; i < Items.Count; i++)
+                        {
+                            object candidate = Items[i];
+                            if (Equals(ExtractValue(candidate), SelectedValue))
+                            {
+                                replacement = candidate;
+                                break;
+                            }
+                        }
+                    }
+
+                    _syncingSelection = true;
+                    try
+                    {
+                        SetCurrentValue(SelectedItemProperty, replacement);
+                        SetCurrentValue(SelectedIndexProperty, IndexInView(replacement));
+                        SetCurrentValue(SelectedValueProperty, replacement == null ? null : ExtractValue(replacement));
+                    }
+                    finally
+                    {
+                        _syncingSelection = false;
+                    }
+
+                    if (!Equals(oldItem, replacement))
+                    {
+                        RaiseSelectionChanged(oldItem, replacement);
+                    }
+                }
+                else
+                {
+                    _syncingSelection = true;
+                    try
+                    {
+                        SetCurrentValue(SelectedIndexProperty, IndexInView(SelectedItem));
+                    }
+                    finally
+                    {
+                        _syncingSelection = false;
+                    }
                 }
             }
+
+            OnItemsSynced();
         }
 
         public static readonly DependencyProperty ItemTemplateProperty = DependencyProperty.Register(

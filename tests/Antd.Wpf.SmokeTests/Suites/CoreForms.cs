@@ -122,6 +122,64 @@ namespace Antd.Wpf.SmokeTests
                 second.IsCompleted && second.Result && item.Error == null,
                 (second.IsCompleted ? second.Result.ToString() : "running") + "/" + item.Error);
 
+            // 2.0.1 #06: sync Validate / ResetErrors / newer ValidateAsync must supersede in-flight async checks
+            var inputBox = item.Content as AntdInput;
+            var gateOld = new TaskCompletionSource<string>();
+            item.AsyncValidator = delegate { return gateOld.Task; };
+            Task<bool> staleRun = form.ValidateAsync();
+            DoEvents();
+
+            inputBox.Text = string.Empty;
+            bool syncValid = form.Validate();
+            DoEvents();
+            Check("[2.0.1-#06] sync Validate fails on empty while old async is in flight",
+                !syncValid && !string.IsNullOrEmpty(item.Error) && !item.IsValidating,
+                syncValid + "/" + item.Error + "/" + item.IsValidating);
+
+            gateOld.SetResult(null);
+            PumpUntil(delegate { return staleRun.IsCompleted; }, 2000);
+            DoEvents();
+            Check("[2.0.1-#06] stale async success must not clear sync required error",
+                staleRun.IsCompleted && !staleRun.Result && !string.IsNullOrEmpty(item.Error) && !item.IsValidating,
+                (staleRun.IsCompleted ? staleRun.Result.ToString() : "running") + "/" + item.Error + "/" + item.IsValidating);
+
+            // Reverse-order async completion (req1 finishes after req2, and req1 finishes while req2 is still busy)
+            inputBox.Text = "beta";
+            var g1 = new TaskCompletionSource<string>();
+            var g2 = new TaskCompletionSource<string>();
+            int callNo = 0;
+            item.AsyncValidator = delegate { callNo++; return callNo == 1 ? g1.Task : g2.Task; };
+            Task<bool> r1 = item.ValidateAsync();
+            DoEvents();
+            Task<bool> r2 = item.ValidateAsync();
+            DoEvents();
+            g1.SetResult(null);
+            PumpUntil(delegate { return r1.IsCompleted; }, 2000);
+            DoEvents();
+            Check("[2.0.1-#06] obsolete async finishing first keeps newer task busy",
+                !r1.Result && item.IsValidating,
+                r1.Result + "/" + item.IsValidating);
+            g2.SetResult("conflict");
+            PumpUntil(delegate { return r2.IsCompleted; }, 2000);
+            DoEvents();
+            Check("[2.0.1-#06] newer async error survives and clears busy flag",
+                !r2.Result && item.Error == "conflict" && !item.IsValidating,
+                r2.Result + "/" + item.Error + "/" + item.IsValidating);
+
+            // ResetErrors while async is in flight suppresses late result
+            var g3 = new TaskCompletionSource<string>();
+            item.AsyncValidator = delegate { return g3.Task; };
+            Task<bool> r3 = item.ValidateAsync();
+            DoEvents();
+            form.ResetErrors();
+            DoEvents();
+            g3.SetResult("late error");
+            PumpUntil(delegate { return r3.IsCompleted; }, 2000);
+            DoEvents();
+            Check("[2.0.1-#06] ResetErrors invalidates in-flight async validation",
+                !r3.Result && item.Error == null && !item.IsValidating,
+                r3.Result + "/" + item.Error + "/" + item.IsValidating);
+
             host.Close();
         }
 
@@ -279,6 +337,99 @@ namespace Antd.Wpf.SmokeTests
                 upload.Files[1].Status + "/" + upload.Files[2].Status);
             Check("finished rows read 100%", Math.Abs(upload.Files[1].Progress - 100) < 0.01,
                 upload.Files[1].Progress.ToString());
+
+            // 2.0.1 #01: repeated StartUpload must share concurrency gate and never duplicate queued files
+            var u1 = new Upload { MaxConcurrent = 1 };
+            var calls1 = new List<string>();
+            int active1 = 0;
+            int peak1 = 0;
+            var gateA1 = new TaskCompletionSource<bool>();
+            var gateB1 = new TaskCompletionSource<bool>();
+            var gateC1 = new TaskCompletionSource<bool>();
+            u1.Uploader = delegate(UploadFile file, IProgress<double> progress, CancellationToken token)
+            {
+                int cur = System.Threading.Interlocked.Increment(ref active1);
+                if (cur > peak1) peak1 = cur;
+                calls1.Add(file.Name);
+                TaskCompletionSource<bool> g = file.Name == "A" ? gateA1 : (file.Name == "B" ? gateB1 : gateC1);
+                token.Register(delegate { g.TrySetCanceled(); });
+                return Task.Run(async delegate
+                {
+                    try { await g.Task; }
+                    finally { System.Threading.Interlocked.Decrement(ref active1); }
+                });
+            };
+            var fA1 = new UploadFile { Name = "A", Status = AntdUploadStatus.Ready };
+            var fB1 = new UploadFile { Name = "B", Status = AntdUploadStatus.Ready };
+            u1.Files.Add(fA1);
+            u1.Files.Add(fB1);
+
+            Task run1a = u1.StartUpload();
+            PumpUntil(delegate { return calls1.Count >= 1; }, 2000);
+            Task run1b = u1.StartUpload();
+            DoEvents();
+            gateA1.TrySetResult(true);
+            PumpUntil(delegate { return calls1.Count >= 2; }, 2000);
+            gateB1.TrySetResult(true);
+            PumpUntil(delegate { return run1a.IsCompleted && run1b.IsCompleted; }, 3000);
+            DoEvents();
+
+            string seq1 = string.Join(",", calls1.ToArray());
+            Check("[2.0.1-#01] repeated StartUpload runs A,B once each with peak concurrency 1",
+                seq1 == "A,B" && peak1 == 1,
+                "calls=" + seq1 + ",peak=" + peak1);
+
+            // 2.0.1 #02: removing or cancelling a queued waiting file must prevent it from starting
+            var u2 = new Upload { MaxConcurrent = 1 };
+            var calls2 = new List<string>();
+            var gateA2 = new TaskCompletionSource<bool>();
+            var gateB2 = new TaskCompletionSource<bool>();
+            u2.Uploader = delegate(UploadFile file, IProgress<double> progress, CancellationToken token)
+            {
+                calls2.Add(file.Name);
+                TaskCompletionSource<bool> g = file.Name == "A" ? gateA2 : gateB2;
+                token.Register(delegate { g.TrySetCanceled(); });
+                return g.Task;
+            };
+            var fA2 = new UploadFile { Name = "A", Status = AntdUploadStatus.Ready };
+            var fB2 = new UploadFile { Name = "B", Status = AntdUploadStatus.Ready };
+            u2.Files.Add(fA2);
+            u2.Files.Add(fB2);
+
+            Task run2 = u2.StartUpload();
+            PumpUntil(delegate { return calls2.Count >= 1; }, 2000);
+            u2.RemoveFile(fB2);
+            DoEvents();
+            gateA2.TrySetResult(true);
+            gateB2.TrySetResult(true);
+            PumpUntil(delegate { return run2.IsCompleted; }, 3000);
+            DoEvents();
+
+            string seq2 = string.Join(",", calls2.ToArray());
+            Check("[2.0.1-#02] removed queued file never starts uploading",
+                seq2 == "A",
+                "calls=" + seq2);
+
+            // Also verify CancelAll prevents waiting queued items from starting
+            var u2c = new Upload { MaxConcurrent = 1 };
+            var calls2c = new List<string>();
+            var gateA2c = new TaskCompletionSource<bool>();
+            u2c.Uploader = delegate(UploadFile file, IProgress<double> progress, CancellationToken token)
+            {
+                calls2c.Add(file.Name);
+                token.Register(delegate { gateA2c.TrySetCanceled(); });
+                return gateA2c.Task;
+            };
+            u2c.Files.Add(new UploadFile { Name = "A", Status = AntdUploadStatus.Ready });
+            u2c.Files.Add(new UploadFile { Name = "B", Status = AntdUploadStatus.Ready });
+            Task run2c = u2c.StartUpload();
+            PumpUntil(delegate { return calls2c.Count >= 1; }, 2000);
+            u2c.CancelAll();
+            PumpUntil(delegate { return run2c.IsCompleted; }, 3000);
+            DoEvents();
+            Check("[2.0.1-#02] CancelAll skips waiting queued files",
+                string.Join(",", calls2c.ToArray()) == "A",
+                "calls=" + string.Join(",", calls2c.ToArray()));
         }
 
         private static void CheckKeyboardAndFocus()

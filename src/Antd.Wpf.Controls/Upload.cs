@@ -180,46 +180,79 @@ namespace Antd.Wpf.Controls
 
         private readonly Dictionary<UploadFile, CancellationTokenSource> _tokens =
             new Dictionary<UploadFile, CancellationTokenSource>();
+        private readonly HashSet<UploadFile> _queued = new HashSet<UploadFile>();
+        private SemaphoreSlim _gate;
+        private int _gateLimit;
 
-        /// <summary>Runs every pending file through <see cref="Uploader"/> with a concurrency cap.</summary>
+        private SemaphoreSlim AcquireGate()
+        {
+            int limit = Math.Max(1, MaxConcurrent <= 0 ? 3 : MaxConcurrent);
+            if (_gate == null || (_gateLimit != limit && _queued.Count == 0))
+            {
+                _gate = new SemaphoreSlim(limit, limit);
+                _gateLimit = limit;
+            }
+            return _gate;
+        }
+
+        /// <summary>Runs every pending file through <see cref="Uploader"/> with a shared concurrency cap.</summary>
         public async Task StartUpload()
         {
             if (Uploader == null) return;
 
-            var pending = new List<UploadFile>();
+            var entries = new List<KeyValuePair<UploadFile, CancellationTokenSource>>();
             for (int i = 0; i < Files.Count; i++)
             {
                 UploadFile file = Files[i];
+                if (_queued.Contains(file)) continue;
+
                 if (file.Status == AntdUploadStatus.Ready
                     || file.Status == AntdUploadStatus.Error
                     || file.Status == AntdUploadStatus.Cancelled)
                 {
-                    pending.Add(file);
+                    var source = new CancellationTokenSource();
+                    _queued.Add(file);
+                    _tokens[file] = source;
+                    entries.Add(new KeyValuePair<UploadFile, CancellationTokenSource>(file, source));
                 }
             }
 
-            if (pending.Count == 0) return;
+            if (entries.Count == 0) return;
 
-            var gate = new SemaphoreSlim(Math.Max(1, MaxConcurrent <= 0 ? 3 : MaxConcurrent));
-            var tasks = new List<Task>();
-            for (int i = 0; i < pending.Count; i++) tasks.Add(RunOne(pending[i], gate));
+            SemaphoreSlim gate = AcquireGate();
+            var tasks = new List<Task>(entries.Count);
+            for (int i = 0; i < entries.Count; i++)
+            {
+                tasks.Add(RunOne(entries[i].Key, entries[i].Value, gate));
+            }
 
             await Task.WhenAll(tasks).ConfigureAwait(true);
         }
 
-        private async Task RunOne(UploadFile file, SemaphoreSlim gate)
+        private async Task RunOne(UploadFile file, CancellationTokenSource source, SemaphoreSlim gate)
         {
-            await gate.WaitAsync().ConfigureAwait(true);
-
-            var source = new CancellationTokenSource();
-            _tokens[file] = source;
-
-            file.Error = null;
-            file.Progress = 0;
-            file.Status = AntdUploadStatus.Uploading;
-
+            bool acquired = false;
             try
             {
+                if (source.IsCancellationRequested || !Files.Contains(file))
+                {
+                    if (source.IsCancellationRequested) file.Status = AntdUploadStatus.Cancelled;
+                    return;
+                }
+
+                await gate.WaitAsync(source.Token).ConfigureAwait(true);
+                acquired = true;
+
+                if (source.IsCancellationRequested || !Files.Contains(file))
+                {
+                    if (source.IsCancellationRequested) file.Status = AntdUploadStatus.Cancelled;
+                    return;
+                }
+
+                file.Error = null;
+                file.Progress = 0;
+                file.Status = AntdUploadStatus.Uploading;
+
                 var progress = new Progress<double>(delegate(double value) { file.Progress = value; });
                 await Uploader(file, progress, source.Token).ConfigureAwait(true);
 
@@ -244,23 +277,29 @@ namespace Antd.Wpf.Controls
             }
             finally
             {
-                _tokens.Remove(file);
+                _queued.Remove(file);
+                CancellationTokenSource current;
+                if (_tokens.TryGetValue(file, out current) && ReferenceEquals(current, source))
+                {
+                    _tokens.Remove(file);
+                }
                 source.Dispose();
-                gate.Release();
+                if (acquired) gate.Release();
             }
         }
 
-        /// <summary>Cancels one in-flight file.</summary>
+        /// <summary>Cancels one queued or in-flight file.</summary>
         public void Cancel(UploadFile file)
         {
             CancellationTokenSource source;
             if (file != null && _tokens.TryGetValue(file, out source)) source.Cancel();
         }
 
-        /// <summary>Cancels everything still uploading.</summary>
+        /// <summary>Cancels everything queued or uploading.</summary>
         public void CancelAll()
         {
-            foreach (CancellationTokenSource source in _tokens.Values) source.Cancel();
+            var snapshot = new List<CancellationTokenSource>(_tokens.Values);
+            for (int i = 0; i < snapshot.Count; i++) snapshot[i].Cancel();
         }
 
 
@@ -358,10 +397,19 @@ namespace Antd.Wpf.Controls
         {
             SetValue(HasFilesKey, Files.Count > 0);
 
-            // Removing a row must not leave its request running in the background.
-            if (e.Action == NotifyCollectionChangedAction.Remove && e.OldItems != null)
+            // Removing, replacing, or clearing rows must cancel queued and in-flight requests.
+            if ((e.Action == NotifyCollectionChangedAction.Remove || e.Action == NotifyCollectionChangedAction.Replace)
+                && e.OldItems != null)
             {
                 foreach (object removed in e.OldItems) Cancel(removed as UploadFile);
+            }
+            else if (e.Action == NotifyCollectionChangedAction.Reset)
+            {
+                var tracked = new List<UploadFile>(_tokens.Keys);
+                for (int i = 0; i < tracked.Count; i++)
+                {
+                    if (!Files.Contains(tracked[i])) Cancel(tracked[i]);
+                }
             }
         }
 

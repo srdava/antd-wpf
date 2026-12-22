@@ -323,13 +323,29 @@ namespace Antd.Wpf.Controls
             }
         }
 
+        private void ScrubPlainTextBox()
+        {
+            if (_textBox == null) return;
+            if (!string.IsNullOrEmpty(_textBox.Text)) _textBox.Text = string.Empty;
+            bool wasUndo = _textBox.IsUndoEnabled;
+            _textBox.IsUndoEnabled = false;
+            _textBox.IsUndoEnabled = wasUndo;
+        }
+
         private void PushPasswordToEditors(string value)
         {
             _syncing = true;
             try
             {
                 if (_passwordBox != null && _passwordBox.Password != value) _passwordBox.Password = value;
-                if (_textBox != null && _textBox.Text != value) _textBox.Text = value;
+                if (IsPasswordVisible)
+                {
+                    if (_textBox != null && _textBox.Text != value) _textBox.Text = value;
+                }
+                else
+                {
+                    ScrubPlainTextBox();
+                }
             }
             finally
             {
@@ -344,7 +360,7 @@ namespace Antd.Wpf.Controls
             try
             {
                 string pwd = _passwordBox.Password ?? string.Empty;
-                if (_textBox != null && _textBox.Text != pwd) _textBox.Text = pwd;
+                if (IsPasswordVisible && _textBox != null && _textBox.Text != pwd) _textBox.Text = pwd;
                 SetCurrentValue(PasswordProperty, pwd);
             }
             finally
@@ -355,7 +371,7 @@ namespace Antd.Wpf.Controls
 
         private void OnInnerTextChanged(object sender, TextChangedEventArgs e)
         {
-            if (_syncing || _textBox == null) return;
+            if (_syncing || _textBox == null || !IsPasswordVisible) return;
             _syncing = true;
             try
             {
@@ -378,6 +394,9 @@ namespace Antd.Wpf.Controls
         private void OnClearClick(object sender, RoutedEventArgs e)
         {
             SetCurrentValue(PasswordProperty, string.Empty);
+            _syncing = true;
+            try { ScrubPlainTextBox(); }
+            finally { _syncing = false; }
             e.Handled = true;
         }
 
